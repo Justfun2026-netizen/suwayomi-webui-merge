@@ -49,6 +49,7 @@ import { assertIsDefined } from '@/base/Asserts.ts';
 import { Confirmation } from '@/base/AppAwaitableComponent.ts';
 import { UrlUtil } from '@/lib/UrlUtil.ts';
 import { MigrationManager } from '@/features/migration/MigrationManager.ts';
+import { getForkMigrationBlocks } from '@/features/fork/services/ForkMigrationGuard.ts';
 import uniq from 'lodash/fp/uniq';
 import { ReactRouter } from '@/lib/react-router/ReactRouter.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
@@ -422,6 +423,12 @@ export class Mangas {
     static async migrate(mangaIds: MangaIdInfo['id'][]): Promise<void> {
         if (MigrationManager.isActive()) {
             makeToast(t`A migration is already in progress`, 'error');
+            return;
+        }
+
+        const forkBlocks = await getForkMigrationBlocks(mangaIds);
+        if (forkBlocks.length) {
+            makeToast(forkBlocks[0] || t`This manga cannot be migrated.`, 'error');
             return;
         }
 

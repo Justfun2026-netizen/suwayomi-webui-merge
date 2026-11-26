@@ -77,6 +77,7 @@ const { ImageProcessingSetting } = loadable(
     lazyLoadFallback,
 );
 const { ServerSettings } = loadable(() => import('@/features/settings/screens/ServerSettings.tsx'), lazyLoadFallback);
+const { ForkTools } = loadable(() => import('@/features/fork/screens/ForkTools.tsx'), lazyLoadFallback);
 const { BrowseSettings } = loadable(() => import('@/features/browse/screens/BrowseSettings.tsx'), lazyLoadFallback);
 const { WebUISettings } = loadable(() => import('@/features/settings/screens/WebUISettings.tsx'), lazyLoadFallback);
 const { Migration } = loadable(() => import('@/features/migration/screens/Migration.tsx'), lazyLoadFallback);
@@ -327,7 +328,13 @@ const MainApp = () => {
                                 />
                             </Route>
                             <Route path={AppRoutes.settings.children.backup.match} element={<Backup />} />
-                            <Route path={AppRoutes.settings.children.server.match} element={<ServerSettings />} />
+                            <Route path={AppRoutes.settings.children.server.match}>
+                                <Route index element={<ServerSettings />} />
+                                <Route
+                                    path={AppRoutes.settings.children.server.children.forkTools.match}
+                                    element={<ForkTools />}
+                                />
+                            </Route>
                             <Route path={AppRoutes.settings.children.webui.match} element={<WebUISettings />} />
                             <Route path={AppRoutes.settings.children.browse.match}>
                                 <Route index element={<BrowseSettings />} />

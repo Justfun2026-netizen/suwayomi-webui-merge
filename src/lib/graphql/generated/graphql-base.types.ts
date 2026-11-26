@@ -369,6 +369,18 @@ export type ClearDownloaderPayload = {
     downloadStatus: DownloadStatus;
 };
 
+export type ConfirmPurgeInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    confirmation?: InputMaybe<Scalars['String']['input']>;
+    nonce: Scalars['String']['input'];
+};
+
+export type ConfirmPurgePayload = {
+    __typename?: 'ConfirmPurgePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    purged: Scalars['Int']['output'];
+};
+
 export type ConnectKoSyncAccountInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     password: Scalars['String']['input'];
@@ -424,6 +436,32 @@ export type CreateCategoryPayload = {
     __typename?: 'CreateCategoryPayload';
     category: CategoryType;
     clientMutationId?: Maybe<Scalars['String']['output']>;
+};
+
+export type CreateMergeInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    coverSourceMangaId?: InputMaybe<Scalars['Int']['input']>;
+    mode?: InputMaybe<ForkMergeMode>;
+    offsets?: InputMaybe<Array<ForkSourceOffsetInput>>;
+    sourceMangaIds: Array<Scalars['Int']['input']>;
+    title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CreateMergePayload = {
+    __typename?: 'CreateMergePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    result: ForkMergeResultType;
+};
+
+export type CreateMergesInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    merges: Array<CreateMergeInput>;
+};
+
+export type CreateMergesPayload = {
+    __typename?: 'CreateMergesPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    results: Array<ForkBatchMergeResultType>;
 };
 
 export enum DatabaseType {
@@ -632,6 +670,18 @@ export type DequeueChapterDownloadsPayload = {
     __typename?: 'DequeueChapterDownloadsPayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
     downloadStatus: DownloadStatus;
+};
+
+export type DoctorRunInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    codes?: InputMaybe<Array<Scalars['String']['input']>>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type DoctorRunPayload = {
+    __typename?: 'DoctorRunPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    report: ForkDoctorReportType;
 };
 
 export enum DoctorSchedule {
@@ -1034,12 +1084,330 @@ export type FilterChangeInput = {
     triState?: InputMaybe<TriState>;
 };
 
+export type ForkBatchMergeResultType = {
+    __typename?: 'ForkBatchMergeResultType';
+    errorCode?: Maybe<Scalars['String']['output']>;
+    errorMessage?: Maybe<Scalars['String']['output']>;
+    index: Scalars['Int']['output'];
+    mergedMangaId?: Maybe<Scalars['Int']['output']>;
+    ok: Scalars['Boolean']['output'];
+};
+
+export type ForkChapterLinkType = {
+    __typename?: 'ForkChapterLinkType';
+    entryKey: Scalars['String']['output'];
+    fallbackSourceMangaIds: Array<Scalars['Int']['output']>;
+    kind: ForkLinkKind;
+    mergedChapterId: Scalars['Int']['output'];
+    originalName: Scalars['String']['output'];
+    originalNumber: Scalars['Float']['output'];
+    originalScanlator?: Maybe<Scalars['String']['output']>;
+    pageEnd?: Maybe<Scalars['Int']['output']>;
+    pageStart?: Maybe<Scalars['Int']['output']>;
+    sourceChapterId?: Maybe<Scalars['Int']['output']>;
+    sourceDownloaded: Scalars['Boolean']['output'];
+    sourceMangaId: Scalars['Int']['output'];
+    status: ForkLinkStatus;
+};
+
+export type ForkClientMutationInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ForkCountPayload = {
+    __typename?: 'ForkCountPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    count: Scalars['Int']['output'];
+};
+
+export type ForkDoctorCountType = {
+    __typename?: 'ForkDoctorCountType';
+    code: Scalars['String']['output'];
+    count: Scalars['Int']['output'];
+};
+
+export type ForkDoctorIssueType = {
+    __typename?: 'ForkDoctorIssueType';
+    chapterId?: Maybe<Scalars['Int']['output']>;
+    code: Scalars['String']['output'];
+    detail: Scalars['String']['output'];
+    groupId?: Maybe<Scalars['Int']['output']>;
+    mangaId?: Maybe<Scalars['Int']['output']>;
+    repairable: Scalars['Boolean']['output'];
+};
+
+export type ForkDoctorReportType = {
+    __typename?: 'ForkDoctorReportType';
+    counts: Array<ForkDoctorCountType>;
+    createdAt: Scalars['LongString']['output'];
+    dryRun: Scalars['Boolean']['output'];
+    issues: Array<ForkDoctorIssueType>;
+    repaired: Scalars['Int']['output'];
+};
+
+export type ForkDuplicateCandidateType = {
+    __typename?: 'ForkDuplicateCandidateType';
+    breakdown: Array<ForkDuplicateSignalType>;
+    mangaIdA: Scalars['Int']['output'];
+    mangaIdB: Scalars['Int']['output'];
+    score: Scalars['Int']['output'];
+    sequelBlocked: Scalars['Boolean']['output'];
+    strong: Scalars['Boolean']['output'];
+};
+
+export type ForkDuplicateSignalType = {
+    __typename?: 'ForkDuplicateSignalType';
+    signal: Scalars['String']['output'];
+    similarity: Scalars['Float']['output'];
+    weight: Scalars['Float']['output'];
+};
+
 export enum ForkFeaturesAvailableStatus {
     Available = 'AVAILABLE',
     DisabledBySetting = 'DISABLED_BY_SETTING',
     DisabledByStockMode = 'DISABLED_BY_STOCK_MODE',
     Unavailable = 'UNAVAILABLE',
 }
+
+export type ForkJournalEntryType = {
+    __typename?: 'ForkJournalEntryType';
+    createdAt: Scalars['LongString']['output'];
+    errorMessage?: Maybe<Scalars['String']['output']>;
+    groupId?: Maybe<Scalars['Int']['output']>;
+    id: Scalars['Int']['output'];
+    mangaId?: Maybe<Scalars['Int']['output']>;
+    operation: Scalars['String']['output'];
+    reversible: Scalars['Boolean']['output'];
+    state: Scalars['String']['output'];
+    undoneAt?: Maybe<Scalars['LongString']['output']>;
+};
+
+export type ForkJournalPayload = {
+    __typename?: 'ForkJournalPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    journalId: Scalars['Int']['output'];
+};
+
+export enum ForkLifecycleAction {
+    RemoveMerged = 'REMOVE_MERGED',
+    RemoveSourceFromMerge = 'REMOVE_SOURCE_FROM_MERGE',
+    SoftRemove = 'SOFT_REMOVE',
+    Unmerge = 'UNMERGE',
+}
+
+export type ForkLifecyclePreviewType = {
+    __typename?: 'ForkLifecyclePreviewType';
+    action: ForkLifecycleAction;
+    materializedFilesDeleted: Scalars['Int']['output'];
+    sourceFilesDeleted: Scalars['Int']['output'];
+    sourceImpact: Scalars['String']['output'];
+    sourceRowsDeleted: Scalars['Int']['output'];
+    sourcesRestored: Array<Scalars['Int']['output']>;
+    targetState: ForkMangaState;
+    virtualChaptersRemoved: Scalars['Int']['output'];
+    writesProgressBack: Scalars['Boolean']['output'];
+};
+
+export type ForkLifecycleResultType = {
+    __typename?: 'ForkLifecycleResultType';
+    journalId: Scalars['Int']['output'];
+    progressWrittenBack: Scalars['Int']['output'];
+};
+
+export enum ForkLinkKind {
+    Chapter = 'CHAPTER',
+    Part = 'PART',
+    Parts = 'PARTS',
+}
+
+export enum ForkLinkStatus {
+    NeedsReview = 'NEEDS_REVIEW',
+    Ok = 'OK',
+    SourceMissing = 'SOURCE_MISSING',
+}
+
+export enum ForkMangaState {
+    Active = 'ACTIVE',
+    HiddenByMerge = 'HIDDEN_BY_MERGE',
+    SoftRemoved = 'SOFT_REMOVED',
+}
+
+export type ForkMangaStateType = {
+    __typename?: 'ForkMangaStateType';
+    isMerged: Scalars['Boolean']['output'];
+    mangaId: Scalars['Int']['output'];
+    mergedIntoMangaId?: Maybe<Scalars['Int']['output']>;
+    state: ForkMangaState;
+};
+
+export type ForkMergeInfoType = {
+    __typename?: 'ForkMergeInfoType';
+    chapterLinks: Array<ForkChapterLinkType>;
+    coverSourceMangaId?: Maybe<Scalars['Int']['output']>;
+    excludedEntryKeys: Array<Scalars['String']['output']>;
+    groupId: Scalars['Int']['output'];
+    mergedMangaId: Scalars['Int']['output'];
+    mode: ForkMergeMode;
+    partDefinitions: Array<ForkPartDefinitionType>;
+    progressSyncStatus: ForkProgressSyncStatus;
+    sources: Array<ForkMergeSourceType>;
+};
+
+export enum ForkMergeMode {
+    Mirror = 'MIRROR',
+    Sequence = 'SEQUENCE',
+    Split = 'SPLIT',
+}
+
+export type ForkMergePlanEntryType = {
+    __typename?: 'ForkMergePlanEntryType';
+    entryKey: Scalars['String']['output'];
+    fallbackSourceMangaIds: Array<Scalars['Int']['output']>;
+    kind: ForkLinkKind;
+    name: Scalars['String']['output'];
+    needsManualChoice: Scalars['Boolean']['output'];
+    number: Scalars['Float']['output'];
+    scanlator?: Maybe<Scalars['String']['output']>;
+    sourceChapterId: Scalars['Int']['output'];
+    sourceMangaId: Scalars['Int']['output'];
+};
+
+export type ForkMergePreviewType = {
+    __typename?: 'ForkMergePreviewType';
+    chapterCount: Scalars['Int']['output'];
+    entries: Array<ForkMergePlanEntryType>;
+    excludedEntryKeys: Array<Scalars['String']['output']>;
+    sources: Array<ForkPreviewSourceType>;
+    warnings: Array<Scalars['String']['output']>;
+};
+
+export type ForkMergeResultType = {
+    __typename?: 'ForkMergeResultType';
+    chapterCount: Scalars['Int']['output'];
+    chaptersAdded: Scalars['Int']['output'];
+    chaptersRemoved: Scalars['Int']['output'];
+    chaptersUpdated: Scalars['Int']['output'];
+    groupId: Scalars['Int']['output'];
+    journalId: Scalars['Int']['output'];
+    mergedMangaId: Scalars['Int']['output'];
+    warnings: Array<Scalars['String']['output']>;
+};
+
+export type ForkMergeSourceType = {
+    __typename?: 'ForkMergeSourceType';
+    enabled: Scalars['Boolean']['output'];
+    offset: Scalars['Float']['output'];
+    rank: Scalars['Int']['output'];
+    sourceId: Scalars['String']['output'];
+    sourceMangaId: Scalars['Int']['output'];
+    state: ForkMangaState;
+    title: Scalars['String']['output'];
+};
+
+export type ForkMergeUpdateResultType = {
+    __typename?: 'ForkMergeUpdateResultType';
+    chapterCount: Scalars['Int']['output'];
+    chaptersAdded: Scalars['Int']['output'];
+    chaptersRemoved: Scalars['Int']['output'];
+    flaggedForReview: Scalars['Int']['output'];
+    mergedMangaId: Scalars['Int']['output'];
+    sources: Array<ForkSourceUpdateResultType>;
+};
+
+export type ForkMigrationCheckType = {
+    __typename?: 'ForkMigrationCheckType';
+    allowed: Scalars['Boolean']['output'];
+    mangaId: Scalars['Int']['output'];
+    reason?: Maybe<Scalars['String']['output']>;
+};
+
+export type ForkPartDefinitionType = {
+    __typename?: 'ForkPartDefinitionType';
+    key: Scalars['String']['output'];
+    name: Scalars['String']['output'];
+    number: Scalars['Float']['output'];
+    pageCount: Scalars['Int']['output'];
+    sourceChapterIds: Array<Scalars['Int']['output']>;
+};
+
+export type ForkPreviewSourceType = {
+    __typename?: 'ForkPreviewSourceType';
+    chapterCount: Scalars['Int']['output'];
+    sourceMangaId: Scalars['Int']['output'];
+    title: Scalars['String']['output'];
+};
+
+export enum ForkProgressSyncStatus {
+    NeedsReview = 'NEEDS_REVIEW',
+    Off = 'OFF',
+    Synced = 'SYNCED',
+}
+
+export type ForkPurgePreviewType = {
+    __typename?: 'ForkPurgePreviewType';
+    expiresAt: Scalars['LongString']['output'];
+    libraryRemovals: Scalars['Int']['output'];
+    mangaIds: Array<Scalars['Int']['output']>;
+    mergedMangaRows: Scalars['Int']['output'];
+    nonce: Scalars['String']['output'];
+    sourceFilesDeleted: Scalars['Int']['output'];
+    sourceRowsDeleted: Scalars['Int']['output'];
+    virtualChapterRows: Scalars['Int']['output'];
+};
+
+export type ForkReconcilePayload = {
+    __typename?: 'ForkReconcilePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    result: ForkReconcileResultType;
+};
+
+export type ForkReconcileResultType = {
+    __typename?: 'ForkReconcileResultType';
+    chapterCount: Scalars['Int']['output'];
+    chaptersAdded: Scalars['Int']['output'];
+    chaptersRemoved: Scalars['Int']['output'];
+    chaptersUpdated: Scalars['Int']['output'];
+};
+
+export type ForkReindexOrphanType = {
+    __typename?: 'ForkReindexOrphanType';
+    chapterIds: Array<Scalars['Int']['output']>;
+    mangaId: Scalars['Int']['output'];
+    match: Scalars['String']['output'];
+    path: Scalars['String']['output'];
+};
+
+export type ForkReindexReportType = {
+    __typename?: 'ForkReindexReportType';
+    createdAt: Scalars['LongString']['output'];
+    flaggedButMissing: Array<Scalars['Int']['output']>;
+    orphans: Array<ForkReindexOrphanType>;
+    presentButUnflagged: Array<Scalars['Int']['output']>;
+    skippedMergedManga: Scalars['Int']['output'];
+};
+
+export type ForkSourceOffsetInput = {
+    offset: Scalars['Float']['input'];
+    sourceMangaId: Scalars['Int']['input'];
+};
+
+export type ForkSourceUpdateResultType = {
+    __typename?: 'ForkSourceUpdateResultType';
+    error?: Maybe<Scalars['String']['output']>;
+    ok: Scalars['Boolean']['output'];
+    sourceMangaId: Scalars['Int']['output'];
+};
+
+export type ForkTrashItemType = {
+    __typename?: 'ForkTrashItemType';
+    isMerged: Scalars['Boolean']['output'];
+    mangaId: Scalars['Int']['output'];
+    ownerGroupId?: Maybe<Scalars['Int']['output']>;
+    purgeAfter: Scalars['LongString']['output'];
+    reason?: Maybe<Scalars['String']['output']>;
+    removedAt: Scalars['LongString']['output'];
+    title: Scalars['String']['output'];
+};
 
 export type GlobalMetaNodeList = NodeList & {
     __typename?: 'GlobalMetaNodeList';
@@ -1069,6 +1437,13 @@ export type GroupFilter = {
 export type HeaderFilter = {
     __typename?: 'HeaderFilter';
     name: Scalars['String']['output'];
+};
+
+export type IgnoreDuplicatePairInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    ignore?: InputMaybe<Scalars['Boolean']['input']>;
+    mangaIdA: Scalars['Int']['input'];
+    mangaIdB: Scalars['Int']['input'];
 };
 
 export enum IncludeOrExclude {
@@ -1163,6 +1538,24 @@ export type LibraryUpdateStatus = {
 export type LibraryUpdateStatusChangedInput = {
     /** Sets a max number of updates that can be contained in a updater update message.Everything above this limit will be omitted and the "updateStatus" should be re-fetched via the corresponding query. Due to the graphql subscription execution strategy not supporting batching for data loaders, the data loaders run into the n+1 problem, which can cause the server to get unresponsive until the status update has been handled. This is an issue e.g. when starting an update. */
     maxUpdates?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type LifecycleActionInput = {
+    action: ForkLifecycleAction;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    deleteMaterializedDownloads?: InputMaybe<Scalars['Boolean']['input']>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+    mangaId: Scalars['Int']['input'];
+    reason?: InputMaybe<Scalars['String']['input']>;
+    restoreSources?: InputMaybe<Scalars['Boolean']['input']>;
+    sourceMangaId?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type LifecycleActionPayload = {
+    __typename?: 'LifecycleActionPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    preview: ForkLifecyclePreviewType;
+    result?: Maybe<ForkLifecycleResultType>;
 };
 
 export type ListPreference = {
@@ -1427,6 +1820,12 @@ export enum MergeChapterDisplay {
     Original = 'ORIGINAL',
 }
 
+export type MergeChaptersInput = {
+    chapterIds: Array<Scalars['Int']['input']>;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    name?: InputMaybe<Scalars['String']['input']>;
+};
+
 export enum MergeDedupeStrategy {
     ManualPerChapter = 'MANUAL_PER_CHAPTER',
     MostPages = 'MOST_PAGES',
@@ -1449,6 +1848,18 @@ export enum MergeOpdsVisibility {
     Both = 'BOTH',
     MergedOnly = 'MERGED_ONLY',
 }
+
+export type MergePreviewInput = {
+    mode?: InputMaybe<ForkMergeMode>;
+    offsets?: InputMaybe<Array<ForkSourceOffsetInput>>;
+    sourceMangaIds: Array<Scalars['Int']['input']>;
+};
+
+export type MergeSourceInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    groupId: Scalars['Int']['input'];
+    sourceMangaId: Scalars['Int']['input'];
+};
 
 export enum MergeTrackerPolicy {
     Copy = 'COPY',
@@ -1518,14 +1929,19 @@ export type MultiSelectListPreference = {
 export type Mutation = {
     __typename?: 'Mutation';
     addExtensionStore?: Maybe<AddExtensionStorePayload>;
+    addMergeSource: ForkReconcilePayload;
+    applyLifecycleAction: LifecycleActionPayload;
     bindTrack: BindTrackPayload;
     bindTrackRecord?: Maybe<BindTrackRecordPayload>;
     clearCachedImages: ClearCachedImagesPayload;
     clearCookiesAndCache: ClearCookiesAndCachePayload;
     clearDownloader?: Maybe<ClearDownloaderPayload>;
+    confirmPurge: ConfirmPurgePayload;
     connectKoSyncAccount: KoSyncConnectPayload;
     createBackup: CreateBackupPayload;
     createCategory?: Maybe<CreateCategoryPayload>;
+    createMerge: CreateMergePayload;
+    createMerges: CreateMergesPayload;
     deleteCategory?: Maybe<DeleteCategoryPayload>;
     deleteCategoryMeta?: Maybe<DeleteCategoryMetaPayload>;
     deleteCategoryMetas?: Maybe<DeleteCategoryMetasPayload>;
@@ -1541,6 +1957,7 @@ export type Mutation = {
     deleteSourceMetas?: Maybe<DeleteSourceMetasPayload>;
     dequeueChapterDownload?: Maybe<DequeueChapterDownloadPayload>;
     dequeueChapterDownloads?: Maybe<DequeueChapterDownloadsPayload>;
+    doctorRun: DoctorRunPayload;
     enqueueChapterDownload?: Maybe<EnqueueChapterDownloadPayload>;
     enqueueChapterDownloads?: Maybe<EnqueueChapterDownloadsPayload>;
     fetchChapterPages?: Maybe<FetchChapterPagesPayload>;
@@ -1552,21 +1969,32 @@ export type Mutation = {
     fetchMangaAndChapters?: Maybe<FetchMangaAndChaptersPayload>;
     fetchSourceManga?: Maybe<FetchSourceMangaPayload>;
     fetchTrack: FetchTrackPayload;
+    ignoreDuplicatePair: ForkCountPayload;
     installExternalExtension?: Maybe<InstallExternalExtensionPayload>;
     login: LoginPayload;
     loginTrackerCredentials: LoginTrackerCredentialsPayload;
     loginTrackerOAuth: LoginTrackerOAuthPayload;
     logoutKoSyncAccount: LogoutKoSyncAccountPayload;
     logoutTracker: LogoutTrackerPayload;
+    mergeMergedChapters: ForkReconcilePayload;
+    previewPurge: PreviewPurgePayload;
     pullKoSyncProgress?: Maybe<PullKoSyncProgressPayload>;
     pushKoSyncProgress?: Maybe<PushKoSyncProgressPayload>;
+    refreshDuplicateSignatures: ForkCountPayload;
+    refreshMergedManga: RefreshMergedMangaPayload;
     refreshToken: RefreshTokenPayload;
+    reindexAdopt: ReindexAdoptPayload;
+    reindexFixFlags: ForkCountPayload;
+    reindexScan: ReindexScanPayload;
+    removeChapterPartDefinition: ForkReconcilePayload;
     removeExtensionStore?: Maybe<RemoveExtensionStorePayload>;
     reorderChapterDownload?: Maybe<ReorderChapterDownloadPayload>;
     reorderChapterDownloads?: Maybe<ReorderChapterDownloadPayload>;
+    reorderMergeSources: ForkReconcilePayload;
     resetSettings: ResetSettingsPayload;
     resetWebUIUpdateStatus?: Maybe<WebUiUpdateStatus>;
     restoreBackup: RestoreBackupPayload;
+    restoreFromTrash: ForkJournalPayload;
     setCategoryMeta?: Maybe<SetCategoryMetaPayload>;
     setCategoryMetas?: Maybe<SetCategoryMetasPayload>;
     setChapterMeta?: Maybe<SetChapterMetaPayload>;
@@ -1575,14 +2003,22 @@ export type Mutation = {
     setGlobalMetas?: Maybe<SetGlobalMetasPayload>;
     setMangaMeta?: Maybe<SetMangaMetaPayload>;
     setMangaMetas?: Maybe<SetMangaMetasPayload>;
+    setMergeCover: SetMergeCoverPayload;
+    setMergeEntry: ForkReconcilePayload;
+    setMergeOffsets: ForkReconcilePayload;
     setSettings: SetSettingsPayload;
     setSourceMeta?: Maybe<SetSourceMetaPayload>;
     setSourceMetas?: Maybe<SetSourceMetasPayload>;
+    splitMergedChapter: ForkReconcilePayload;
+    splitSeries: SplitSeriesPayload;
     startDownloader?: Maybe<StartDownloaderPayload>;
     startSync: StartSyncPayload;
     stopDownloader?: Maybe<StopDownloaderPayload>;
     trackProgress?: Maybe<TrackProgressPayload>;
     unbindTrack: UnbindTrackPayload;
+    undoForkOperation: ForkJournalPayload;
+    undoMergeChange: ForkReconcilePayload;
+    undoReindexAdopt: ForkCountPayload;
     updateCategories?: Maybe<UpdateCategoriesPayload>;
     updateCategory?: Maybe<UpdateCategoryPayload>;
     updateCategoryManga?: Maybe<UpdateCategoryMangaPayload>;
@@ -1607,6 +2043,14 @@ export type MutationAddExtensionStoreArgs = {
     input: AddExtensionStoreInput;
 };
 
+export type MutationAddMergeSourceArgs = {
+    input: MergeSourceInput;
+};
+
+export type MutationApplyLifecycleActionArgs = {
+    input: LifecycleActionInput;
+};
+
 export type MutationBindTrackArgs = {
     input: BindTrackInput;
 };
@@ -1627,6 +2071,10 @@ export type MutationClearDownloaderArgs = {
     input: ClearDownloaderInput;
 };
 
+export type MutationConfirmPurgeArgs = {
+    input: ConfirmPurgeInput;
+};
+
 export type MutationConnectKoSyncAccountArgs = {
     input: ConnectKoSyncAccountInput;
 };
@@ -1637,6 +2085,14 @@ export type MutationCreateBackupArgs = {
 
 export type MutationCreateCategoryArgs = {
     input: CreateCategoryInput;
+};
+
+export type MutationCreateMergeArgs = {
+    input: CreateMergeInput;
+};
+
+export type MutationCreateMergesArgs = {
+    input: CreateMergesInput;
 };
 
 export type MutationDeleteCategoryArgs = {
@@ -1699,6 +2155,10 @@ export type MutationDequeueChapterDownloadsArgs = {
     input: DequeueChapterDownloadsInput;
 };
 
+export type MutationDoctorRunArgs = {
+    input: DoctorRunInput;
+};
+
 export type MutationEnqueueChapterDownloadArgs = {
     input: EnqueueChapterDownloadInput;
 };
@@ -1735,6 +2195,10 @@ export type MutationFetchTrackArgs = {
     input: FetchTrackInput;
 };
 
+export type MutationIgnoreDuplicatePairArgs = {
+    input: IgnoreDuplicatePairInput;
+};
+
 export type MutationInstallExternalExtensionArgs = {
     input: InstallExternalExtensionInput;
 };
@@ -1759,6 +2223,14 @@ export type MutationLogoutTrackerArgs = {
     input: LogoutTrackerInput;
 };
 
+export type MutationMergeMergedChaptersArgs = {
+    input: MergeChaptersInput;
+};
+
+export type MutationPreviewPurgeArgs = {
+    input: PreviewPurgeInput;
+};
+
 export type MutationPullKoSyncProgressArgs = {
     input: PullKoSyncProgressInput;
 };
@@ -1767,8 +2239,32 @@ export type MutationPushKoSyncProgressArgs = {
     input: PushKoSyncProgressInput;
 };
 
+export type MutationRefreshDuplicateSignaturesArgs = {
+    input: ForkClientMutationInput;
+};
+
+export type MutationRefreshMergedMangaArgs = {
+    input: RefreshMergedMangaInput;
+};
+
 export type MutationRefreshTokenArgs = {
     input: RefreshTokenInput;
+};
+
+export type MutationReindexAdoptArgs = {
+    input: ReindexAdoptInput;
+};
+
+export type MutationReindexFixFlagsArgs = {
+    input: ReindexFixFlagsInput;
+};
+
+export type MutationReindexScanArgs = {
+    input: ReindexScanInput;
+};
+
+export type MutationRemoveChapterPartDefinitionArgs = {
+    input: RemovePartDefinitionInput;
 };
 
 export type MutationRemoveExtensionStoreArgs = {
@@ -1783,12 +2279,20 @@ export type MutationReorderChapterDownloadsArgs = {
     input: ReorderChapterDownloadsInput;
 };
 
+export type MutationReorderMergeSourcesArgs = {
+    input: ReorderMergeSourcesInput;
+};
+
 export type MutationResetSettingsArgs = {
     input: ResetSettingsInput;
 };
 
 export type MutationRestoreBackupArgs = {
     input: RestoreBackupInput;
+};
+
+export type MutationRestoreFromTrashArgs = {
+    input: RestoreFromTrashInput;
 };
 
 export type MutationSetCategoryMetaArgs = {
@@ -1823,6 +2327,18 @@ export type MutationSetMangaMetasArgs = {
     input: SetMangaMetasInput;
 };
 
+export type MutationSetMergeCoverArgs = {
+    input: SetMergeCoverInput;
+};
+
+export type MutationSetMergeEntryArgs = {
+    input: SetMergeEntryInput;
+};
+
+export type MutationSetMergeOffsetsArgs = {
+    input: SetMergeOffsetsInput;
+};
+
 export type MutationSetSettingsArgs = {
     input: SetSettingsInput;
 };
@@ -1833,6 +2349,14 @@ export type MutationSetSourceMetaArgs = {
 
 export type MutationSetSourceMetasArgs = {
     input: SetSourceMetasInput;
+};
+
+export type MutationSplitMergedChapterArgs = {
+    input: SplitMergedChapterInput;
+};
+
+export type MutationSplitSeriesArgs = {
+    input: SplitSeriesInput;
 };
 
 export type MutationStartDownloaderArgs = {
@@ -1853,6 +2377,18 @@ export type MutationTrackProgressArgs = {
 
 export type MutationUnbindTrackArgs = {
     input: UnbindTrackInput;
+};
+
+export type MutationUndoForkOperationArgs = {
+    input: UndoForkOperationInput;
+};
+
+export type MutationUndoMergeChangeArgs = {
+    input: UndoMergeChangeInput;
+};
+
+export type MutationUndoReindexAdoptArgs = {
+    input: UndoReindexAdoptInput;
 };
 
 export type MutationUpdateCategoriesArgs = {
@@ -2306,6 +2842,17 @@ export type Preference =
     | MultiSelectListPreference
     | SwitchPreference;
 
+export type PreviewPurgeInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    mangaIds: Array<Scalars['Int']['input']>;
+};
+
+export type PreviewPurgePayload = {
+    __typename?: 'PreviewPurgePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    preview: ForkPurgePreviewType;
+};
+
 export enum ProgressBookmarkPolicy {
     FollowLatest = 'FOLLOW_LATEST',
     Union = 'UNION',
@@ -2356,12 +2903,17 @@ export type Query = {
     chapters: ChapterNodeList;
     checkForServerUpdates: Array<CheckForServerUpdatesPayload>;
     checkForWebUIUpdate: WebUiUpdateCheck;
+    doctorLastReport?: Maybe<ForkDoctorReportType>;
     downloadStatus: DownloadStatus;
+    duplicateCandidates: Array<ForkDuplicateCandidateType>;
     extension: ExtensionType;
     extensionStore: ExtensionStoreType;
     extensionStores: ExtensionStoreNodeList;
     extensions: ExtensionNodeList;
     forkFeaturesAvailable: ForkFeaturesAvailableStatus;
+    forkJournal: Array<ForkJournalEntryType>;
+    forkMangaStates: Array<ForkMangaStateType>;
+    forkMigrationCheck: ForkMigrationCheckType;
     getWebUIUpdateStatus: WebUiUpdateStatus;
     koSyncStatus: KoSyncStatusPayload;
     lastSyncStatus?: Maybe<SyncStatus>;
@@ -2369,8 +2921,12 @@ export type Query = {
     libraryUpdateStatus: LibraryUpdateStatus;
     manga: MangaType;
     mangas: MangaNodeList;
+    mergeInfo?: Maybe<ForkMergeInfoType>;
+    mergePreview: ForkMergePreviewType;
+    mergeSuggestions: Array<ForkDuplicateCandidateType>;
     meta: GlobalMetaType;
     metas: GlobalMetaNodeList;
+    reindexLastReport?: Maybe<ForkReindexReportType>;
     restoreStatus?: Maybe<BackupRestoreStatus>;
     searchTracker: SearchTrackerPayload;
     settings: SettingsType;
@@ -2380,6 +2936,7 @@ export type Query = {
     trackRecords: TrackRecordNodeList;
     tracker: TrackerType;
     trackers: TrackerNodeList;
+    trashMangas: Array<ForkTrashItemType>;
     /** @deprecated Replaced with libraryUpdateStatus, replace with libraryUpdateStatus */
     updateStatus: UpdateStatus;
     validateBackup: ValidateBackupResult;
@@ -2415,6 +2972,11 @@ export type QueryChaptersArgs = {
     order?: InputMaybe<Array<ChapterOrderInput>>;
 };
 
+export type QueryDuplicateCandidatesArgs = {
+    limit?: InputMaybe<Scalars['Int']['input']>;
+    mangaId?: InputMaybe<Scalars['Int']['input']>;
+};
+
 export type QueryExtensionArgs = {
     pkgName: Scalars['String']['input'];
 };
@@ -2445,6 +3007,18 @@ export type QueryExtensionsArgs = {
     order?: InputMaybe<Array<ExtensionOrderInput>>;
 };
 
+export type QueryForkJournalArgs = {
+    limit?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type QueryForkMangaStatesArgs = {
+    mangaIds: Array<Scalars['Int']['input']>;
+};
+
+export type QueryForkMigrationCheckArgs = {
+    mangaId: Scalars['Int']['input'];
+};
+
 export type QueryMangaArgs = {
     id: Scalars['Int']['input'];
 };
@@ -2458,6 +3032,18 @@ export type QueryMangasArgs = {
     last?: InputMaybe<Scalars['Int']['input']>;
     offset?: InputMaybe<Scalars['Int']['input']>;
     order?: InputMaybe<Array<MangaOrderInput>>;
+};
+
+export type QueryMergeInfoArgs = {
+    mangaId: Scalars['Int']['input'];
+};
+
+export type QueryMergePreviewArgs = {
+    input: MergePreviewInput;
+};
+
+export type QueryMergeSuggestionsArgs = {
+    limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type QueryMetaArgs = {
@@ -2531,6 +3117,18 @@ export type QueryValidateBackupArgs = {
     input: ValidateBackupInput;
 };
 
+export type RefreshMergedMangaInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    fetchSources?: InputMaybe<Scalars['Boolean']['input']>;
+    mangaId: Scalars['Int']['input'];
+};
+
+export type RefreshMergedMangaPayload = {
+    __typename?: 'RefreshMergedMangaPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    result: ForkMergeUpdateResultType;
+};
+
 export type RefreshTokenInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     refreshToken: Scalars['String']['input'];
@@ -2542,10 +3140,47 @@ export type RefreshTokenPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
 };
 
+export type ReindexAdoptInput = {
+    adoptions: Array<ReindexAdoptionInput>;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+    mode?: InputMaybe<ReindexAdoptMode>;
+};
+
 export enum ReindexAdoptMode {
     Copy = 'COPY',
     Move = 'MOVE',
 }
+
+export type ReindexAdoptPayload = {
+    __typename?: 'ReindexAdoptPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    journalIds: Array<Scalars['Int']['output']>;
+};
+
+export type ReindexAdoptionInput = {
+    chapterId: Scalars['Int']['input'];
+    confirmFuzzy?: InputMaybe<Scalars['Boolean']['input']>;
+    path: Scalars['String']['input'];
+};
+
+export type ReindexFixFlagsInput = {
+    clearMissingChapterIds?: InputMaybe<Array<Scalars['Int']['input']>>;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+    markPresentChapterIds?: InputMaybe<Array<Scalars['Int']['input']>>;
+};
+
+export type ReindexScanInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    mangaIds?: InputMaybe<Array<Scalars['Int']['input']>>;
+};
+
+export type ReindexScanPayload = {
+    __typename?: 'ReindexScanPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    report: ForkReindexReportType;
+};
 
 export type RemoveExtensionStoreInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
@@ -2556,6 +3191,12 @@ export type RemoveExtensionStorePayload = {
     __typename?: 'RemoveExtensionStorePayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
     extensionStore?: Maybe<ExtensionStoreType>;
+};
+
+export type RemovePartDefinitionInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    groupId: Scalars['Int']['input'];
+    key: Scalars['String']['input'];
 };
 
 export type ReorderChapterDownloadInput = {
@@ -2573,6 +3214,12 @@ export type ReorderChapterDownloadPayload = {
 export type ReorderChapterDownloadsInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     reorders: Array<ChapterDownloadReorderInput>;
+};
+
+export type ReorderMergeSourcesInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    groupId: Scalars['Int']['input'];
+    sourceMangaIds: Array<Scalars['Int']['input']>;
 };
 
 export type ResetSettingsInput = {
@@ -2596,6 +3243,11 @@ export type RestoreBackupPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
     id: Scalars['String']['output'];
     status?: Maybe<BackupRestoreStatus>;
+};
+
+export type RestoreFromTrashInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    mangaId: Scalars['Int']['input'];
 };
 
 export type SearchTrackerInput = {
@@ -2724,6 +3376,33 @@ export type SetMangaMetasPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
     mangas: Array<MangaType>;
     metas: Array<MangaMetaType>;
+};
+
+export type SetMergeCoverInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    coverSourceMangaId?: InputMaybe<Scalars['Int']['input']>;
+    groupId: Scalars['Int']['input'];
+};
+
+export type SetMergeCoverPayload = {
+    __typename?: 'SetMergeCoverPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    groupId: Scalars['Int']['output'];
+};
+
+export type SetMergeEntryInput = {
+    clearPreferredSource?: InputMaybe<Scalars['Boolean']['input']>;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    entryKey: Scalars['String']['input'];
+    excluded?: InputMaybe<Scalars['Boolean']['input']>;
+    groupId: Scalars['Int']['input'];
+    preferredSourceMangaId?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type SetMergeOffsetsInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    groupId: Scalars['Int']['input'];
+    offsets: Array<ForkSourceOffsetInput>;
 };
 
 export type SetSettingsInput = {
@@ -3250,6 +3929,31 @@ export type SourceType = {
     supportsLatest: Scalars['Boolean']['output'];
 };
 
+export type SplitMergedChapterInput = {
+    chapterId: Scalars['Int']['input'];
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    splitAtPages: Array<Scalars['Int']['input']>;
+};
+
+export type SplitSeriesInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+    mangaId: Scalars['Int']['input'];
+    views: Array<SplitViewInput>;
+};
+
+export type SplitSeriesPayload = {
+    __typename?: 'SplitSeriesPayload';
+    chapterCounts: Array<Scalars['Int']['output']>;
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    createdMangaIds: Array<Scalars['Int']['output']>;
+};
+
+export type SplitViewInput = {
+    chapterIds: Array<Scalars['Int']['input']>;
+    title: Scalars['String']['input'];
+};
+
 export type StartDownloaderInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
 };
@@ -3628,6 +4332,21 @@ export type UnbindTrackPayload = {
     __typename?: 'UnbindTrackPayload';
     clientMutationId?: Maybe<Scalars['String']['output']>;
     trackRecord?: Maybe<TrackRecordType>;
+};
+
+export type UndoForkOperationInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    journalId: Scalars['Int']['input'];
+};
+
+export type UndoMergeChangeInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    journalId: Scalars['Int']['input'];
+};
+
+export type UndoReindexAdoptInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    journalId: Scalars['Int']['input'];
 };
 
 export type UpdateCategoriesInput = {

@@ -16,6 +16,7 @@ import Label from '@mui/icons-material/Label';
 import { useMemo, useState } from 'react';
 import SyncAltIcon from '@mui/icons-material/SyncAlt';
 import SyncIcon from '@mui/icons-material/Sync';
+import MergeIcon from '@mui/icons-material/Merge';
 import Dialog from '@mui/material/Dialog';
 import { AwaitableComponent } from 'awaitable-component';
 import { useLingui } from '@lingui/react/macro';
@@ -44,6 +45,10 @@ import type {
 import { MANGA_ACTION_TO_TRANSLATION } from '@/features/manga/Manga.constants.ts';
 import { CategorySelect } from '@/features/category/components/CategorySelect.tsx';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
+import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
+import { isMergedManga } from '@/features/fork/Fork.constants.ts';
+import { MergeWizardDialog } from '@/features/fork/components/MergeWizardDialog.tsx';
+import { MergeManagerDialog } from '@/features/fork/components/MergeManagerDialog.tsx';
 
 type BaseProps = { onClose: () => void; setHideMenu: (hide: boolean) => void };
 
@@ -77,6 +82,7 @@ export const MangaActionMenuItems = ({
     const [isTrackDialogOpen, setIsTrackDialogOpen] = useState(false);
 
     const isSingleMode = !!manga;
+    const forkFeatures = useForkFeatures();
 
     const getMenuItemTitle = createGetMenuItemTitle(isSingleMode, MANGA_ACTION_TO_TRANSLATION);
     const shouldShowMenuItem = createShouldShowMenuItem(isSingleMode);
@@ -156,6 +162,29 @@ export const MangaActionMenuItems = ({
                     disabled={isMenuItemDisabled(!readMangas.length)}
                     onClick={() => performAction('mark_as_unread', readMangas)}
                     title={getMenuItemTitle('mark_as_unread', readMangas.length)}
+                />
+            )}
+            {forkFeatures.merge && !isSingleMode && (
+                <MenuItem
+                    Icon={MergeIcon}
+                    disabled={selectedMangas.length < 2}
+                    onClick={() => {
+                        AwaitableComponent.show(MergeWizardDialog, { mangaIds: Mangas.getIds(selectedMangas) });
+                        setHideMenu(true);
+                        onClose();
+                    }}
+                    title={t`Merge selected (${selectedMangas.length})`}
+                />
+            )}
+            {forkFeatures.merge && isSingleMode && isMergedManga(manga) && (
+                <MenuItem
+                    Icon={MergeIcon}
+                    onClick={() => {
+                        AwaitableComponent.show(MergeManagerDialog, { mangaId: manga.id });
+                        setHideMenu(true);
+                        onClose();
+                    }}
+                    title={t`Manage merge`}
                 />
             )}
             <MenuItem

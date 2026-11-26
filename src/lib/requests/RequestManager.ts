@@ -26,6 +26,8 @@ import { BaseClient } from '@/lib/requests/client/BaseClient.ts';
 import type {
     AddExtensionStoreMutation,
     AddExtensionStoreMutationVariables,
+    ApplyLifecycleActionMutation,
+    ApplyLifecycleActionMutationVariables,
     CheckForServerUpdatesQuery,
     CheckForServerUpdatesQueryVariables,
     CheckForWebuiUpdateQuery,
@@ -34,10 +36,14 @@ import type {
     ClearDownloaderMutationVariables,
     ClearServerCacheMutation,
     ClearServerCacheMutationVariables,
+    ConfirmPurgeMutation,
+    ConfirmPurgeMutationVariables,
     CreateBackupMutation,
     CreateBackupMutationVariables,
     CreateCategoryMutation,
     CreateCategoryMutationVariables,
+    CreateMergeMutation,
+    CreateMergeMutationVariables,
     DeleteCategoryMutation,
     DeleteCategoryMutationVariables,
     DeleteDownloadedChapterMutation,
@@ -48,6 +54,8 @@ import type {
     DequeueChapterDownloadMutationVariables,
     DequeueChapterDownloadsMutation,
     DequeueChapterDownloadsMutationVariables,
+    DoctorRunMutation,
+    DoctorRunMutationVariables,
     DownloadStatusSubscription,
     DownloadStatusSubscriptionVariables,
     EnqueueChapterDownloadMutation,
@@ -68,32 +76,46 @@ import type {
     GetChaptersMangaQueryVariables,
     GetChaptersUpdatesQuery,
     GetChaptersUpdatesQueryVariables,
+    GetDoctorLastReportQuery,
+    GetDoctorLastReportQueryVariables,
     GetDownloadStatusQuery,
     GetDownloadStatusQueryVariables,
+    GetDuplicateCandidatesQuery,
+    GetDuplicateCandidatesQueryVariables,
     GetExtensionQuery,
     GetExtensionQueryVariables,
-    GetExtensionsFetchMutation,
-    GetExtensionsFetchMutationVariables,
-    GetExtensionsQuery,
-    GetExtensionsQueryVariables,
     GetExtensionStoreQuery,
     GetExtensionStoreQueryVariables,
     GetExtensionStoresQuery,
     GetExtensionStoresQueryVariables,
+    GetExtensionsFetchMutation,
+    GetExtensionsFetchMutationVariables,
+    GetExtensionsQuery,
+    GetExtensionsQueryVariables,
+    GetForkJournalQuery,
+    GetForkJournalQueryVariables,
+    GetForkMigrationCheckQuery,
+    GetForkMigrationCheckQueryVariables,
     GetGlobalMetadatasQuery,
     GetGlobalMetadatasQueryVariables,
     GetKoSyncStatusQuery,
     GetKoSyncStatusQueryVariables,
     GetLastUpdateTimestampQuery,
     GetLastUpdateTimestampQueryVariables,
-    GetMangasLibraryQuery,
-    GetMangasLibraryQueryVariables,
     GetMangaToMigrateQuery,
     GetMangaToMigrateQueryVariables,
     GetMangaToMigrateToFetchMutation,
     GetMangaToMigrateToFetchMutationVariables,
+    GetMangasLibraryQuery,
+    GetMangasLibraryQueryVariables,
+    GetMergeInfoQuery,
+    GetMergeInfoQueryVariables,
+    GetMergePreviewQuery,
+    GetMergePreviewQueryVariables,
     GetMigratableSourcesQuery,
     GetMigratableSourcesQueryVariables,
+    GetReindexLastReportQuery,
+    GetReindexLastReportQueryVariables,
     GetRestoreStatusQuery,
     GetRestoreStatusQueryVariables,
     GetServerSettingsQuery,
@@ -104,28 +126,48 @@ import type {
     GetSourcesListQueryVariables,
     GetSyncStatusQuery,
     GetSyncStatusQueryVariables,
+    GetTrashMangasQuery,
+    GetTrashMangasQueryVariables,
     GetUpdateStatusQuery,
     GetUpdateStatusQueryVariables,
     GetWebuiUpdateStatusQuery,
     GetWebuiUpdateStatusQueryVariables,
+    IgnoreDuplicatePairMutation,
+    IgnoreDuplicatePairMutationVariables,
     InstallExternalExtensionMutation,
     InstallExternalExtensionMutationVariables,
     KoSyncLoginMutation,
     KoSyncLoginMutationVariables,
     KoSyncLogoutMutation,
     KoSyncLogoutMutationVariables,
+    PreviewPurgeMutation,
+    PreviewPurgeMutationVariables,
     RefreshMangaMutation,
     RefreshMangaMutationVariables,
+    RefreshMergedMangaMutation,
+    RefreshMergedMangaMutationVariables,
+    ReindexFixFlagsMutation,
+    ReindexFixFlagsMutationVariables,
+    ReindexScanMutation,
+    ReindexScanMutationVariables,
     RemoveExtensionStoreMutation,
     RemoveExtensionStoreMutationVariables,
     ReorderChapterDownloadMutation,
     ReorderChapterDownloadMutationVariables,
     ReorderChapterDownloadsMutation,
     ReorderChapterDownloadsMutationVariables,
+    ReorderMergeSourcesMutation,
+    ReorderMergeSourcesMutationVariables,
     ResetWebuiUpdateStatusMutation,
     ResetWebuiUpdateStatusMutationVariables,
     RestoreBackupMutation,
     RestoreBackupMutationVariables,
+    RestoreFromTrashMutation,
+    RestoreFromTrashMutationVariables,
+    SetMergeEntryMutation,
+    SetMergeEntryMutationVariables,
+    SplitMergedChapterMutation,
+    SplitMergedChapterMutationVariables,
     StartDownloaderMutation,
     StartDownloaderMutationVariables,
     StartSyncMutation,
@@ -154,6 +196,8 @@ import type {
     TrackerUnbindMutationVariables,
     TrackerUpdateBindMutation,
     TrackerUpdateBindMutationVariables,
+    UndoForkOperationMutation,
+    UndoForkOperationMutationVariables,
     UpdateCategoryMetadataMutation,
     UpdateCategoryMetadataMutationVariables,
     UpdateCategoryMutation,
@@ -184,8 +228,6 @@ import type {
     UpdateMangasCategoriesMutationVariables,
     UpdateMangasMutation,
     UpdateMangasMutationVariables,
-    UpdaterSubscription,
-    UpdaterSubscriptionVariables,
     UpdateServerSettingsMutation,
     UpdateServerSettingsMutationVariables,
     UpdateSourceMetadataMutation,
@@ -194,6 +236,8 @@ import type {
     UpdateSourcePreferencesMutationVariables,
     UpdateWebuiMutation,
     UpdateWebuiMutationVariables,
+    UpdaterSubscription,
+    UpdaterSubscriptionVariables,
     UserLoginMutation,
     UserLoginMutationVariables,
     UserRefreshMutation,
@@ -361,6 +405,32 @@ import { SYNC_SUBSCRIPTION } from '@/lib/graphql/sync/SyncSubscription.ts';
 import { START_SYNC } from '@/lib/graphql/sync/SyncMutation.ts';
 import { GET_SYNC_STATUS } from '@/lib/graphql/sync/SyncQuery.ts';
 import { WEBVIEW_CLEAR_CACHE_COOKIES } from '@/lib/graphql/web-view/WebViewMutation.ts';
+import {
+    GET_DOCTOR_LAST_REPORT,
+    GET_DUPLICATE_CANDIDATES,
+    GET_FORK_JOURNAL,
+    GET_FORK_MIGRATION_CHECK,
+    GET_MERGE_INFO,
+    GET_MERGE_PREVIEW,
+    GET_REINDEX_LAST_REPORT,
+    GET_TRASH_MANGAS,
+} from '@/lib/graphql/fork/ForkQuery.ts';
+import {
+    APPLY_LIFECYCLE_ACTION,
+    CONFIRM_PURGE,
+    CREATE_MERGE,
+    DOCTOR_RUN,
+    IGNORE_DUPLICATE_PAIR,
+    PREVIEW_PURGE,
+    REFRESH_MERGED_MANGA,
+    REINDEX_FIX_FLAGS,
+    REINDEX_SCAN,
+    REORDER_MERGE_SOURCES,
+    RESTORE_FROM_TRASH,
+    SET_MERGE_ENTRY,
+    SPLIT_MERGED_CHAPTER,
+    UNDO_FORK_OPERATION,
+} from '@/lib/graphql/fork/ForkMutation.ts';
 
 enum GQLMethod {
     QUERY = 'QUERY',
@@ -3995,6 +4065,274 @@ export class RequestManager {
         options?: MutationOptions<WebviewClearCacheCookiesMutation, WebviewClearCacheCookiesMutationVariables>,
     ): AbortableApolloUseMutationResponse<WebviewClearCacheCookiesMutation, WebuiUpdateSubscriptionVariables> {
         return this.doRequest(GQLMethod.USE_MUTATION, WEBVIEW_CLEAR_CACHE_COOKIES, {}, options);
+    }
+
+    // ── Fork (Suwayomi Next): merge, lifecycle and maintenance ──
+    public useGetMergeInfo(
+        mangaId: number,
+        options?: QueryHookOptions<GetMergeInfoQuery, GetMergeInfoQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetMergeInfoQuery, GetMergeInfoQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_MERGE_INFO, { mangaId }, options);
+    }
+
+    public useGetTrashMangas(
+        options?: QueryHookOptions<GetTrashMangasQuery, GetTrashMangasQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetTrashMangasQuery, GetTrashMangasQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_TRASH_MANGAS, {}, options);
+    }
+
+    public useGetForkJournal(
+        limit: number | undefined,
+        options?: QueryHookOptions<GetForkJournalQuery, GetForkJournalQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetForkJournalQuery, GetForkJournalQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_FORK_JOURNAL, { limit }, options);
+    }
+
+    public useGetDuplicateCandidates(
+        variables: GetDuplicateCandidatesQueryVariables,
+        options?: QueryHookOptions<GetDuplicateCandidatesQuery, GetDuplicateCandidatesQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetDuplicateCandidatesQuery, GetDuplicateCandidatesQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_DUPLICATE_CANDIDATES, variables, options);
+    }
+
+    public useGetDoctorLastReport(
+        options?: QueryHookOptions<GetDoctorLastReportQuery, GetDoctorLastReportQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetDoctorLastReportQuery, GetDoctorLastReportQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_DOCTOR_LAST_REPORT, {}, options);
+    }
+
+    public useGetReindexLastReport(
+        options?: QueryHookOptions<GetReindexLastReportQuery, GetReindexLastReportQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetReindexLastReportQuery, GetReindexLastReportQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_REINDEX_LAST_REPORT, {}, options);
+    }
+
+    public getMergePreview(
+        variables: GetMergePreviewQueryVariables,
+        options?: QueryOptions<GetMergePreviewQueryVariables, GetMergePreviewQuery>,
+    ): AbortabaleApolloQueryResponse<GetMergePreviewQuery> {
+        return this.doRequest(GQLMethod.QUERY, GET_MERGE_PREVIEW, variables, { fetchPolicy: 'no-cache', ...options });
+    }
+
+    public getForkMigrationCheck(
+        mangaId: number,
+        options?: QueryOptions<GetForkMigrationCheckQueryVariables, GetForkMigrationCheckQuery>,
+    ): AbortabaleApolloQueryResponse<GetForkMigrationCheckQuery> {
+        return this.doRequest(
+            GQLMethod.QUERY,
+            GET_FORK_MIGRATION_CHECK,
+            { mangaId },
+            { fetchPolicy: 'no-cache', ...options },
+        );
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public createMerge(
+        variables: CreateMergeMutationVariables,
+        options?: MutationOptions<CreateMergeMutation, CreateMergeMutationVariables>,
+    ): AbortableApolloMutationResponse<CreateMergeMutation> {
+        const result = this.doRequest<CreateMergeMutation, CreateMergeMutationVariables>(
+            GQLMethod.MUTATION,
+            CREATE_MERGE,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public reorderMergeSources(
+        variables: ReorderMergeSourcesMutationVariables,
+        options?: MutationOptions<ReorderMergeSourcesMutation, ReorderMergeSourcesMutationVariables>,
+    ): AbortableApolloMutationResponse<ReorderMergeSourcesMutation> {
+        const result = this.doRequest<ReorderMergeSourcesMutation, ReorderMergeSourcesMutationVariables>(
+            GQLMethod.MUTATION,
+            REORDER_MERGE_SOURCES,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public setMergeEntry(
+        variables: SetMergeEntryMutationVariables,
+        options?: MutationOptions<SetMergeEntryMutation, SetMergeEntryMutationVariables>,
+    ): AbortableApolloMutationResponse<SetMergeEntryMutation> {
+        const result = this.doRequest<SetMergeEntryMutation, SetMergeEntryMutationVariables>(
+            GQLMethod.MUTATION,
+            SET_MERGE_ENTRY,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public refreshMergedManga(
+        variables: RefreshMergedMangaMutationVariables,
+        options?: MutationOptions<RefreshMergedMangaMutation, RefreshMergedMangaMutationVariables>,
+    ): AbortableApolloMutationResponse<RefreshMergedMangaMutation> {
+        const result = this.doRequest<RefreshMergedMangaMutation, RefreshMergedMangaMutationVariables>(
+            GQLMethod.MUTATION,
+            REFRESH_MERGED_MANGA,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public splitMergedChapter(
+        variables: SplitMergedChapterMutationVariables,
+        options?: MutationOptions<SplitMergedChapterMutation, SplitMergedChapterMutationVariables>,
+    ): AbortableApolloMutationResponse<SplitMergedChapterMutation> {
+        const result = this.doRequest<SplitMergedChapterMutation, SplitMergedChapterMutationVariables>(
+            GQLMethod.MUTATION,
+            SPLIT_MERGED_CHAPTER,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public applyLifecycleAction(
+        variables: ApplyLifecycleActionMutationVariables,
+        options?: MutationOptions<ApplyLifecycleActionMutation, ApplyLifecycleActionMutationVariables>,
+    ): AbortableApolloMutationResponse<ApplyLifecycleActionMutation> {
+        const result = this.doRequest<ApplyLifecycleActionMutation, ApplyLifecycleActionMutationVariables>(
+            GQLMethod.MUTATION,
+            APPLY_LIFECYCLE_ACTION,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public restoreFromTrash(
+        variables: RestoreFromTrashMutationVariables,
+        options?: MutationOptions<RestoreFromTrashMutation, RestoreFromTrashMutationVariables>,
+    ): AbortableApolloMutationResponse<RestoreFromTrashMutation> {
+        const result = this.doRequest<RestoreFromTrashMutation, RestoreFromTrashMutationVariables>(
+            GQLMethod.MUTATION,
+            RESTORE_FROM_TRASH,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public confirmPurge(
+        variables: ConfirmPurgeMutationVariables,
+        options?: MutationOptions<ConfirmPurgeMutation, ConfirmPurgeMutationVariables>,
+    ): AbortableApolloMutationResponse<ConfirmPurgeMutation> {
+        const result = this.doRequest<ConfirmPurgeMutation, ConfirmPurgeMutationVariables>(
+            GQLMethod.MUTATION,
+            CONFIRM_PURGE,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public undoForkOperation(
+        variables: UndoForkOperationMutationVariables,
+        options?: MutationOptions<UndoForkOperationMutation, UndoForkOperationMutationVariables>,
+    ): AbortableApolloMutationResponse<UndoForkOperationMutation> {
+        const result = this.doRequest<UndoForkOperationMutation, UndoForkOperationMutationVariables>(
+            GQLMethod.MUTATION,
+            UNDO_FORK_OPERATION,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public ignoreDuplicatePair(
+        variables: IgnoreDuplicatePairMutationVariables,
+        options?: MutationOptions<IgnoreDuplicatePairMutation, IgnoreDuplicatePairMutationVariables>,
+    ): AbortableApolloMutationResponse<IgnoreDuplicatePairMutation> {
+        const result = this.doRequest<IgnoreDuplicatePairMutation, IgnoreDuplicatePairMutationVariables>(
+            GQLMethod.MUTATION,
+            IGNORE_DUPLICATE_PAIR,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public doctorRun(
+        variables: DoctorRunMutationVariables,
+        options?: MutationOptions<DoctorRunMutation, DoctorRunMutationVariables>,
+    ): AbortableApolloMutationResponse<DoctorRunMutation> {
+        const result = this.doRequest<DoctorRunMutation, DoctorRunMutationVariables>(
+            GQLMethod.MUTATION,
+            DOCTOR_RUN,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public reindexScan(
+        variables: ReindexScanMutationVariables,
+        options?: MutationOptions<ReindexScanMutation, ReindexScanMutationVariables>,
+    ): AbortableApolloMutationResponse<ReindexScanMutation> {
+        const result = this.doRequest<ReindexScanMutation, ReindexScanMutationVariables>(
+            GQLMethod.MUTATION,
+            REINDEX_SCAN,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public reindexFixFlags(
+        variables: ReindexFixFlagsMutationVariables,
+        options?: MutationOptions<ReindexFixFlagsMutation, ReindexFixFlagsMutationVariables>,
+    ): AbortableApolloMutationResponse<ReindexFixFlagsMutation> {
+        const result = this.doRequest<ReindexFixFlagsMutation, ReindexFixFlagsMutationVariables>(
+            GQLMethod.MUTATION,
+            REINDEX_FIX_FLAGS,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public previewPurge(
+        variables: PreviewPurgeMutationVariables,
+        options?: MutationOptions<PreviewPurgeMutation, PreviewPurgeMutationVariables>,
+    ): AbortableApolloMutationResponse<PreviewPurgeMutation> {
+        const result = this.doRequest<PreviewPurgeMutation, PreviewPurgeMutationVariables>(
+            GQLMethod.MUTATION,
+            PREVIEW_PURGE,
+            variables,
+            options,
+        );
+        return result;
     }
 }
 

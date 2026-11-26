@@ -1914,6 +1914,522 @@ export type GetExtensionStoresQuery = {
     };
 };
 
+export type ForkMergeInfoFragment = {
+    __typename: 'ForkMergeInfoType';
+    groupId: number;
+    mergedMangaId: number;
+    mode: Types.ForkMergeMode;
+    coverSourceMangaId: number | null;
+    excludedEntryKeys: Array<string>;
+    progressSyncStatus: Types.ForkProgressSyncStatus;
+    sources: Array<{
+        __typename: 'ForkMergeSourceType';
+        sourceMangaId: number;
+        rank: number;
+        offset: number;
+        enabled: boolean;
+        title: string;
+        sourceId: string;
+        state: Types.ForkMangaState;
+    }>;
+    partDefinitions: Array<{
+        __typename: 'ForkPartDefinitionType';
+        key: string;
+        name: string;
+        number: number;
+        pageCount: number;
+        sourceChapterIds: Array<number>;
+    }>;
+    chapterLinks: Array<{
+        __typename: 'ForkChapterLinkType';
+        mergedChapterId: number;
+        sourceChapterId: number | null;
+        sourceMangaId: number;
+        originalNumber: number;
+        originalName: string;
+        originalScanlator: string | null;
+        status: Types.ForkLinkStatus;
+        kind: Types.ForkLinkKind;
+        entryKey: string;
+        pageStart: number | null;
+        pageEnd: number | null;
+        fallbackSourceMangaIds: Array<number>;
+        sourceDownloaded: boolean;
+    }>;
+};
+
+export type ForkLifecyclePreviewFragment = {
+    __typename: 'ForkLifecyclePreviewType';
+    action: Types.ForkLifecycleAction;
+    targetState: Types.ForkMangaState;
+    virtualChaptersRemoved: number;
+    sourcesRestored: Array<number>;
+    sourceRowsDeleted: number;
+    sourceFilesDeleted: number;
+    materializedFilesDeleted: number;
+    writesProgressBack: boolean;
+    sourceImpact: string;
+};
+
+export type ForkDuplicateCandidateFragment = {
+    __typename: 'ForkDuplicateCandidateType';
+    mangaIdA: number;
+    mangaIdB: number;
+    score: number;
+    strong: boolean;
+    sequelBlocked: boolean;
+    breakdown: Array<{ __typename: 'ForkDuplicateSignalType'; signal: string; weight: number; similarity: number }>;
+};
+
+export type ForkDoctorReportFragment = {
+    __typename: 'ForkDoctorReportType';
+    dryRun: boolean;
+    repaired: number;
+    createdAt: string;
+    counts: Array<{ __typename: 'ForkDoctorCountType'; code: string; count: number }>;
+    issues: Array<{
+        __typename: 'ForkDoctorIssueType';
+        code: string;
+        repairable: boolean;
+        mangaId: number | null;
+        chapterId: number | null;
+        groupId: number | null;
+        detail: string;
+    }>;
+};
+
+export type ForkReindexReportFragment = {
+    __typename: 'ForkReindexReportType';
+    flaggedButMissing: Array<number>;
+    presentButUnflagged: Array<number>;
+    skippedMergedManga: number;
+    createdAt: string;
+    orphans: Array<{
+        __typename: 'ForkReindexOrphanType';
+        mangaId: number;
+        path: string;
+        match: string;
+        chapterIds: Array<number>;
+    }>;
+};
+
+export type CreateMergeMutationVariables = Exact<{
+    input: Types.CreateMergeInput;
+}>;
+
+export type CreateMergeMutation = {
+    __typename: 'Mutation';
+    createMerge: {
+        __typename: 'CreateMergePayload';
+        result: {
+            __typename: 'ForkMergeResultType';
+            groupId: number;
+            mergedMangaId: number;
+            journalId: number;
+            chaptersAdded: number;
+            chapterCount: number;
+            warnings: Array<string>;
+        };
+    };
+};
+
+export type ReorderMergeSourcesMutationVariables = Exact<{
+    input: Types.ReorderMergeSourcesInput;
+}>;
+
+export type ReorderMergeSourcesMutation = {
+    __typename: 'Mutation';
+    reorderMergeSources: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type SetMergeEntryMutationVariables = Exact<{
+    input: Types.SetMergeEntryInput;
+}>;
+
+export type SetMergeEntryMutation = {
+    __typename: 'Mutation';
+    setMergeEntry: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type RefreshMergedMangaMutationVariables = Exact<{
+    input: Types.RefreshMergedMangaInput;
+}>;
+
+export type RefreshMergedMangaMutation = {
+    __typename: 'Mutation';
+    refreshMergedManga: {
+        __typename: 'RefreshMergedMangaPayload';
+        result: {
+            __typename: 'ForkMergeUpdateResultType';
+            mergedMangaId: number;
+            chaptersAdded: number;
+            chaptersRemoved: number;
+            chapterCount: number;
+            flaggedForReview: number;
+            sources: Array<{
+                __typename: 'ForkSourceUpdateResultType';
+                sourceMangaId: number;
+                ok: boolean;
+                error: string | null;
+            }>;
+        };
+    };
+};
+
+export type SplitMergedChapterMutationVariables = Exact<{
+    input: Types.SplitMergedChapterInput;
+}>;
+
+export type SplitMergedChapterMutation = {
+    __typename: 'Mutation';
+    splitMergedChapter: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type ApplyLifecycleActionMutationVariables = Exact<{
+    input: Types.LifecycleActionInput;
+}>;
+
+export type ApplyLifecycleActionMutation = {
+    __typename: 'Mutation';
+    applyLifecycleAction: {
+        __typename: 'LifecycleActionPayload';
+        preview: {
+            __typename: 'ForkLifecyclePreviewType';
+            action: Types.ForkLifecycleAction;
+            targetState: Types.ForkMangaState;
+            virtualChaptersRemoved: number;
+            sourcesRestored: Array<number>;
+            sourceRowsDeleted: number;
+            sourceFilesDeleted: number;
+            materializedFilesDeleted: number;
+            writesProgressBack: boolean;
+            sourceImpact: string;
+        };
+        result: { __typename: 'ForkLifecycleResultType'; journalId: number; progressWrittenBack: number } | null;
+    };
+};
+
+export type RestoreFromTrashMutationVariables = Exact<{
+    input: Types.RestoreFromTrashInput;
+}>;
+
+export type RestoreFromTrashMutation = {
+    __typename: 'Mutation';
+    restoreFromTrash: { __typename: 'ForkJournalPayload'; journalId: number };
+};
+
+export type PreviewPurgeMutationVariables = Exact<{
+    input: Types.PreviewPurgeInput;
+}>;
+
+export type PreviewPurgeMutation = {
+    __typename: 'Mutation';
+    previewPurge: {
+        __typename: 'PreviewPurgePayload';
+        preview: {
+            __typename: 'ForkPurgePreviewType';
+            nonce: string;
+            mangaIds: Array<number>;
+            mergedMangaRows: number;
+            virtualChapterRows: number;
+            libraryRemovals: number;
+            sourceRowsDeleted: number;
+            sourceFilesDeleted: number;
+            expiresAt: string;
+        };
+    };
+};
+
+export type ConfirmPurgeMutationVariables = Exact<{
+    input: Types.ConfirmPurgeInput;
+}>;
+
+export type ConfirmPurgeMutation = {
+    __typename: 'Mutation';
+    confirmPurge: { __typename: 'ConfirmPurgePayload'; purged: number };
+};
+
+export type UndoForkOperationMutationVariables = Exact<{
+    input: Types.UndoForkOperationInput;
+}>;
+
+export type UndoForkOperationMutation = {
+    __typename: 'Mutation';
+    undoForkOperation: { __typename: 'ForkJournalPayload'; journalId: number };
+};
+
+export type IgnoreDuplicatePairMutationVariables = Exact<{
+    input: Types.IgnoreDuplicatePairInput;
+}>;
+
+export type IgnoreDuplicatePairMutation = {
+    __typename: 'Mutation';
+    ignoreDuplicatePair: { __typename: 'ForkCountPayload'; count: number };
+};
+
+export type DoctorRunMutationVariables = Exact<{
+    input: Types.DoctorRunInput;
+}>;
+
+export type DoctorRunMutation = {
+    __typename: 'Mutation';
+    doctorRun: {
+        __typename: 'DoctorRunPayload';
+        report: {
+            __typename: 'ForkDoctorReportType';
+            dryRun: boolean;
+            repaired: number;
+            createdAt: string;
+            counts: Array<{ __typename: 'ForkDoctorCountType'; code: string; count: number }>;
+            issues: Array<{
+                __typename: 'ForkDoctorIssueType';
+                code: string;
+                repairable: boolean;
+                mangaId: number | null;
+                chapterId: number | null;
+                groupId: number | null;
+                detail: string;
+            }>;
+        };
+    };
+};
+
+export type ReindexScanMutationVariables = Exact<{
+    input: Types.ReindexScanInput;
+}>;
+
+export type ReindexScanMutation = {
+    __typename: 'Mutation';
+    reindexScan: {
+        __typename: 'ReindexScanPayload';
+        report: {
+            __typename: 'ForkReindexReportType';
+            flaggedButMissing: Array<number>;
+            presentButUnflagged: Array<number>;
+            skippedMergedManga: number;
+            createdAt: string;
+            orphans: Array<{
+                __typename: 'ForkReindexOrphanType';
+                mangaId: number;
+                path: string;
+                match: string;
+                chapterIds: Array<number>;
+            }>;
+        };
+    };
+};
+
+export type ReindexFixFlagsMutationVariables = Exact<{
+    input: Types.ReindexFixFlagsInput;
+}>;
+
+export type ReindexFixFlagsMutation = {
+    __typename: 'Mutation';
+    reindexFixFlags: { __typename: 'ForkCountPayload'; count: number };
+};
+
+export type GetMergeInfoQueryVariables = Exact<{
+    mangaId: number;
+}>;
+
+export type GetMergeInfoQuery = {
+    __typename: 'Query';
+    mergeInfo: {
+        __typename: 'ForkMergeInfoType';
+        groupId: number;
+        mergedMangaId: number;
+        mode: Types.ForkMergeMode;
+        coverSourceMangaId: number | null;
+        excludedEntryKeys: Array<string>;
+        progressSyncStatus: Types.ForkProgressSyncStatus;
+        sources: Array<{
+            __typename: 'ForkMergeSourceType';
+            sourceMangaId: number;
+            rank: number;
+            offset: number;
+            enabled: boolean;
+            title: string;
+            sourceId: string;
+            state: Types.ForkMangaState;
+        }>;
+        partDefinitions: Array<{
+            __typename: 'ForkPartDefinitionType';
+            key: string;
+            name: string;
+            number: number;
+            pageCount: number;
+            sourceChapterIds: Array<number>;
+        }>;
+        chapterLinks: Array<{
+            __typename: 'ForkChapterLinkType';
+            mergedChapterId: number;
+            sourceChapterId: number | null;
+            sourceMangaId: number;
+            originalNumber: number;
+            originalName: string;
+            originalScanlator: string | null;
+            status: Types.ForkLinkStatus;
+            kind: Types.ForkLinkKind;
+            entryKey: string;
+            pageStart: number | null;
+            pageEnd: number | null;
+            fallbackSourceMangaIds: Array<number>;
+            sourceDownloaded: boolean;
+        }>;
+    } | null;
+};
+
+export type GetMergePreviewQueryVariables = Exact<{
+    input: Types.MergePreviewInput;
+}>;
+
+export type GetMergePreviewQuery = {
+    __typename: 'Query';
+    mergePreview: {
+        __typename: 'ForkMergePreviewType';
+        chapterCount: number;
+        excludedEntryKeys: Array<string>;
+        warnings: Array<string>;
+        sources: Array<{
+            __typename: 'ForkPreviewSourceType';
+            sourceMangaId: number;
+            title: string;
+            chapterCount: number;
+        }>;
+        entries: Array<{
+            __typename: 'ForkMergePlanEntryType';
+            entryKey: string;
+            number: number;
+            name: string;
+            scanlator: string | null;
+            sourceMangaId: number;
+            sourceChapterId: number;
+            fallbackSourceMangaIds: Array<number>;
+            kind: Types.ForkLinkKind;
+            needsManualChoice: boolean;
+        }>;
+    };
+};
+
+export type GetTrashMangasQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetTrashMangasQuery = {
+    __typename: 'Query';
+    trashMangas: Array<{
+        __typename: 'ForkTrashItemType';
+        mangaId: number;
+        title: string;
+        reason: string | null;
+        removedAt: string;
+        ownerGroupId: number | null;
+        isMerged: boolean;
+        purgeAfter: string;
+    }>;
+};
+
+export type GetForkJournalQueryVariables = Exact<{
+    limit?: number | null | undefined;
+}>;
+
+export type GetForkJournalQuery = {
+    __typename: 'Query';
+    forkJournal: Array<{
+        __typename: 'ForkJournalEntryType';
+        id: number;
+        operation: string;
+        state: string;
+        groupId: number | null;
+        mangaId: number | null;
+        reversible: boolean;
+        createdAt: string;
+        undoneAt: string | null;
+        errorMessage: string | null;
+    }>;
+};
+
+export type GetForkMigrationCheckQueryVariables = Exact<{
+    mangaId: number;
+}>;
+
+export type GetForkMigrationCheckQuery = {
+    __typename: 'Query';
+    forkMigrationCheck: {
+        __typename: 'ForkMigrationCheckType';
+        mangaId: number;
+        allowed: boolean;
+        reason: string | null;
+    };
+};
+
+export type GetDuplicateCandidatesQueryVariables = Exact<{
+    mangaId?: number | null | undefined;
+    limit?: number | null | undefined;
+}>;
+
+export type GetDuplicateCandidatesQuery = {
+    __typename: 'Query';
+    duplicateCandidates: Array<{
+        __typename: 'ForkDuplicateCandidateType';
+        mangaIdA: number;
+        mangaIdB: number;
+        score: number;
+        strong: boolean;
+        sequelBlocked: boolean;
+        breakdown: Array<{ __typename: 'ForkDuplicateSignalType'; signal: string; weight: number; similarity: number }>;
+    }>;
+};
+
+export type GetDoctorLastReportQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetDoctorLastReportQuery = {
+    __typename: 'Query';
+    doctorLastReport: {
+        __typename: 'ForkDoctorReportType';
+        dryRun: boolean;
+        repaired: number;
+        createdAt: string;
+        counts: Array<{ __typename: 'ForkDoctorCountType'; code: string; count: number }>;
+        issues: Array<{
+            __typename: 'ForkDoctorIssueType';
+            code: string;
+            repairable: boolean;
+            mangaId: number | null;
+            chapterId: number | null;
+            groupId: number | null;
+            detail: string;
+        }>;
+    } | null;
+};
+
+export type GetReindexLastReportQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetReindexLastReportQuery = {
+    __typename: 'Query';
+    reindexLastReport: {
+        __typename: 'ForkReindexReportType';
+        flaggedButMissing: Array<number>;
+        presentButUnflagged: Array<number>;
+        skippedMergedManga: number;
+        createdAt: string;
+        orphans: Array<{
+            __typename: 'ForkReindexOrphanType';
+            mangaId: number;
+            path: string;
+            match: string;
+            chapterIds: Array<number>;
+        }>;
+    } | null;
+};
+
 export type ClearServerCacheMutationVariables = Exact<{
     input: Types.ClearCachedImagesInput;
 }>;

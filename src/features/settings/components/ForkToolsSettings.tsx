@@ -14,6 +14,8 @@ import { useLingui } from '@lingui/react/macro';
 import { NumberSetting } from '@/base/components/settings/NumberSetting.tsx';
 import { SelectSetting } from '@/base/components/settings/SelectSetting.tsx';
 import { ListSubheader } from '@/base/components/lists/ListSubheader.tsx';
+import { ListItemLink } from '@/base/components/lists/ListItemLink.tsx';
+import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import type { ServerSettings } from '@/features/settings/Settings.types.ts';
 import type { PartialSettingsTypeInput } from '@/lib/graphql/generated/graphql-base.types.ts';
 import { ForkFeaturesAvailableStatus } from '@/lib/graphql/generated/graphql-base.types.ts';
@@ -127,6 +129,14 @@ export const ForkToolsSettings = ({ settings, availability, updateSettings }: Fo
             <ListItem>
                 <ListItemText primary={t`Feature availability`} secondary={availabilityText} />
             </ListItem>
+            {availability === ForkFeaturesAvailableStatus.Available && (
+                <ListItemLink to={AppRoutes.settings.children.server.children.forkTools.path}>
+                    <ListItemText
+                        primary={t`Open merge & library tools`}
+                        secondary={t`Trash, history and undo, doctor, download reindex and duplicates.`}
+                    />
+                </ListItemLink>
+            )}
             <ListItem>
                 <ListItemText
                     primary={t`Manga merging`}

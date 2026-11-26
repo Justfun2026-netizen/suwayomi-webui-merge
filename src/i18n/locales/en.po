@@ -134,6 +134,11 @@ msgstr "{0} / {1}"
 msgid "{0} / {1}{2}"
 msgstr "{0} / {1}{2}"
 
+#. placeholder {0}: count.count
+#: src/features/fork/components/ForkPanels.tsx
+msgid "{0} issue(s)"
+msgstr "{0} issue(s)"
+
 #. placeholder {0}: updateStatus.progress
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "{0}% | Updating…"
@@ -297,6 +302,14 @@ msgstr "{count, plural, one {You are about to remove one bookmark} other {You ar
 msgid "{count, plural, one {You are about to remove one entry from your library} other {You are about to remove # entries from your library}}"
 msgstr "{count, plural, one {You are about to remove one entry from your library} other {You are about to remove # entries from your library}}"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "{count} download flag(s) changed."
+msgstr "{count} download flag(s) changed."
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "{count} download flag(s) would change. No files are touched."
+msgstr "{count} download flag(s) would change. No files are touched."
+
 #: src/features/navigation-bar/NavigationBar.constants.ts
 msgid "{count} remaining"
 msgstr "{count} remaining"
@@ -324,6 +337,10 @@ msgstr "{installedExtensionCount, plural, one {# installed} other {# installed}}
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "{libraryMangaCount, plural, one {# entry in library} other {# entries in library}}"
 msgstr "{libraryMangaCount, plural, one {# entry in library} other {# entries in library}}"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "{missing} chapter(s) lost their source or need review."
+msgstr "{missing} chapter(s) lost their source or need review."
 
 #: src/features/chapter/components/ChapterList.tsx
 #: src/features/chapter/components/MissingChaptersInfoSeparator.tsx
@@ -467,6 +484,10 @@ msgstr "Alias score weight"
 msgid "All"
 msgstr "All"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "All sources updated."
+msgstr "All sources updated."
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Allow deleting bookmarked chapters"
 msgstr "Allow deleting bookmarked chapters"
@@ -500,6 +521,10 @@ msgstr "and"
 #: src/features/settings/screens/Settings.tsx
 msgid "Appearance"
 msgstr "Appearance"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Apply flag fixes"
+msgstr "Apply flag fixes"
 
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Apply safe area padding"
@@ -798,6 +823,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
+#: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 #: src/features/migration/components/MigrationOptionsDialog.tsx
@@ -929,6 +955,10 @@ msgstr "Check description"
 msgid "Check for new cover and details when updating library"
 msgstr "Check for new cover and details when updating library"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Check library"
+msgstr "Check library"
+
 #: src/features/source/browse/screens/SourceMangas.tsx
 msgid "Check out"
 msgstr "Check out"
@@ -1032,6 +1062,7 @@ msgstr "Client data"
 
 #: src/base/components/feedback/SnackbarWithDescription.tsx
 #: src/features/app-updates/components/VersionUpdateInfoDialog.tsx
+#: src/features/fork/components/MergeManagerDialog.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 msgid "Close"
 msgstr "Close"
@@ -1071,6 +1102,10 @@ msgstr "Completed"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Compression level"
 msgstr "Compression level"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Confirm"
+msgstr "Confirm"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
@@ -1372,6 +1407,10 @@ msgstr "Create"
 msgid "Create backup"
 msgstr "Create backup"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Create merge"
+msgstr "Create merge"
+
 #: src/features/theme/components/CreateThemeButton.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Create theme"
@@ -1510,6 +1549,10 @@ msgstr "Default category when adding new manga to the library"
 msgid "Default dry run"
 msgstr "Default dry run"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Default from settings"
+msgstr "Default from settings"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Default merge mode"
 msgstr "Default merge mode"
@@ -1599,6 +1642,10 @@ msgstr "Device"
 msgid "Devices"
 msgstr "Devices"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "different season or part"
+msgstr "different season or part"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Disable all fork tools and use stock server behavior."
 msgstr "Disable all fork tools and use stock server behavior."
@@ -1640,6 +1687,10 @@ msgstr "Display file sizes in binary (KiB, MiB, GiB) instead of decimal (KB, MB,
 msgid "Display mode"
 msgstr "Display mode"
 
+#: src/features/fork/screens/ForkTools.tsx
+msgid "Doctor"
+msgstr "Doctor"
+
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Document matching method"
 msgstr "Document matching method"
@@ -1655,6 +1706,10 @@ msgstr "Don't show this dialog again"
 #: src/features/migration/screens/MigrationExecute.tsx
 msgid "Done"
 msgstr "Done"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Done. You can undo this from Merge & library tools > History."
+msgstr "Done. You can undo this from Merge & library tools > History."
 
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Double page"
@@ -1729,6 +1784,10 @@ msgstr "Downloads"
 msgid "Drag to prioritize"
 msgstr "Drag to prioritize"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Dry run is the default (setting). Turn it off to apply changes."
+msgstr "Dry run is the default (setting). Turn it off to apply changes."
+
 #: src/features/theme/Themes.ts
 msgid "Dune"
 msgstr "Dune"
@@ -1749,6 +1808,10 @@ msgstr "Duplicate detection"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Duplicated entries"
 msgstr "Duplicated entries"
+
+#: src/features/fork/screens/ForkTools.tsx
+msgid "Duplicates"
+msgstr "Duplicates"
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Dynamic theme colors on manga page"
@@ -2265,6 +2328,7 @@ msgid "Hikari connection pool"
 msgstr "Hikari connection pool"
 
 #: src/features/backup/Backup.constants.ts
+#: src/features/fork/screens/ForkTools.tsx
 #: src/features/history/screens/History.tsx
 #: src/features/history/screens/HistorySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
@@ -2667,6 +2731,7 @@ msgid "Loading theme fonts…"
 msgstr "Loading theme fonts…"
 
 #: src/base/components/settings/SelectSetting.tsx
+#: src/features/fork/components/MergeManagerDialog.tsx
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -2721,6 +2786,11 @@ msgstr "Logging in to {trackerName}…"
 #: src/features/manga/Manga.constants.ts
 msgid "entry-type-detection-long-strip"
 msgstr "Long strip"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+#: src/features/manga/components/MangaActionMenuItems.tsx
+msgid "Manage merge"
+msgstr "Manage merge"
 
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Manage your existing devices.\n"
@@ -2816,6 +2886,11 @@ msgstr "Mark selected as read"
 msgid "Mark selected as unread"
 msgstr "Mark selected as unread"
 
+#. placeholder {0}: shown.flaggedButMissing.length
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Marked downloaded but missing: {0}"
+msgstr "Marked downloaded but missing: {0}"
+
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "Match based on chapter number"
 msgstr "Match based on chapter number"
@@ -2856,6 +2931,11 @@ msgstr "Medium"
 msgid "Menu"
 msgstr "Menu"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Merge"
+msgstr "Merge"
+
+#: src/features/fork/screens/ForkTools.tsx
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Merge & library tools"
 msgstr "Merge & library tools"
@@ -2863,6 +2943,19 @@ msgstr "Merge & library tools"
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Merge & library tools are unavailable because fork database migration failed. Check server logs."
 msgstr "Merge & library tools are unavailable because fork database migration failed. Check server logs."
+
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Merge manga"
+msgstr "Merge manga"
+
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Merge mode"
+msgstr "Merge mode"
+
+#. placeholder {0}: selectedMangas.length
+#: src/features/manga/components/MangaActionMenuItems.tsx
+msgid "Merge selected ({0})"
+msgstr "Merge selected ({0})"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Merged and source manga"
@@ -2875,6 +2968,16 @@ msgstr "Merged chapter display"
 #: src/features/settings/Settings.constants.ts
 msgid "Merged chapter progress wins"
 msgstr "Merged chapter progress wins"
+
+#. placeholder {0}: result.chapterCount
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Merged manga created with {0} chapters."
+msgstr "Merged manga created with {0} chapters."
+
+#. placeholder {0}: purge.mergedMangaRows
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Merged manga deleted: {0}"
+msgstr "Merged manga deleted: {0}"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Merged manga only"
@@ -2959,6 +3062,10 @@ msgstr "Minty Miracles"
 msgid "Minute"
 msgstr "Minute"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Mirror (same series on several sources)"
+msgstr "Mirror (same series on several sources)"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Mirror sources"
 msgstr "Mirror sources"
@@ -2993,6 +3100,10 @@ msgstr "Most pages"
 msgid "Mountain Sunset"
 msgstr "Mountain Sunset"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Move down"
+msgstr "Move down"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Move original"
 msgstr "Move original"
@@ -3013,6 +3124,15 @@ msgstr "Move to bottom"
 msgid "Move to top"
 msgstr "Move to top"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Move to trash"
+msgstr "Move to trash"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Move up"
+msgstr "Move up"
+
 #: src/base/utils/Languages.ts
 #: src/features/extension/Extensions.constants.ts
 msgid "Multi"
@@ -3026,6 +3146,10 @@ msgstr "Multiply"
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Name"
 msgstr "Name"
+
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "needs a manual source choice"
+msgstr "needs a manual source choice"
 
 #: src/features/backup/Backup.utils.ts
 #: src/features/settings/screens/ServerSettings.tsx
@@ -3074,6 +3198,10 @@ msgstr "No chapters matching filter"
 msgid "No downloads"
 msgstr "No downloads"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "No issues found."
+msgstr "No issues found."
+
 #: src/features/global-search/screens/SearchAll.tsx
 #: src/features/manga/components/MangaGrid.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
@@ -3090,9 +3218,17 @@ msgstr "No manga matches this filter"
 msgid "No match found"
 msgstr "No match found"
 
+#: src/features/fork/screens/ForkTools.tsx
+msgid "No merge or library tool is enabled. Enable them in Settings > Server."
+msgstr "No merge or library tool is enabled. Enable them in Settings > Server."
+
 #: src/features/reader/viewer/ReaderChapterViewer.tsx
 msgid "No pages found"
 msgstr "No pages found"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "No possible duplicates found."
+msgstr "No possible duplicates found."
 
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "No sources available to migrate to"
@@ -3118,6 +3254,10 @@ msgstr "None"
 #: src/features/settings/Settings.constants.ts
 msgid "Normalized chapter names"
 msgstr "Normalized chapter names"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Not a duplicate"
+msgstr "Not a duplicate"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
@@ -3250,6 +3390,10 @@ msgstr "Open in browser"
 msgid "Open in WebView"
 msgstr "Open in WebView"
 
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Open merge & library tools"
+msgstr "Open merge & library tools"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingExitMode.tsx
 msgid "Open page on exit"
 msgstr "Open page on exit"
@@ -3372,6 +3516,8 @@ msgstr "Preference for blocking migration of a manga used as a merge source. F13
 msgid "Preference for source pin controls in browse and migration screens. F13 control wiring is not yet implemented."
 msgstr "Preference for source pin controls in browse and migration screens. F13 control wiring is not yet implemented."
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+#: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Preferred source"
 msgstr "Preferred source"
@@ -3379,6 +3525,11 @@ msgstr "Preferred source"
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Preload images"
 msgstr "Preload images"
+
+#. placeholder {0}: shown.presentButUnflagged.length
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Present but not marked: {0}"
+msgstr "Present but not marked: {0}"
 
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 msgid "Press keys"
@@ -3392,9 +3543,14 @@ msgstr "Prevent synchronized progress from changing a read chapter back to unrea
 msgid "Prevents content from overlapping device cutouts and screen edges"
 msgstr "Prevents content from overlapping device cutouts and screen edges"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Preview"
 msgstr "Preview"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Preview flag fixes"
+msgstr "Preview flag fixes"
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Preview proposed changes before applying any reindex repairs."
@@ -3439,6 +3595,14 @@ msgstr "Progress bookmark policy"
 msgid "Progress conflict policy"
 msgstr "Progress conflict policy"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Progress needs review"
+msgstr "Progress needs review"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Progress synced with source"
+msgstr "Progress synced with source"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Progress synchronization direction"
 msgstr "Progress synchronization direction"
@@ -3454,6 +3618,19 @@ msgstr "Publishing finished"
 #: src/features/settings/screens/Appearance.tsx
 msgid "Pure black dark mode"
 msgstr "Pure black dark mode"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Purge permanently"
+msgstr "Purge permanently"
+
+#. placeholder {0}: result?.confirmPurge.purged ?? 0
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Purged {0} item(s)."
+msgstr "Purged {0} item(s)."
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "purged after"
+msgstr "purged after"
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarSize.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingPageGap.tsx
@@ -3499,6 +3676,10 @@ msgstr "Reading direction"
 msgid "Reading mode"
 msgstr "Reading mode"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Reading progress is written back to the sources first."
+msgstr "Reading progress is written back to the sources first."
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Reapply merge filters, exclusions and duplicate choices after source updates."
 msgstr "Reapply merge filters, exclusions and duplicate choices after source updates."
@@ -3535,6 +3716,10 @@ msgstr "Red"
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Refresh"
 msgstr "Refresh"
+
+#: src/features/fork/screens/ForkTools.tsx
+msgid "Reindex downloads"
+msgstr "Reindex downloads"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Releasing"
@@ -3585,9 +3770,31 @@ msgstr "Remove non library manga from categories"
 msgid "Remove selected from the library"
 msgstr "Remove selected from the library"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Remove source from merge"
+msgstr "Remove source from merge"
+
+#. placeholder {0}: purge.libraryRemovals
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Removed from library: {0}"
+msgstr "Removed from library: {0}"
+
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Removed non library manga from categories"
 msgstr "Removed non library manga from categories"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Repair repairable issues"
+msgstr "Repair repairable issues"
+
+#. placeholder {0}: shown.repaired
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Repaired {0} issue(s)."
+msgstr "Repaired {0} issue(s)."
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Report only (nothing changed)."
+msgstr "Report only (nothing changed)."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Require online access"
@@ -3619,6 +3826,7 @@ msgid "Response fallback"
 msgstr "Response fallback"
 
 #: src/features/backup/component/BackupValidationDialog.tsx
+#: src/features/fork/components/ForkPanels.tsx
 msgid "Restore"
 msgstr "Restore"
 
@@ -3629,6 +3837,10 @@ msgstr "Restore Backup"
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Restore sources when a merged manga is removed"
 msgstr "Restore sources when a merged manga is removed"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Restored."
+msgstr "Restored."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Restoring"
@@ -3723,6 +3935,10 @@ msgstr "Saving theme changes…"
 #: src/features/reader/settings/layout/components/ReaderSettingPageScaleMode.tsx
 msgid "Scale type"
 msgstr "Scale type"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Scan downloads"
+msgstr "Scan downloads"
 
 #: src/features/chapter/components/ChapterExcludeSanlatorsFilter.tsx
 msgid "Scanlator"
@@ -3861,6 +4077,10 @@ msgstr "Selected"
 #: src/features/reader/filters/settings/components/ReaderSettingSepia.tsx
 msgid "Sepia"
 msgstr "Sepia"
+
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Sequence (parts or seasons in order)"
+msgstr "Sequence (parts or seasons in order)"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Sequence sources"
@@ -4155,6 +4375,11 @@ msgstr "Sort"
 msgid "Source"
 msgstr "Source"
 
+#. placeholder {0}: index + 1
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Source {0}"
+msgstr "Source {0}"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Source chapter progress wins"
 msgstr "Source chapter progress wins"
@@ -4167,6 +4392,22 @@ msgstr "Source Configuration"
 msgid "Source entry — {sourceTitle}"
 msgstr "Source entry — {sourceTitle}"
 
+#. placeholder {0}: pending.preview.sourceFilesDeleted
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Source files deleted: {0}"
+msgstr "Source files deleted: {0}"
+
+#. placeholder {0}: pending.preview.sourceRowsDeleted
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Source manga deleted: {0}"
+msgstr "Source manga deleted: {0}"
+
+#. placeholder {0}: purge.sourceRowsDeleted
+#. placeholder {1}: purge.sourceFilesDeleted
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Source manga deleted: {0}; source files deleted: {1}"
+msgstr "Source manga deleted: {0}; source files deleted: {1}"
+
 #: src/features/chapter/components/ChapterOptions.tsx
 msgid "Source title"
 msgstr "Source title"
@@ -4174,6 +4415,11 @@ msgstr "Source title"
 #: src/features/browse/screens/BrowseSettings.tsx
 msgid "Sources"
 msgstr "Sources"
+
+#. placeholder {0}: pending.preview.sourcesRestored.length
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Sources made visible again: {0}"
+msgstr "Sources made visible again: {0}"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Stable"
@@ -4369,6 +4615,10 @@ msgstr "The cache of the client (browser, electron) should get cleared alongside
 msgid "The category is empty"
 msgstr "The category is empty"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "The first manga is the preferred source. Source manga stay in your library and keep their categories, trackers and downloads; they are only hidden while the merge exists."
+msgstr "The first manga is the preferred source. Source manga stay in your library and keep their categories, trackers and downloads; they are only hidden while the merge exists."
+
 #: src/features/backup/component/BackupValidationDialog.tsx
 msgid "The following sources are not installed:"
 msgstr "The following sources are not installed:"
@@ -4384,6 +4634,11 @@ msgstr "The login will be handled by the client."
 #: src/features/settings/Settings.constants.ts
 msgid "The login will be handled by the server."
 msgstr "The login will be handled by the server."
+
+#. placeholder {0}: preview.chapterCount
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "The merged manga will have {0} chapters."
+msgstr "The merged manga will have {0} chapters."
 
 #: src/features/migration/MigrationManager.ts
 msgid "The migration runs on the client on the current device, NOT the server.\n"
@@ -4425,9 +4680,17 @@ msgstr "The previous chapter has a different scanlator than the current one.\n"
 "Previous: {nextScanlator}\n"
 "Current: {currentScanlator}"
 
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "The server returned no result."
+msgstr "The server returned no result."
+
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "The theme name must be unique and has a limit of 16 characters"
 msgstr "The theme name must be unique and has a limit of 16 characters"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "The trash is empty."
+msgstr "The trash is empty."
 
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 #: src/features/settings/screens/Appearance.tsx
@@ -4467,6 +4730,14 @@ msgstr "This icon will be shown on the system that is running the server"
 msgid "This is the latest version"
 msgstr "This is the latest version"
 
+#: src/features/manga/services/Mangas.ts
+msgid "This manga cannot be migrated."
+msgstr "This manga cannot be migrated."
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "This manga is not a merged manga."
+msgstr "This manga is not a merged manga."
+
 #: src/features/source/browse/components/SourceOptions.tsx
 msgid "This will delete the saved search \"{savedSearch}\""
 msgstr "This will delete the saved search \"{savedSearch}\""
@@ -4482,6 +4753,10 @@ msgstr "Thumbnail similarity score weight"
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Tiny"
 msgstr "Tiny"
+
+#: src/features/fork/components/MergeWizardDialog.tsx
+msgid "Title (optional)"
+msgstr "Title (optional)"
 
 #: src/base/utils/DateHelper.ts
 msgid "Today"
@@ -4558,9 +4833,17 @@ msgstr "Trackers"
 msgid "Tracking"
 msgstr "Tracking"
 
+#: src/features/fork/screens/ForkTools.tsx
+msgid "Trash"
+msgstr "Trash"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Trash retention days"
 msgstr "Trash retention days"
+
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Trash, history and undo, doctor, download reindex and duplicates."
+msgstr "Trash, history and undo, doctor, download reindex and duplicates."
 
 #: src/features/theme/Themes.ts
 msgid "Tree Frog Green"
@@ -4574,6 +4857,10 @@ msgstr "Try another source when a page list or image fails."
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Type"
 msgstr "Type"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Type PURGE to permanently delete the listed items. This cannot be undone."
+msgstr "Type PURGE to permanently delete the listed items. This cannot be undone."
 
 #: src/features/settings/Settings.constants.ts
 msgid "UI Login"
@@ -4629,6 +4916,14 @@ msgstr "Unable to load sources"
 msgid "Understood"
 msgstr "Understood"
 
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Undo"
+msgstr "Undo"
+
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Undone."
+msgstr "Undone."
+
 #: src/features/extension/Extensions.constants.ts
 msgid "Uninstall"
 msgstr "Uninstall"
@@ -4648,6 +4943,15 @@ msgstr "Unknown"
 #: src/features/migration/MigrationManager.ts
 msgid "Unknown source"
 msgstr "Unknown source"
+
+#. placeholder {0}: shown.orphans.length
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Unmatched files or folders: {0}"
+msgstr "Unmatched files or folders: {0}"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Unmerge"
+msgstr "Unmerge"
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Unnumbered chapter matching"
@@ -4717,10 +5021,18 @@ msgstr "Update progress after manually marking as read"
 msgid "Update progress after reading"
 msgstr "Update progress after reading"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Update sources"
+msgstr "Update sources"
+
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Updated version"
 msgstr "Updated version"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Updated; {failed} source(s) failed and were skipped."
+msgstr "Updated; {failed} source(s) failed and were skipped."
 
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/updates/screens/Updates.tsx
@@ -4806,6 +5118,16 @@ msgstr "Version"
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Vertical"
 msgstr "Vertical"
+
+#. placeholder {0}: purge.virtualChapterRows
+#: src/features/fork/components/ForkPanels.tsx
+msgid "Virtual chapters deleted: {0}"
+msgstr "Virtual chapters deleted: {0}"
+
+#. placeholder {0}: pending.preview.virtualChaptersRemoved
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Virtual chapters removed: {0}"
+msgstr "Virtual chapters removed: {0}"
 
 #: src/features/settings/Settings.constants.ts
 msgid "VUI"

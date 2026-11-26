@@ -1,0 +1,168 @@
+/*
+ * Copyright (C) Contributors to the Suwayomi project
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+import gql from 'graphql-tag';
+import { FORK_DOCTOR_REPORT, FORK_LIFECYCLE_PREVIEW, FORK_REINDEX_REPORT } from '@/lib/graphql/fork/ForkFragments.ts';
+
+export const CREATE_MERGE = gql`
+    mutation CREATE_MERGE($input: CreateMergeInput!) {
+        createMerge(input: $input) {
+            result {
+                groupId
+                mergedMangaId
+                journalId
+                chaptersAdded
+                chapterCount
+                warnings
+            }
+        }
+    }
+`;
+
+export const REORDER_MERGE_SOURCES = gql`
+    mutation REORDER_MERGE_SOURCES($input: ReorderMergeSourcesInput!) {
+        reorderMergeSources(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const SET_MERGE_ENTRY = gql`
+    mutation SET_MERGE_ENTRY($input: SetMergeEntryInput!) {
+        setMergeEntry(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const REFRESH_MERGED_MANGA = gql`
+    mutation REFRESH_MERGED_MANGA($input: RefreshMergedMangaInput!) {
+        refreshMergedManga(input: $input) {
+            result {
+                mergedMangaId
+                chaptersAdded
+                chaptersRemoved
+                chapterCount
+                flaggedForReview
+                sources {
+                    sourceMangaId
+                    ok
+                    error
+                }
+            }
+        }
+    }
+`;
+
+export const SPLIT_MERGED_CHAPTER = gql`
+    mutation SPLIT_MERGED_CHAPTER($input: SplitMergedChapterInput!) {
+        splitMergedChapter(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const APPLY_LIFECYCLE_ACTION = gql`
+    ${FORK_LIFECYCLE_PREVIEW}
+    mutation APPLY_LIFECYCLE_ACTION($input: LifecycleActionInput!) {
+        applyLifecycleAction(input: $input) {
+            preview {
+                ...FORK_LIFECYCLE_PREVIEW
+            }
+            result {
+                journalId
+                progressWrittenBack
+            }
+        }
+    }
+`;
+
+export const RESTORE_FROM_TRASH = gql`
+    mutation RESTORE_FROM_TRASH($input: RestoreFromTrashInput!) {
+        restoreFromTrash(input: $input) {
+            journalId
+        }
+    }
+`;
+
+export const PREVIEW_PURGE = gql`
+    mutation PREVIEW_PURGE($input: PreviewPurgeInput!) {
+        previewPurge(input: $input) {
+            preview {
+                nonce
+                mangaIds
+                mergedMangaRows
+                virtualChapterRows
+                libraryRemovals
+                sourceRowsDeleted
+                sourceFilesDeleted
+                expiresAt
+            }
+        }
+    }
+`;
+
+export const CONFIRM_PURGE = gql`
+    mutation CONFIRM_PURGE($input: ConfirmPurgeInput!) {
+        confirmPurge(input: $input) {
+            purged
+        }
+    }
+`;
+
+export const UNDO_FORK_OPERATION = gql`
+    mutation UNDO_FORK_OPERATION($input: UndoForkOperationInput!) {
+        undoForkOperation(input: $input) {
+            journalId
+        }
+    }
+`;
+
+export const IGNORE_DUPLICATE_PAIR = gql`
+    mutation IGNORE_DUPLICATE_PAIR($input: IgnoreDuplicatePairInput!) {
+        ignoreDuplicatePair(input: $input) {
+            count
+        }
+    }
+`;
+
+export const DOCTOR_RUN = gql`
+    ${FORK_DOCTOR_REPORT}
+    mutation DOCTOR_RUN($input: DoctorRunInput!) {
+        doctorRun(input: $input) {
+            report {
+                ...FORK_DOCTOR_REPORT
+            }
+        }
+    }
+`;
+
+export const REINDEX_SCAN = gql`
+    ${FORK_REINDEX_REPORT}
+    mutation REINDEX_SCAN($input: ReindexScanInput!) {
+        reindexScan(input: $input) {
+            report {
+                ...FORK_REINDEX_REPORT
+            }
+        }
+    }
+`;
+
+export const REINDEX_FIX_FLAGS = gql`
+    mutation REINDEX_FIX_FLAGS($input: ReindexFixFlagsInput!) {
+        reindexFixFlags(input: $input) {
+            count
+        }
+    }
+`;

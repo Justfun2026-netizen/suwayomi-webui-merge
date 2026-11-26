@@ -101,6 +101,12 @@ export const AppRoutes = {
             server: {
                 match: 'server',
                 path: '/settings/server',
+                children: {
+                    forkTools: {
+                        match: 'fork-tools',
+                        path: '/settings/server/fork-tools',
+                    },
+                },
             },
             webui: {
                 match: 'webui',
