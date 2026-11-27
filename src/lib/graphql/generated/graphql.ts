@@ -2370,6 +2370,15 @@ export type GetForkMigrationCheckQuery = {
     };
 };
 
+export type GetForkMangaStatesQueryVariables = Exact<{
+    mangaIds: Array<number> | number;
+}>;
+
+export type GetForkMangaStatesQuery = {
+    __typename: 'Query';
+    forkMangaStates: Array<{ __typename: 'ForkMangaStateType'; mangaId: number; mergedIntoMangaId: number | null }>;
+};
+
 export type GetDuplicateCandidatesQueryVariables = Exact<{
     mangaId?: number | null | undefined;
     limit?: number | null | undefined;
