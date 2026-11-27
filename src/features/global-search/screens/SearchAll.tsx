@@ -172,13 +172,15 @@ const SourceSearchPreview = React.memo(
         const tmpMangas = searchResult?.fetchSourceManga?.mangas ?? STABLE_EMPTY_ARRAY;
         const mangas = useMemo(() => tmpMangas.filter((manga) => manga.id !== mangaId), [tmpMangas, mangaId]);
         const mangaIds = useMemo(() => mangas.map((manga) => manga.id), [mangas]);
+        const mangaIdsKey = mangaIds.join(',');
         const [mergedIntoByMangaId, setMergedIntoByMangaId] = useState<Map<number, number | null>>(new Map());
 
         useEffect(() => {
             let active = true;
-            setMergedIntoByMangaId(new Map());
+            const requestedMangaIds = mangaIdsKey ? mangaIdsKey.split(',').map(Number) : [];
 
-            if (!mergeEnabled || !mangaIds.length) {
+            if (!mergeEnabled || !requestedMangaIds.length) {
+                setMergedIntoByMangaId((current) => (current.size ? new Map() : current));
                 return () => {
                     active = false;
                 };
@@ -190,7 +192,7 @@ const SourceSearchPreview = React.memo(
                     { mangaIds: number[] }
                 >({
                     query: GET_FORK_MANGA_STATES,
-                    variables: { mangaIds },
+                    variables: { mangaIds: requestedMangaIds },
                     fetchPolicy: 'cache-first',
                 })
                 .then(({ data: forkStateData }) => {
@@ -216,7 +218,7 @@ const SourceSearchPreview = React.memo(
             return () => {
                 active = false;
             };
-        }, [mergeEnabled, mangaIds]);
+        }, [mergeEnabled, mangaIdsKey]);
 
         const mangasWithMergeState = useMemo(
             () => mangas.map((manga) => ({ ...manga, mergedIntoMangaId: mergedIntoByMangaId.get(manga.id) })),
