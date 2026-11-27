@@ -2430,6 +2430,10 @@ msgstr "In case no MIME-Type is defined, the \"default\" one will be used for th
 msgid "In Library"
 msgstr "In Library"
 
+#: src/features/manga/components/MangaBadges.tsx
+msgid "In Library via merge"
+msgstr "In Library via merge"
+
 #: src/features/migration/components/migration-entry/MigrationEntrySearchExcludeActions.tsx
 msgid "Include"
 msgstr "Include"

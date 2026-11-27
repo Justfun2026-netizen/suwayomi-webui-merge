@@ -64,6 +64,9 @@ import groupBy from 'lodash/fp/groupBy';
 import mapValues from 'lodash/fp/mapValues';
 import type { TMigratableSource } from '@/features/migration/Migration.types.ts';
 import { plural } from '@lingui/core/macro';
+import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
+import { GET_FORK_MANGA_STATES } from '@/lib/graphql/fork/ForkQuery.ts';
+import type { ForkMangaStateType } from '@/lib/graphql/generated/graphql-base.types.ts';
 
 type SourceLoadingState = { isLoading: boolean; hasResults: boolean; emptySearch: boolean; error: any };
 type SourceToLoadingStateMap = Map<string, SourceLoadingState>;
@@ -134,6 +137,7 @@ const SourceSearchPreview = React.memo(
         onMigrateSelect,
         mangaId,
         libraryMangaCount,
+        mergeEnabled,
     }: {
         source: SourceIdInfo & SourceDisplayNameInfo & SourceNameInfo & SourceLanguageInfo;
         onSearchRequestFinished: (source: SourceIdInfo, state: SourceLoadingState) => void;
@@ -141,6 +145,7 @@ const SourceSearchPreview = React.memo(
         emptyQuery: boolean;
         mangaId?: MangaIdInfo['id'];
         libraryMangaCount?: number;
+        mergeEnabled: boolean;
     } & Pick<MangaCardProps, 'mode' | 'onMigrateSelect'> &
         Pick<MetadataBrowseSettings, 'shouldShowOnlySourcesWithResults'>) => {
         const { t } = useLingui();
@@ -165,7 +170,58 @@ const SourceSearchPreview = React.memo(
         currentAbortRequest.current = abortRequest;
 
         const tmpMangas = searchResult?.fetchSourceManga?.mangas ?? STABLE_EMPTY_ARRAY;
-        const mangas = tmpMangas.filter((manga) => manga.id !== mangaId);
+        const mangas = useMemo(() => tmpMangas.filter((manga) => manga.id !== mangaId), [tmpMangas, mangaId]);
+        const mangaIds = useMemo(() => mangas.map((manga) => manga.id), [mangas]);
+        const [mergedIntoByMangaId, setMergedIntoByMangaId] = useState<Map<number, number | null>>(new Map());
+
+        useEffect(() => {
+            let active = true;
+            setMergedIntoByMangaId(new Map());
+
+            if (!mergeEnabled || !mangaIds.length) {
+                return () => {
+                    active = false;
+                };
+            }
+
+            requestManager.graphQLClient.client
+                .query<
+                    { forkMangaStates: Pick<ForkMangaStateType, 'mangaId' | 'mergedIntoMangaId'>[] },
+                    { mangaIds: number[] }
+                >({
+                    query: GET_FORK_MANGA_STATES,
+                    variables: { mangaIds },
+                    fetchPolicy: 'cache-first',
+                })
+                .then(({ data: forkStateData }) => {
+                    if (active) {
+                        setMergedIntoByMangaId(
+                            new Map(
+                                (forkStateData?.forkMangaStates ?? []).map(
+                                    ({ mangaId: stateMangaId, mergedIntoMangaId }) => [
+                                        stateMangaId,
+                                        mergedIntoMangaId ?? null,
+                                    ],
+                                ),
+                            ),
+                        );
+                    }
+                })
+                .catch(() => {
+                    if (active) {
+                        setMergedIntoByMangaId(new Map());
+                    }
+                });
+
+            return () => {
+                active = false;
+            };
+        }, [mergeEnabled, mangaIds]);
+
+        const mangasWithMergeState = useMemo(
+            () => mangas.map((manga) => ({ ...manga, mergedIntoMangaId: mergedIntoByMangaId.get(manga.id) })),
+            [mangas, mergedIntoByMangaId],
+        );
         const noMangasFound = !error && !isLoading && !mangas.length;
 
         useEffect(() => {
@@ -247,7 +303,7 @@ const SourceSearchPreview = React.memo(
                         // the key needs to include filters and query to force a re-render of the virtuoso grid to prevent https://github.com/petyosi/react-virtuoso/issues/1242
                         key={searchString}
                         gridWrapperProps={{ sx: { px: 0 } }}
-                        mangas={mangas}
+                        mangas={mangasWithMergeState}
                         isLoading={isLoading}
                         hasNextPage={false}
                         loadMore={() => undefined}
@@ -279,6 +335,7 @@ export const SearchAll = ({
     const searchString = useDebounce(query, TRIGGER_SEARCH_THRESHOLD);
 
     const { languages: shownLangs, setLanguages: setShownLangs } = Sources.useLanguages();
+    const { merge: mergeEnabled } = useForkFeatures();
     const {
         settings: { showNsfw, shouldShowOnlySourcesWithResults },
     } = useMetadataServerSettings();
@@ -463,6 +520,7 @@ export const SearchAll = ({
                         onSearchRequestFinished={updateSourceLoadingState}
                         searchString={searchString}
                         emptyQuery={!query}
+                        mergeEnabled={mergeEnabled}
                         mode={mode}
                         shouldShowOnlySourcesWithResults={shouldShowOnlySourcesWithResults}
                         onMigrateSelect={

@@ -33,6 +33,7 @@ export const MangaBadges = ({
     isInLibrary,
     unread,
     downloadCount,
+    mergedIntoMangaId,
     mode,
 }: {
     inLibraryIndicator?: boolean;
@@ -40,6 +41,7 @@ export const MangaBadges = ({
     isInLibrary: boolean;
     unread?: number;
     downloadCount?: number;
+    mergedIntoMangaId?: number | null;
     mode: MangaCardMode;
 }) => {
     const { t } = useLingui();
@@ -78,6 +80,14 @@ export const MangaBadges = ({
                     sx={{ backgroundColor: 'primary.dark', color: 'primary.contrastText', p: 0.3 }}
                 >
                     {t`In Library`}
+                </Typography>
+            )}
+            {mergedIntoMangaId != null && (
+                <Typography
+                    className="source-manga-merged-library-indicator"
+                    sx={{ backgroundColor: 'secondary.dark', color: 'secondary.contrastText', p: 0.3 }}
+                >
+                    {t`In Library via merge`}
                 </Typography>
             )}
             {((showUnreadBadge && mode === 'default') || mode === 'duplicate') && (unread ?? 0) > 0 && (

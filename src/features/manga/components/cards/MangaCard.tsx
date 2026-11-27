@@ -207,6 +207,7 @@ export const MangaCard = memo((props: MangaCardProps) => {
                                 isInLibrary={isInLibrary}
                                 unread={unreadCount}
                                 downloadCount={downloadCount}
+                                mergedIntoMangaId={manga.mergedIntoMangaId}
                                 updateLibraryState={updateLibraryState}
                                 mode={mode}
                             />

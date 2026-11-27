@@ -89,6 +89,15 @@ export const GET_FORK_MIGRATION_CHECK = gql`
     }
 `;
 
+export const GET_FORK_MANGA_STATES = gql`
+    query GET_FORK_MANGA_STATES($mangaIds: [Int!]!) {
+        forkMangaStates(mangaIds: $mangaIds) {
+            mangaId
+            mergedIntoMangaId
+        }
+    }
+`;
+
 export const GET_DUPLICATE_CANDIDATES = gql`
     ${FORK_DUPLICATE_CANDIDATE}
     query GET_DUPLICATE_CANDIDATES($mangaId: Int, $limit: Int) {
