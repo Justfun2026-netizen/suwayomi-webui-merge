@@ -75,9 +75,10 @@ const compareSourcesBySearchResult = (
     sourceA: SourceIdInfo & SourceMetaInfo,
     sourceB: SourceIdInfo & SourceMetaInfo,
     sourceToFetchedStateMap: SourceToLoadingStateMap,
+    sourcePinEnabled: boolean,
 ): -1 | 0 | 1 => {
-    const isSourceAPinned = getSourceMetadata(sourceA).isPinned;
-    const isSourceBPinned = getSourceMetadata(sourceB).isPinned;
+    const isSourceAPinned = sourcePinEnabled && getSourceMetadata(sourceA).isPinned;
+    const isSourceBPinned = sourcePinEnabled && getSourceMetadata(sourceB).isPinned;
 
     const sourceAState = sourceToFetchedStateMap.get(sourceA.id);
     const sourceBState = sourceToFetchedStateMap.get(sourceB.id);
@@ -281,6 +282,8 @@ export const SearchAll = ({
     const {
         settings: { showNsfw, shouldShowOnlySourcesWithResults },
     } = useMetadataServerSettings();
+    const { data: serverSettingsData } = requestManager.useGetServerSettings();
+    const sourcePinEnabled = serverSettingsData?.settings.sourcePinEnabled ?? false;
 
     const migratableSourcesRequest = Sources.useGetMigratableSources();
     const { data, loading, error, refetch } = requestManager.useGetSourceList();
@@ -298,7 +301,10 @@ export const SearchAll = ({
 
     const sourceLanguages = useMemo(() => Sources.getLanguages(sources, { excludeLocalSource: true }), [sources]);
 
-    const hasPinnedSources = useMemo(() => !!Sources.filter(sources, { pinned: true }).length, [sources]);
+    const hasPinnedSources = useMemo(
+        () => sourcePinEnabled && !!Sources.filter(sources, { pinned: true }).length,
+        [sources, sourcePinEnabled],
+    );
 
     const migratableSourceBySourceId = useMemo(
         () => mapValues((items: TMigratableSource[]) => items[0], groupBy('id', migratableSourcesRequest.sources)),
@@ -317,18 +323,18 @@ export const SearchAll = ({
                 isNsfw: showNsfw ? undefined : false,
                 languages: shownLangs,
                 keepLocalSource: true,
-                pinned: shouldShowOnlyPinnedSources ? true : undefined,
+                pinned: sourcePinEnabled && shouldShowOnlyPinnedSources ? true : undefined,
                 enabled: true,
             }),
-        [sources, shownLangs, shouldShowOnlyPinnedSources],
+        [sources, shownLangs, shouldShowOnlyPinnedSources, sourcePinEnabled],
     );
     const sourcesSortedByName = useMemo(() => [...filteredSources].toSorted(compareSourceByName), [filteredSources]);
     const sourcesSortedByResult = useMemo(
         () =>
             [...sourcesSortedByName].sort((sourceA, sourceB) =>
-                compareSourcesBySearchResult(sourceA, sourceB, debouncedSourceToLoadingStateMap),
+                compareSourcesBySearchResult(sourceA, sourceB, debouncedSourceToLoadingStateMap, sourcePinEnabled),
             ),
-        [sourcesSortedByName, debouncedSourceToLoadingStateMap],
+        [sourcesSortedByName, debouncedSourceToLoadingStateMap, sourcePinEnabled],
     );
 
     const updateSourceLoadingState = useCallback(

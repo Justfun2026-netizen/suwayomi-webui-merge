@@ -712,6 +712,10 @@ msgstr "Black"
 msgid "Block migrating merged sources"
 msgstr "Block migrating merged sources"
 
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Block migration of merged manga and manga used as a merge source."
+msgstr "Block migration of merged manga and manga used as a merge source."
+
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Blue"
 msgstr "Blue"
@@ -3508,14 +3512,6 @@ msgstr "Prefer the chapter with the newest source upload date."
 msgid "Prefer the source chapter with the most pages."
 msgstr "Prefer the source chapter with the most pages."
 
-#: src/features/settings/components/ForkToolsSettings.tsx
-msgid "Preference for blocking migration of a manga used as a merge source. F13 migration enforcement is not yet implemented."
-msgstr "Preference for blocking migration of a manga used as a merge source. F13 migration enforcement is not yet implemented."
-
-#: src/features/settings/components/ForkToolsSettings.tsx
-msgid "Preference for source pin controls in browse and migration screens. F13 control wiring is not yet implemented."
-msgstr "Preference for source pin controls in browse and migration screens. F13 control wiring is not yet implemented."
-
 #: src/features/fork/components/MergeManagerDialog.tsx
 #: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/settings/Settings.constants.ts
@@ -4271,6 +4267,10 @@ msgstr "Show page number"
 msgid "Show reading mode"
 msgstr "Show reading mode"
 
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Show source pin controls and use pins to group and rank sources."
+msgstr "Show source pin controls and use pins to group and rank sources."
+
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Show tap zones overlay"
 msgstr "Show tap zones overlay"
@@ -4731,6 +4731,7 @@ msgid "This is the latest version"
 msgstr "This is the latest version"
 
 #: src/features/manga/services/Mangas.ts
+#: src/features/migration/MangaMigration.ts
 msgid "This manga cannot be migrated."
 msgstr "This manga cannot be migrated."
 

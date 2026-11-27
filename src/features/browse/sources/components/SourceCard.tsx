@@ -36,12 +36,13 @@ interface IProps {
     source: GetSourcesListQuery['sources']['nodes'][number];
     showSourceRepo: boolean;
     showLanguage: boolean;
+    sourcePinEnabled: boolean;
 }
 
 export const SourceCard: React.FC<IProps> = (props: IProps) => {
     const { t } = useLingui();
 
-    const { source, showSourceRepo, showLanguage } = props;
+    const { source, showSourceRepo, showLanguage, sourcePinEnabled } = props;
     const {
         id,
         name,
@@ -117,18 +118,20 @@ export const SourceCard: React.FC<IProps> = (props: IProps) => {
                             {t`Latest`}
                         </Button>
                     )}
-                    <CustomTooltip title={isPinned ? t`Unpin source` : t`Pin source`}>
-                        <IconButton
-                            {...MUIUtil.preventRippleProp()}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                updateSetting('isPinned', !isPinned);
-                            }}
-                            color={isPinned ? 'primary' : 'inherit'}
-                        >
-                            {isPinned ? <PushPinIcon /> : <PushPinOutlinedIcon />}
-                        </IconButton>
-                    </CustomTooltip>
+                    {sourcePinEnabled && (
+                        <CustomTooltip title={isPinned ? t`Unpin source` : t`Pin source`}>
+                            <IconButton
+                                {...MUIUtil.preventRippleProp()}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    updateSetting('isPinned', !isPinned);
+                                }}
+                                color={isPinned ? 'primary' : 'inherit'}
+                            >
+                                {isPinned ? <PushPinIcon /> : <PushPinOutlinedIcon />}
+                            </IconButton>
+                        </CustomTooltip>
+                    )}
                 </ListCardContent>
             </CardActionArea>
         </Card>

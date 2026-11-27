@@ -39,6 +39,8 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
     const {
         settings: { showNsfw, lastUsedSourceId },
     } = useMetadataServerSettings();
+    const { data: serverSettingsData } = requestManager.useGetServerSettings();
+    const sourcePinEnabled = serverSettingsData?.settings.sourcePinEnabled ?? false;
 
     const { data, loading: isLoading, error, refetch } = requestManager.useGetSourceList();
     const sources = data?.sources.nodes ?? STABLE_EMPTY_ARRAY;
@@ -63,7 +65,7 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
     const sourcesByLanguage = useMemo(() => {
         const lastUsedSource = SourceService.getLastUsedSource(lastUsedSourceId, filteredSources);
         const groupedByLanguageTuple = Object.entries(
-            SourceService.groupByLanguage(filteredSources, { withPinnedGroup: true }),
+            SourceService.groupByLanguage(filteredSources, { withPinnedGroup: sourcePinEnabled }),
         );
 
         if (lastUsedSource) {
@@ -74,7 +76,7 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
         }
 
         return groupedByLanguageTuple;
-    }, [filteredSources]);
+    }, [filteredSources, sourcePinEnabled]);
 
     const sourceLanguages = useMemo(
         () => SourceService.getLanguages(sourcesForLanguageFilter, { excludeLocalSource: true }),
@@ -167,6 +169,7 @@ export function Sources({ tabsMenuHeight }: { tabsMenuHeight: number }) {
                             source={source}
                             showSourceRepo={areSourcesFromDifferentRepos}
                             showLanguage={isPinnedOrLastUsedSource(language)}
+                            sourcePinEnabled={sourcePinEnabled}
                         />
                     </StyledGroupItemWrapper>
                 );

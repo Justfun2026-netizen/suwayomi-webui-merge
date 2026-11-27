@@ -153,7 +153,7 @@ export const ForkToolsSettings = ({ settings, availability, updateSettings }: Fo
             <ListItem>
                 <ListItemText
                     primary={t`Block migrating merged sources`}
-                    secondary={t`Preference for blocking migration of a manga used as a merge source. F13 migration enforcement is not yet implemented.`}
+                    secondary={t`Block migration of merged manga and manga used as a merge source.`}
                 />
                 <Switch
                     edge="end"
@@ -166,7 +166,7 @@ export const ForkToolsSettings = ({ settings, availability, updateSettings }: Fo
             <ListItem>
                 <ListItemText
                     primary={t`Enable source pinning`}
-                    secondary={t`Preference for source pin controls in browse and migration screens. F13 control wiring is not yet implemented.`}
+                    secondary={t`Show source pin controls and use pins to group and rank sources.`}
                 />
                 <Switch
                     edge="end"

@@ -23,6 +23,7 @@ import type {
 import { getMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { t } from '@lingui/core/macro';
 import { makeToast } from '@/base/utils/Toast.ts';
+import { getForkMigrationBlocks } from '@/features/fork/services/ForkMigrationGuard.ts';
 
 export class MangaMigration {
     static async migrate(
@@ -45,6 +46,12 @@ export class MangaMigration {
 
         if (mangaToMigrate.id === mangaToMigrateTo.id) {
             makeToast(t`Can't migrate an entry to itself`, 'error');
+            return;
+        }
+
+        const forkBlocks = await getForkMigrationBlocks([mangaToMigrate.id, mangaToMigrateTo.id]);
+        if (forkBlocks.length) {
+            makeToast(forkBlocks[0] || t`This manga cannot be migrated.`, 'error');
             return;
         }
 
