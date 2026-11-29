@@ -17,6 +17,7 @@ import { useMemo, useState } from 'react';
 import SyncAltIcon from '@mui/icons-material/SyncAlt';
 import SyncIcon from '@mui/icons-material/Sync';
 import MergeIcon from '@mui/icons-material/Merge';
+import CallSplitIcon from '@mui/icons-material/CallSplit';
 import Dialog from '@mui/material/Dialog';
 import { AwaitableComponent } from 'awaitable-component';
 import { useLingui } from '@lingui/react/macro';
@@ -49,6 +50,7 @@ import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
 import { isMergedManga } from '@/features/fork/Fork.constants.ts';
 import { MergeWizardDialog } from '@/features/fork/components/MergeWizardDialog.tsx';
 import { MergeManagerDialog } from '@/features/fork/components/MergeManagerDialog.tsx';
+import { SplitSeriesDialog } from '@/features/fork/components/SplitSeriesDialog.tsx';
 
 type BaseProps = { onClose: () => void; setHideMenu: (hide: boolean) => void };
 
@@ -185,6 +187,17 @@ export const MangaActionMenuItems = ({
                         onClose();
                     }}
                     title={t`Manage merge`}
+                />
+            )}
+            {forkFeatures.merge && isSingleMode && !isMergedManga(manga) && (
+                <MenuItem
+                    Icon={CallSplitIcon}
+                    onClick={() => {
+                        AwaitableComponent.show(SplitSeriesDialog, { mangaId: manga.id });
+                        setHideMenu(true);
+                        onClose();
+                    }}
+                    title={t`Split into a new series`}
                 />
             )}
             <MenuItem

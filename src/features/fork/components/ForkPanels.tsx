@@ -10,10 +10,12 @@ import { useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
+import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { AwaitableComponent } from 'awaitable-component';
@@ -269,12 +271,22 @@ export const ReindexPanel = ({ features }: { features: ForkFeatures }) => {
 /** Duplicates (F10): server scorer only (D19); evidence shown; ignore or open the merge wizard. */
 export const DuplicatesPanel = () => {
     const { t } = useLingui();
-    const { data, refetch } = requestManager.useGetDuplicateCandidates({ limit: 100 });
+    const [suggestionsOnly, setSuggestionsOnly] = useState(false);
+    const duplicates = requestManager.useGetDuplicateCandidates({ limit: 100 }, { skip: suggestionsOnly });
+    const suggestions = requestManager.useGetMergeSuggestions({ limit: 50 }, { skip: !suggestionsOnly });
     const { busy, error, run } = useAsync();
-    const candidates = data?.duplicateCandidates ?? [];
+    const candidates =
+        (suggestionsOnly ? suggestions.data?.mergeSuggestions : duplicates.data?.duplicateCandidates) ?? [];
+    const refresh = () => (suggestionsOnly ? suggestions.refetch() : duplicates.refetch());
 
     return (
         <Stack spacing={2}>
+            <FormControlLabel
+                control={
+                    <Switch checked={suggestionsOnly} onChange={(event) => setSuggestionsOnly(event.target.checked)} />
+                }
+                label={t`Only show strong matches (auto-merge suggestions)`}
+            />
             {!candidates.length && <Typography>{t`No possible duplicates found.`}</Typography>}
             <List>
                 {candidates.map((candidate) => (
@@ -299,7 +311,7 @@ export const DuplicatesPanel = () => {
                                             await requestManager.ignoreDuplicatePair({
                                                 input: { mangaIdA: candidate.mangaIdA, mangaIdB: candidate.mangaIdB },
                                             }).response;
-                                            await refetch();
+                                            await refresh();
                                         })
                                     }
                                 >

@@ -166,3 +166,50 @@ export const REINDEX_FIX_FLAGS = gql`
         }
     }
 `;
+
+export const SET_MERGE_OFFSETS = gql`
+    mutation SET_MERGE_OFFSETS($input: SetMergeOffsetsInput!) {
+        setMergeOffsets(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const SET_MERGE_COVER = gql`
+    mutation SET_MERGE_COVER($input: SetMergeCoverInput!) {
+        setMergeCover(input: $input) {
+            groupId
+        }
+    }
+`;
+
+export const MERGE_MERGED_CHAPTERS = gql`
+    mutation MERGE_MERGED_CHAPTERS($input: MergeChaptersInput!) {
+        mergeMergedChapters(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const REMOVE_CHAPTER_PART_DEFINITION = gql`
+    mutation REMOVE_CHAPTER_PART_DEFINITION($input: RemovePartDefinitionInput!) {
+        removeChapterPartDefinition(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const SPLIT_SERIES = gql`
+    mutation SPLIT_SERIES($input: SplitSeriesInput!) {
+        splitSeries(input: $input) {
+            chapterCounts
+            createdMangaIds
+        }
+    }
+`;

@@ -107,6 +107,15 @@ export const GET_DUPLICATE_CANDIDATES = gql`
     }
 `;
 
+export const GET_MERGE_SUGGESTIONS = gql`
+    ${FORK_DUPLICATE_CANDIDATE}
+    query GET_MERGE_SUGGESTIONS($limit: Int) {
+        mergeSuggestions(limit: $limit) {
+            ...FORK_DUPLICATE_CANDIDATE
+        }
+    }
+`;
+
 export const GET_DOCTOR_LAST_REPORT = gql`
     ${FORK_DOCTOR_REPORT}
     query GET_DOCTOR_LAST_REPORT {

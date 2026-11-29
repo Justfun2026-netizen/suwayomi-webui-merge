@@ -112,6 +112,8 @@ import type {
     GetMergeInfoQueryVariables,
     GetMergePreviewQuery,
     GetMergePreviewQueryVariables,
+    GetMergeSuggestionsQuery,
+    GetMergeSuggestionsQueryVariables,
     GetMigratableSourcesQuery,
     GetMigratableSourcesQueryVariables,
     GetReindexLastReportQuery,
@@ -140,6 +142,8 @@ import type {
     KoSyncLoginMutationVariables,
     KoSyncLogoutMutation,
     KoSyncLogoutMutationVariables,
+    MergeMergedChaptersMutation,
+    MergeMergedChaptersMutationVariables,
     PreviewPurgeMutation,
     PreviewPurgeMutationVariables,
     RefreshMangaMutation,
@@ -150,6 +154,8 @@ import type {
     ReindexFixFlagsMutationVariables,
     ReindexScanMutation,
     ReindexScanMutationVariables,
+    RemoveChapterPartDefinitionMutation,
+    RemoveChapterPartDefinitionMutationVariables,
     RemoveExtensionStoreMutation,
     RemoveExtensionStoreMutationVariables,
     ReorderChapterDownloadMutation,
@@ -164,10 +170,16 @@ import type {
     RestoreBackupMutationVariables,
     RestoreFromTrashMutation,
     RestoreFromTrashMutationVariables,
+    SetMergeCoverMutation,
+    SetMergeCoverMutationVariables,
     SetMergeEntryMutation,
     SetMergeEntryMutationVariables,
+    SetMergeOffsetsMutation,
+    SetMergeOffsetsMutationVariables,
     SplitMergedChapterMutation,
     SplitMergedChapterMutationVariables,
+    SplitSeriesMutation,
+    SplitSeriesMutationVariables,
     StartDownloaderMutation,
     StartDownloaderMutationVariables,
     StartSyncMutation,
@@ -412,6 +424,7 @@ import {
     GET_FORK_MIGRATION_CHECK,
     GET_MERGE_INFO,
     GET_MERGE_PREVIEW,
+    GET_MERGE_SUGGESTIONS,
     GET_REINDEX_LAST_REPORT,
     GET_TRASH_MANGAS,
 } from '@/lib/graphql/fork/ForkQuery.ts';
@@ -421,14 +434,19 @@ import {
     CREATE_MERGE,
     DOCTOR_RUN,
     IGNORE_DUPLICATE_PAIR,
+    MERGE_MERGED_CHAPTERS,
     PREVIEW_PURGE,
     REFRESH_MERGED_MANGA,
     REINDEX_FIX_FLAGS,
     REINDEX_SCAN,
+    REMOVE_CHAPTER_PART_DEFINITION,
     REORDER_MERGE_SOURCES,
     RESTORE_FROM_TRASH,
+    SET_MERGE_COVER,
     SET_MERGE_ENTRY,
+    SET_MERGE_OFFSETS,
     SPLIT_MERGED_CHAPTER,
+    SPLIT_SERIES,
     UNDO_FORK_OPERATION,
 } from '@/lib/graphql/fork/ForkMutation.ts';
 
@@ -4095,6 +4113,13 @@ export class RequestManager {
         return this.doRequest(GQLMethod.USE_QUERY, GET_DUPLICATE_CANDIDATES, variables, options);
     }
 
+    public useGetMergeSuggestions(
+        variables: GetMergeSuggestionsQueryVariables,
+        options?: QueryHookOptions<GetMergeSuggestionsQuery, GetMergeSuggestionsQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetMergeSuggestionsQuery, GetMergeSuggestionsQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_MERGE_SUGGESTIONS, variables, options);
+    }
+
     public useGetDoctorLastReport(
         options?: QueryHookOptions<GetDoctorLastReportQuery, GetDoctorLastReportQueryVariables>,
     ): AbortableApolloUseQueryResponse<GetDoctorLastReportQuery, GetDoctorLastReportQueryVariables> {
@@ -4194,6 +4219,79 @@ export class RequestManager {
         const result = this.doRequest<SplitMergedChapterMutation, SplitMergedChapterMutationVariables>(
             GQLMethod.MUTATION,
             SPLIT_MERGED_CHAPTER,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public setMergeOffsets(
+        variables: SetMergeOffsetsMutationVariables,
+        options?: MutationOptions<SetMergeOffsetsMutation, SetMergeOffsetsMutationVariables>,
+    ): AbortableApolloMutationResponse<SetMergeOffsetsMutation> {
+        const result = this.doRequest<SetMergeOffsetsMutation, SetMergeOffsetsMutationVariables>(
+            GQLMethod.MUTATION,
+            SET_MERGE_OFFSETS,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public setMergeCover(
+        variables: SetMergeCoverMutationVariables,
+        options?: MutationOptions<SetMergeCoverMutation, SetMergeCoverMutationVariables>,
+    ): AbortableApolloMutationResponse<SetMergeCoverMutation> {
+        const result = this.doRequest<SetMergeCoverMutation, SetMergeCoverMutationVariables>(
+            GQLMethod.MUTATION,
+            SET_MERGE_COVER,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public mergeMergedChapters(
+        variables: MergeMergedChaptersMutationVariables,
+        options?: MutationOptions<MergeMergedChaptersMutation, MergeMergedChaptersMutationVariables>,
+    ): AbortableApolloMutationResponse<MergeMergedChaptersMutation> {
+        const result = this.doRequest<MergeMergedChaptersMutation, MergeMergedChaptersMutationVariables>(
+            GQLMethod.MUTATION,
+            MERGE_MERGED_CHAPTERS,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public removeChapterPartDefinition(
+        variables: RemoveChapterPartDefinitionMutationVariables,
+        options?: MutationOptions<RemoveChapterPartDefinitionMutation, RemoveChapterPartDefinitionMutationVariables>,
+    ): AbortableApolloMutationResponse<RemoveChapterPartDefinitionMutation> {
+        const result = this.doRequest<
+            RemoveChapterPartDefinitionMutation,
+            RemoveChapterPartDefinitionMutationVariables
+        >(GQLMethod.MUTATION, REMOVE_CHAPTER_PART_DEFINITION, variables, options);
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public splitSeries(
+        variables: SplitSeriesMutationVariables,
+        options?: MutationOptions<SplitSeriesMutation, SplitSeriesMutationVariables>,
+    ): AbortableApolloMutationResponse<SplitSeriesMutation> {
+        const result = this.doRequest<SplitSeriesMutation, SplitSeriesMutationVariables>(
+            GQLMethod.MUTATION,
+            SPLIT_SERIES,
             variables,
             options,
         );

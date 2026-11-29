@@ -19,9 +19,11 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
+import ImageIcon from '@mui/icons-material/Image';
 import type { AwaitableComponentProps } from 'awaitable-component';
 import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
@@ -30,9 +32,12 @@ import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import {
     ForkLifecycleAction,
     ForkLinkStatus,
+    ForkMergeMode,
     ForkProgressSyncStatus,
 } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { ApplyLifecycleActionMutation } from '@/lib/graphql/generated/graphql.ts';
+import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
+import { MergedChapterToolsDialog } from '@/features/fork/components/MergedChapterToolsDialog.tsx';
 
 type Props = AwaitableComponentProps<void> & { mangaId: number };
 
@@ -48,6 +53,9 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
     const [pending, setPending] = useState<PendingAction | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [offsetInputs, setOffsetInputs] = useState<Record<number, string>>({});
+    const [chapterToolsOpen, setChapterToolsOpen] = useState(false);
+    const features = useForkFeatures();
 
     const run = async (task: () => Promise<void>) => {
         setBusy(true);
@@ -111,6 +119,45 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
             );
         });
 
+    /** Chapter number offsets only apply in sequence mode; the server ignores them in mirror mode (D12). */
+    const saveOffsets = () =>
+        run(async () => {
+            if (!info) {
+                return;
+            }
+            const offsets = info.sources.map((source) => ({
+                sourceMangaId: source.sourceMangaId,
+                offset: Number(offsetInputs[source.sourceMangaId] ?? source.offset),
+            }));
+            if (offsets.some((entry) => !Number.isFinite(entry.offset))) {
+                throw new Error(t`Offsets must be numbers.`);
+            }
+            await requestManager.setMergeOffsets({ input: { groupId: info.groupId, offsets } }).response;
+            setOffsetInputs({});
+            makeToast(t`Offsets saved.`, 'success');
+        });
+
+    /** `null` goes back to the default cover order. */
+    const setCover = (coverSourceMangaId: number | null) =>
+        run(async () => {
+            if (!info) {
+                return;
+            }
+            await requestManager.setMergeCover({ input: { groupId: info.groupId, coverSourceMangaId } }).response;
+        });
+
+    /** Removes a chapter split or merge; the hidden original chapters show again. */
+    const removePart = (key: string) =>
+        run(async () => {
+            if (!info) {
+                return;
+            }
+            await requestManager.removeChapterPartDefinition({ input: { groupId: info.groupId, key } }).response;
+            makeToast(t`Done. The original chapters are visible again.`, 'success');
+        });
+
+    const coverColor = (sourceMangaId: number) => (info?.coverSourceMangaId === sourceMangaId ? 'primary' : 'default');
+
     const missing = info?.chapterLinks.filter((link) => link.status !== ForkLinkStatus.Ok).length ?? 0;
 
     return (
@@ -150,6 +197,14 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                                     secondaryAction={
                                         <>
                                             <IconButton
+                                                aria-label={t`Use this source's cover`}
+                                                color={coverColor(source.sourceMangaId)}
+                                                disabled={busy}
+                                                onClick={() => setCover(source.sourceMangaId)}
+                                            >
+                                                <ImageIcon />
+                                            </IconButton>
+                                            <IconButton
                                                 aria-label={t`Move up`}
                                                 disabled={busy || index === 0}
                                                 onClick={() => moveUp(index)}
@@ -178,6 +233,67 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                                 </ListItem>
                             ))}
                         </List>
+                        {info.coverSourceMangaId != null && (
+                            <Button size="small" disabled={busy} onClick={() => setCover(null)}>
+                                {t`Use the default cover`}
+                            </Button>
+                        )}
+                        {info.mode === ForkMergeMode.Sequence && (
+                            <Stack spacing={1}>
+                                <Typography variant="subtitle2">{t`Chapter number offsets`}</Typography>
+                                <Typography variant="body2" color="text.secondary">
+                                    {t`Added to the chapter numbers of a source. Leave at 0 unless a source numbers its chapters differently.`}
+                                </Typography>
+                                {info.sources.map((source) => (
+                                    <TextField
+                                        key={source.sourceMangaId}
+                                        size="small"
+                                        type="number"
+                                        label={source.title}
+                                        value={offsetInputs[source.sourceMangaId] ?? String(source.offset)}
+                                        onChange={(event) =>
+                                            setOffsetInputs((current) => ({
+                                                ...current,
+                                                [source.sourceMangaId]: event.target.value,
+                                            }))
+                                        }
+                                    />
+                                ))}
+                                <Button
+                                    size="small"
+                                    disabled={busy || !Object.keys(offsetInputs).length}
+                                    onClick={saveOffsets}
+                                >
+                                    {t`Save offsets`}
+                                </Button>
+                            </Stack>
+                        )}
+                        {features.chapterLevel && info.partDefinitions.length > 0 && (
+                            <Stack spacing={1}>
+                                <Typography variant="subtitle2">{t`Split and merged chapters`}</Typography>
+                                <List dense>
+                                    {info.partDefinitions.map((definition) => (
+                                        <ListItem
+                                            key={definition.key}
+                                            secondaryAction={
+                                                <Button
+                                                    size="small"
+                                                    disabled={busy}
+                                                    onClick={() => removePart(definition.key)}
+                                                >
+                                                    {t`Undo`}
+                                                </Button>
+                                            }
+                                        >
+                                            <ListItemText
+                                                primary={definition.name}
+                                                secondary={t`${definition.pageCount} pages`}
+                                            />
+                                        </ListItem>
+                                    ))}
+                                </List>
+                            </Stack>
+                        )}
                         {pending && (
                             <Alert
                                 severity="warning"
@@ -204,6 +320,11 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                 <Button onClick={() => onDismiss()}>{t`Close`}</Button>
                 {info && (
                     <>
+                        {features.chapterLevel && (
+                            <Button onClick={() => setChapterToolsOpen(true)} disabled={busy}>
+                                {t`Chapters…`}
+                            </Button>
+                        )}
                         <Button onClick={refresh} disabled={busy}>
                             {t`Update sources`}
                         </Button>
@@ -220,6 +341,11 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                     </>
                 )}
             </DialogActions>
+            <MergedChapterToolsDialog
+                isOpen={chapterToolsOpen}
+                onClose={() => setChapterToolsOpen(false)}
+                mangaId={mangaId}
+            />
         </Dialog>
     );
 };

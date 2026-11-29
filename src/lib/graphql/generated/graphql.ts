@@ -2237,6 +2237,60 @@ export type ReindexFixFlagsMutation = {
     reindexFixFlags: { __typename: 'ForkCountPayload'; count: number };
 };
 
+export type SetMergeOffsetsMutationVariables = Exact<{
+    input: Types.SetMergeOffsetsInput;
+}>;
+
+export type SetMergeOffsetsMutation = {
+    __typename: 'Mutation';
+    setMergeOffsets: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type SetMergeCoverMutationVariables = Exact<{
+    input: Types.SetMergeCoverInput;
+}>;
+
+export type SetMergeCoverMutation = {
+    __typename: 'Mutation';
+    setMergeCover: { __typename: 'SetMergeCoverPayload'; groupId: number };
+};
+
+export type MergeMergedChaptersMutationVariables = Exact<{
+    input: Types.MergeChaptersInput;
+}>;
+
+export type MergeMergedChaptersMutation = {
+    __typename: 'Mutation';
+    mergeMergedChapters: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type RemoveChapterPartDefinitionMutationVariables = Exact<{
+    input: Types.RemovePartDefinitionInput;
+}>;
+
+export type RemoveChapterPartDefinitionMutation = {
+    __typename: 'Mutation';
+    removeChapterPartDefinition: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type SplitSeriesMutationVariables = Exact<{
+    input: Types.SplitSeriesInput;
+}>;
+
+export type SplitSeriesMutation = {
+    __typename: 'Mutation';
+    splitSeries: { __typename: 'SplitSeriesPayload'; chapterCounts: Array<number>; createdMangaIds: Array<number> };
+};
+
 export type GetMergeInfoQueryVariables = Exact<{
     mangaId: number;
 }>;
@@ -2387,6 +2441,23 @@ export type GetDuplicateCandidatesQueryVariables = Exact<{
 export type GetDuplicateCandidatesQuery = {
     __typename: 'Query';
     duplicateCandidates: Array<{
+        __typename: 'ForkDuplicateCandidateType';
+        mangaIdA: number;
+        mangaIdB: number;
+        score: number;
+        strong: boolean;
+        sequelBlocked: boolean;
+        breakdown: Array<{ __typename: 'ForkDuplicateSignalType'; signal: string; weight: number; similarity: number }>;
+    }>;
+};
+
+export type GetMergeSuggestionsQueryVariables = Exact<{
+    limit?: number | null | undefined;
+}>;
+
+export type GetMergeSuggestionsQuery = {
+    __typename: 'Query';
+    mergeSuggestions: Array<{
         __typename: 'ForkDuplicateCandidateType';
         mangaIdA: number;
         mangaIdB: number;
