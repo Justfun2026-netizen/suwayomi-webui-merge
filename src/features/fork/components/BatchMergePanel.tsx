@@ -285,7 +285,7 @@ export const BatchMergePanel = () => {
 
             {activeTab === 'matches' && (
                 <>
-                    <Stack direction="row" spacing={1} flexWrap="wrap">
+                    <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
                         <Button disabled={busy || !selectedMatches.length} onClick={() => void previewSelected()}>
                             {t`Preview selected (${selectedMatches.length})`}
                         </Button>
@@ -327,8 +327,10 @@ export const BatchMergePanel = () => {
                                             checked={selected.includes(match.key)}
                                             disabled={busy}
                                             onChange={() => toggleMatch(match)}
-                                            inputProps={{
-                                                'aria-label': t`Select match ${match.sourceMangaIds[0]} and ${match.sourceMangaIds[1]}`,
+                                            slotProps={{
+                                                input: {
+                                                    'aria-label': t`Select match ${match.sourceMangaIds[0]} and ${match.sourceMangaIds[1]}`,
+                                                },
                                             }}
                                         />
                                         <ListItemText
@@ -441,7 +443,7 @@ export const BatchMergePanel = () => {
                                                         : [...current, manga.id],
                                                 )
                                             }
-                                            inputProps={{ 'aria-label': t`Select ${manga.title}` }}
+                                            slotProps={{ input: { 'aria-label': t`Select ${manga.title}` } }}
                                         />
                                         <ListItemText primary={manga.title} secondary={`#${manga.id}`} />
                                     </ListItem>
