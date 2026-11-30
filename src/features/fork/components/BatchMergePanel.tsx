@@ -242,10 +242,12 @@ export const BatchMergePanel = () => {
                 throw new Error(t`The server returned no batch result.`);
             }
             const batchResults = result.createMerges.results;
-            setOutcomes(batchResults.flatMap((outcome) => {
-                const match = selectedMatches[outcome.index];
-                return match ? [{ match, outcome }] : [];
-            }));
+            setOutcomes(
+                batchResults.flatMap((outcome) => {
+                    const match = selectedMatches[outcome.index];
+                    return match ? [{ match, outcome }] : [];
+                }),
+            );
             const successfulKeys = batchResults
                 .filter((outcome) => outcome.ok)
                 .map((outcome) => selectedMatches[outcome.index]?.key)
@@ -309,7 +311,11 @@ export const BatchMergePanel = () => {
                             const preview = previews[match.key];
                             const { candidate } = match;
                             return (
-                                <Stack key={match.key} spacing={1} sx={{ borderBottom: 1, borderColor: 'divider', py: 1 }}>
+                                <Stack
+                                    key={match.key}
+                                    spacing={1}
+                                    sx={{ borderBottom: 1, borderColor: 'divider', py: 1 }}
+                                >
                                     <ListItem
                                         secondaryAction={
                                             <Button disabled={busy} onClick={() => void previewMatch(match)}>
@@ -321,13 +327,17 @@ export const BatchMergePanel = () => {
                                             checked={selected.includes(match.key)}
                                             disabled={busy}
                                             onChange={() => toggleMatch(match)}
-                                            inputProps={{ 'aria-label': t`Select match ${match.sourceMangaIds[0]} and ${match.sourceMangaIds[1]}` }}
+                                            inputProps={{
+                                                'aria-label': t`Select match ${match.sourceMangaIds[0]} and ${match.sourceMangaIds[1]}`,
+                                            }}
                                         />
                                         <ListItemText
                                             primary={`#${match.sourceMangaIds[0]} ↔ #${match.sourceMangaIds[1]}${candidate ? ` · ${candidate.score}%` : ` · ${t`manual pair`}`}`}
-                                            secondary={candidate
-                                                ? `${candidate.sequelBlocked ? `${t`Different season or part`} · ` : ''}${candidate.breakdown.map((signal) => `${signal.signal} ${Math.round(signal.similarity * 100)}%`).join(' · ')}`
-                                                : t`Manually paired from the no-candidate list`}
+                                            secondary={
+                                                candidate
+                                                    ? `${candidate.sequelBlocked ? `${t`Different season or part`} · ` : ''}${candidate.breakdown.map((signal) => `${signal.signal} ${Math.round(signal.similarity * 100)}%`).join(' · ')}`
+                                                    : t`Manually paired from the no-candidate list`
+                                            }
                                         />
                                     </ListItem>
                                     {candidate && (
@@ -342,9 +352,13 @@ export const BatchMergePanel = () => {
                                     {preview && (
                                         <Stack spacing={1} sx={{ pl: 7, pr: 2 }}>
                                             <Alert severity={preview.warnings.length ? 'warning' : 'info'}>
-                                                {preview.sources.map((source) => `${source.title} (${source.chapterCount})`).join(' + ')}
+                                                {preview.sources
+                                                    .map((source) => `${source.title} (${source.chapterCount})`)
+                                                    .join(' + ')}
                                                 {` · ${t`Result`}: ${preview.chapterCount} ${t`chapters`}`}
-                                                {preview.warnings.map((warning) => <div key={warning}>{warning}</div>)}
+                                                {preview.warnings.map((warning) => (
+                                                    <div key={warning}>{warning}</div>
+                                                ))}
                                             </Alert>
                                             <List dense>
                                                 {preview.entries.map((entry) => (
@@ -358,7 +372,9 @@ export const BatchMergePanel = () => {
                                             </List>
                                         </Stack>
                                     )}
-                                    {previewErrors[match.key] && <Alert severity="error">{previewErrors[match.key]}</Alert>}
+                                    {previewErrors[match.key] && (
+                                        <Alert severity="error">{previewErrors[match.key]}</Alert>
+                                    )}
                                 </Stack>
                             );
                         })}
@@ -369,12 +385,19 @@ export const BatchMergePanel = () => {
                         </Button>
                     )}
                     {confirming && (
-                        <Alert severity="warning" action={
-                            <Stack direction="row" spacing={1}>
-                                <Button color="inherit" onClick={() => setConfirming(false)}>{t`Cancel`}</Button>
-                                <Button color="inherit" disabled={busy} onClick={() => void createSelected()}>{t`Confirm batch`}</Button>
-                            </Stack>
-                        }>
+                        <Alert
+                            severity="warning"
+                            action={
+                                <Stack direction="row" spacing={1}>
+                                    <Button color="inherit" onClick={() => setConfirming(false)}>{t`Cancel`}</Button>
+                                    <Button
+                                        color="inherit"
+                                        disabled={busy}
+                                        onClick={() => void createSelected()}
+                                    >{t`Confirm batch`}</Button>
+                                </Stack>
+                            }
+                        >
                             {t`Create ${selectedMatches.length} selected merge(s)? Each group will be applied separately. Source manga and their data are retained.`}
                         </Alert>
                     )}
@@ -408,12 +431,16 @@ export const BatchMergePanel = () => {
                                     <ListItem key={manga.id}>
                                         <Checkbox
                                             checked={unmatchedSelected.includes(manga.id)}
-                                            disabled={!unmatchedSelected.includes(manga.id) && unmatchedSelected.length >= 2}
-                                            onChange={() => setUnmatchedSelected((current) =>
-                                                current.includes(manga.id)
-                                                    ? current.filter((id) => id !== manga.id)
-                                                    : [...current, manga.id],
-                                            )}
+                                            disabled={
+                                                !unmatchedSelected.includes(manga.id) && unmatchedSelected.length >= 2
+                                            }
+                                            onChange={() =>
+                                                setUnmatchedSelected((current) =>
+                                                    current.includes(manga.id)
+                                                        ? current.filter((id) => id !== manga.id)
+                                                        : [...current, manga.id],
+                                                )
+                                            }
                                             inputProps={{ 'aria-label': t`Select ${manga.title}` }}
                                         />
                                         <ListItemText primary={manga.title} secondary={`#${manga.id}`} />

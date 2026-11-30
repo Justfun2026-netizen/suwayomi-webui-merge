@@ -261,7 +261,9 @@ import type {
     WebviewClearCacheCookiesMutation,
     WebviewClearCacheCookiesMutationVariables,
 } from '@/lib/graphql/generated/graphql.ts';
-import type { CreateMergesInput, ForkBatchMergeResultType,
+import type {
+    CreateMergesInput,
+    ForkBatchMergeResultType,
     CreateBackupInput,
     CreateCategoryInput,
     DeleteCategoryMetasInput,
@@ -283,7 +285,8 @@ import type { CreateMergesInput, ForkBatchMergeResultType,
     UpdateExtensionPatchInput,
     UpdateMangaCategoriesPatchInput,
     UpdateMangaPatchInput,
-    UpdateTrackInput } from '@/lib/graphql/generated/graphql-base.types.ts';
+    UpdateTrackInput,
+} from '@/lib/graphql/generated/graphql-base.types.ts';
 import {
     CategoryOrderBy,
     ChapterOrderBy,

@@ -266,9 +266,7 @@ export const ReindexPanel = ({ features }: { features: ForkFeatures }) => {
 };
 
 /** Duplicates (F10): server scorer only (D19); evidence shown; ignore or open the merge wizard. */
-export const DuplicatesPanel = () => 
-    <BatchMergePanel />
-;
+export const DuplicatesPanel = () => <BatchMergePanel />;
 
 /** History (journal): every fork operation, undo where reversible. */
 export const JournalPanel = () => {
