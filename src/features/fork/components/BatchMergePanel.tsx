@@ -7,6 +7,7 @@
  */
 
 import { useMemo, useState } from 'react';
+import pLimit from 'p-limit';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
@@ -97,13 +98,18 @@ export const BatchMergePanel = () => {
             selectedMatches.forEach(({ key }) => delete next[key]);
             return next;
         });
-        for (const match of selectedMatches) {
-            try {
-                await loadPreview(match);
-            } catch (e) {
-                setPreviewErrors((current) => ({ ...current, [match.key]: getErrorMessage(e) }));
-            }
-        }
+        const limit = pLimit(5);
+        await Promise.all(
+            selectedMatches.map((match) =>
+                limit(async () => {
+                    try {
+                        await loadPreview(match);
+                    } catch (e) {
+                        setPreviewErrors((current) => ({ ...current, [match.key]: getErrorMessage(e) }));
+                    }
+                }),
+            ),
+        );
         setBusy(false);
     };
 
@@ -139,12 +145,15 @@ export const BatchMergePanel = () => {
     };
 
     const ignoreMatch = async (match: Match) => {
-        if (!match.candidate) return;
+        const { candidate } = match;
+        if (!candidate) {
+            return;
+        }
         setBusy(true);
         setError(null);
         try {
             await requestManager.ignoreDuplicatePair({
-                input: { mangaIdA: match.candidate.mangaIdA, mangaIdB: match.candidate.mangaIdB },
+                input: { mangaIdA: candidate.mangaIdA, mangaIdB: candidate.mangaIdB },
             }).response;
             setSelected((current) => current.filter((key) => key !== match.key));
             setPreviews((current) => {
@@ -169,14 +178,14 @@ export const BatchMergePanel = () => {
     };
 
     const loadLibrary = async () => {
-        if (library || libraryBusy) return;
+        if (library || libraryBusy) {
+            return;
+        }
         setLibraryBusy(true);
         setLibraryError(null);
         try {
             const mangas: Manga[] = [];
-            let after: string | null | undefined;
-            let hasNextPage = true;
-            while (hasNextPage) {
+            const loadPage = async (after?: string | null): Promise<void> => {
                 const variables: GetMangasLibraryQueryVariables = {
                     first: 100,
                     after,
@@ -186,11 +195,16 @@ export const BatchMergePanel = () => {
                     GetMangasLibraryQuery,
                     GetMangasLibraryQueryVariables
                 >(GET_MANGAS_LIBRARY, variables).response;
-                if (!page) throw new Error(t`The library query returned no data.`);
-                mangas.push(...page.mangas.nodes);
-                after = page.mangas.pageInfo.endCursor;
-                hasNextPage = page.mangas.pageInfo.hasNextPage;
-            }
+                if (!page) {
+                    throw new Error(t`The library query returned no data.`);
+                }
+                const { nodes, pageInfo } = page.mangas;
+                mangas.push(...nodes);
+                if (pageInfo.hasNextPage) {
+                    await loadPage(pageInfo.endCursor);
+                }
+            };
+            await loadPage();
             setLibrary(mangas);
         } catch (e) {
             setLibraryError(getErrorMessage(e));
@@ -257,7 +271,9 @@ export const BatchMergePanel = () => {
                 value={activeTab}
                 onChange={(_, value: 'matches' | 'unmatched') => {
                     setActiveTab(value);
-                    if (value === 'unmatched') void loadLibrary();
+                    if (value === 'unmatched') {
+                        void loadLibrary();
+                    }
                 }}
                 variant="scrollable"
             >
@@ -291,7 +307,7 @@ export const BatchMergePanel = () => {
                     <List>
                         {matches.slice(0, matchVisibleCount).map((match) => {
                             const preview = previews[match.key];
-                            const candidate = match.candidate;
+                            const { candidate } = match;
                             return (
                                 <Stack key={match.key} spacing={1} sx={{ borderBottom: 1, borderColor: 'divider', py: 1 }}>
                                     <ListItem
