@@ -261,7 +261,7 @@ import type {
     WebviewClearCacheCookiesMutation,
     WebviewClearCacheCookiesMutationVariables,
 } from '@/lib/graphql/generated/graphql.ts';
-import type {
+import type { CreateMergesInput, ForkBatchMergeResultType,
     CreateBackupInput,
     CreateCategoryInput,
     DeleteCategoryMetasInput,
@@ -283,8 +283,7 @@ import type {
     UpdateExtensionPatchInput,
     UpdateMangaCategoriesPatchInput,
     UpdateMangaPatchInput,
-    UpdateTrackInput,
-} from '@/lib/graphql/generated/graphql-base.types.ts';
+    UpdateTrackInput } from '@/lib/graphql/generated/graphql-base.types.ts';
 import {
     CategoryOrderBy,
     ChapterOrderBy,
@@ -432,6 +431,7 @@ import {
     APPLY_LIFECYCLE_ACTION,
     CONFIRM_PURGE,
     CREATE_MERGE,
+    CREATE_MERGES,
     DOCTOR_RUN,
     IGNORE_DUPLICATE_PAIR,
     MERGE_MERGED_CHAPTERS,
@@ -457,6 +457,9 @@ enum GQLMethod {
     MUTATION = 'MUTATION',
     USE_SUBSCRIPTION = 'USE_SUBSCRIPTION',
 }
+
+type CreateMergesMutation = { createMerges: { results: ForkBatchMergeResultType[] } };
+type CreateMergesMutationVariables = { input: CreateMergesInput };
 
 type CustomApolloOptions = {
     /**
@@ -4159,6 +4162,21 @@ export class RequestManager {
         const result = this.doRequest<CreateMergeMutation, CreateMergeMutationVariables>(
             GQLMethod.MUTATION,
             CREATE_MERGE,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: execute a reviewed batch; the server reports success or failure independently for each group. */
+    public createMerges(
+        variables: CreateMergesMutationVariables,
+        options?: MutationOptions<CreateMergesMutation, CreateMergesMutationVariables>,
+    ): AbortableApolloMutationResponse<CreateMergesMutation> {
+        const result = this.doRequest<CreateMergesMutation, CreateMergesMutationVariables>(
+            GQLMethod.MUTATION,
+            CREATE_MERGES,
             variables,
             options,
         );

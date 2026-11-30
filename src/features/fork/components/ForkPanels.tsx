@@ -10,21 +10,18 @@ import { useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { AwaitableComponent } from 'awaitable-component';
 import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { makeToast } from '@/base/utils/Toast.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import type { ForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
-import { MergeWizardDialog } from '@/features/fork/components/MergeWizardDialog.tsx';
+import { BatchMergePanel } from '@/features/fork/components/BatchMergePanel.tsx';
 import type { DoctorRunMutation, PreviewPurgeMutation, ReindexScanMutation } from '@/lib/graphql/generated/graphql.ts';
 
 const formatDate = (epochSeconds: string) => new Date(Number(epochSeconds) * 1000).toLocaleString();
@@ -269,72 +266,9 @@ export const ReindexPanel = ({ features }: { features: ForkFeatures }) => {
 };
 
 /** Duplicates (F10): server scorer only (D19); evidence shown; ignore or open the merge wizard. */
-export const DuplicatesPanel = () => {
-    const { t } = useLingui();
-    const [suggestionsOnly, setSuggestionsOnly] = useState(false);
-    const duplicates = requestManager.useGetDuplicateCandidates({ limit: 100 }, { skip: suggestionsOnly });
-    const suggestions = requestManager.useGetMergeSuggestions({ limit: 50 }, { skip: !suggestionsOnly });
-    const { busy, error, run } = useAsync();
-    const candidates =
-        (suggestionsOnly ? suggestions.data?.mergeSuggestions : duplicates.data?.duplicateCandidates) ?? [];
-    const refresh = () => (suggestionsOnly ? suggestions.refetch() : duplicates.refetch());
-
-    return (
-        <Stack spacing={2}>
-            <FormControlLabel
-                control={
-                    <Switch checked={suggestionsOnly} onChange={(event) => setSuggestionsOnly(event.target.checked)} />
-                }
-                label={t`Only show strong matches (auto-merge suggestions)`}
-            />
-            {!candidates.length && <Typography>{t`No possible duplicates found.`}</Typography>}
-            <List>
-                {candidates.map((candidate) => (
-                    <ListItem
-                        key={`${candidate.mangaIdA}-${candidate.mangaIdB}`}
-                        secondaryAction={
-                            <>
-                                <Button
-                                    disabled={busy}
-                                    onClick={() =>
-                                        AwaitableComponent.show(MergeWizardDialog, {
-                                            mangaIds: [candidate.mangaIdA, candidate.mangaIdB],
-                                        })
-                                    }
-                                >
-                                    {t`Merge`}
-                                </Button>
-                                <Button
-                                    disabled={busy}
-                                    onClick={() =>
-                                        run(async () => {
-                                            await requestManager.ignoreDuplicatePair({
-                                                input: { mangaIdA: candidate.mangaIdA, mangaIdB: candidate.mangaIdB },
-                                            }).response;
-                                            await refresh();
-                                        })
-                                    }
-                                >
-                                    {t`Not a duplicate`}
-                                </Button>
-                            </>
-                        }
-                    >
-                        <ListItemText
-                            primary={`#${candidate.mangaIdA} ↔ #${candidate.mangaIdB} · ${candidate.score}%${
-                                candidate.sequelBlocked ? ` · ${t`different season or part`}` : ''
-                            }`}
-                            secondary={candidate.breakdown
-                                .map((signal) => `${signal.signal} ${Math.round(signal.similarity * 100)}%`)
-                                .join(' · ')}
-                        />
-                    </ListItem>
-                ))}
-            </List>
-            {error && <Alert severity="error">{error}</Alert>}
-        </Stack>
-    );
-};
+export const DuplicatesPanel = () => 
+    <BatchMergePanel />
+;
 
 /** History (journal): every fork operation, undo where reversible. */
 export const JournalPanel = () => {

@@ -139,6 +139,11 @@ msgstr "{0} / {1}{2}"
 msgid "{0} issue(s)"
 msgstr "{0} issue(s)"
 
+#. placeholder {0}: unmatched.length
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "{0} manga have no pair in the current candidate set."
+msgstr "{0} manga have no pair in the current candidate set."
+
 #. placeholder {0}: definition.pageCount
 #: src/features/fork/components/MergeManagerDialog.tsx
 msgid "{0} pages"
@@ -373,6 +378,10 @@ msgstr "{ttl, plural, one {Delete log files that are older than # day} other {De
 msgid "*: Active setting"
 msgstr "*: Active setting"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "A manga can only be included in one selected merge. Deselect the overlapping match first."
+msgstr "A manga can only be included in one selected merge. Deselect the overlapping match first."
+
 #: src/features/manga/services/Mangas.ts
 msgid "A migration is already in progress"
 msgstr "A migration is already in progress"
@@ -443,6 +452,10 @@ msgstr "Add extension store"
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Add notes"
 msgstr "Add notes"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Add selected pair to review"
+msgstr "Add selected pair to review"
 
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
@@ -701,6 +714,10 @@ msgstr "Badges"
 msgid "Basic Authentication"
 msgstr "Basic Authentication"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Batch results"
+msgstr "Batch results"
+
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Behaviour"
 msgstr "Behaviour"
@@ -836,6 +853,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
+#: src/features/fork/components/BatchMergePanel.tsx
 #: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
@@ -963,6 +981,10 @@ msgstr "Chapter-level merge and split"
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Chapter-list score weight"
 msgstr "Chapter-list score weight"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "chapters"
+msgstr "chapters"
 
 #: src/features/backup/Backup.constants.ts
 msgid "Chapters"
@@ -1137,6 +1159,10 @@ msgstr "Compression level"
 #: src/features/fork/components/MergeManagerDialog.tsx
 msgid "Confirm"
 msgstr "Confirm"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Confirm batch"
+msgstr "Confirm batch"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
@@ -1434,6 +1460,11 @@ msgstr "Could not validate backup"
 msgid "Create"
 msgstr "Create"
 
+#. placeholder {0}: selectedMatches.length
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Create {0} selected merge(s)? Each group will be applied separately. Source manga and their data are retained."
+msgstr "Create {0} selected merge(s)? Each group will be applied separately. Source manga and their data are retained."
+
 #: src/features/backup/screens/Backup.tsx
 msgid "Create backup"
 msgstr "Create backup"
@@ -1441,6 +1472,10 @@ msgstr "Create backup"
 #: src/features/fork/components/MergeWizardDialog.tsx
 msgid "Create merge"
 msgstr "Create merge"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Create selected merges"
+msgstr "Create selected merges"
 
 #: src/features/fork/components/SplitSeriesDialog.tsx
 msgid "Create series"
@@ -1450,6 +1485,10 @@ msgstr "Create series"
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Create theme"
 msgstr "Create theme"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "created merged manga"
+msgstr "created merged manga"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Created theme"
@@ -1677,9 +1716,9 @@ msgstr "Device"
 msgid "Devices"
 msgstr "Devices"
 
-#: src/features/fork/components/ForkPanels.tsx
-msgid "different season or part"
-msgstr "different season or part"
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Different season or part"
+msgstr "Different season or part"
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Disable all fork tools and use stock server behavior."
@@ -2090,6 +2129,10 @@ msgstr "Extension installed"
 msgid "Extension stores"
 msgstr "Extension stores"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "failed"
+msgstr "failed"
+
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
 msgstr "Failed to connect to KOReader Sync server."
@@ -2131,6 +2174,7 @@ msgstr "Failed to disconnect from KOReader Sync server."
 msgid "Failed to save changes"
 msgstr "Failed to save changes"
 
+#: src/features/fork/components/BatchMergePanel.tsx
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Fallback sources"
 msgstr "Fallback sources"
@@ -2183,6 +2227,10 @@ msgstr "Filter manga feed to display only chapters you haven’t read yet."
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Filter mode"
 msgstr "Filter mode"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Filter unmatched manga"
+msgstr "Filter unmatched manga"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Finish date"
@@ -2773,6 +2821,10 @@ msgstr "Links"
 msgid "List"
 msgstr "List"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Loading the library…"
+msgstr "Loading the library…"
+
 #: src/features/theme/components/ThemePreview.tsx
 msgid "Loading theme fonts…"
 msgstr "Loading theme fonts…"
@@ -2897,11 +2949,19 @@ msgstr "Manhwa"
 msgid "Manual migration search for \"{title}\""
 msgstr "Manual migration search for \"{title}\""
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "manual pair"
+msgstr "manual pair"
+
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/migration/components/migration-entry/MigrationEntry.tsx
 #: src/features/migration/components/migration-entry/MigrationEntrySearchExcludeActions.tsx
 msgid "Manual search"
 msgstr "Manual search"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Manually paired from the no-candidate list"
+msgstr "Manually paired from the no-candidate list"
 
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
 msgid "Mark all as read"
@@ -2960,6 +3020,11 @@ msgstr "Match title and scanlator"
 msgid "Matches"
 msgstr "Matches"
 
+#. placeholder {0}: candidates.length
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Matches ({0})"
+msgstr "Matches ({0})"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Materialize merged chapters"
 msgstr "Materialize merged chapters"
@@ -2979,10 +3044,6 @@ msgstr "Medium"
 #: src/features/reader/tap-zones/ReaderTapZone.constants.ts
 msgid "Menu"
 msgstr "Menu"
-
-#: src/features/fork/components/ForkPanels.tsx
-msgid "Merge"
-msgstr "Merge"
 
 #: src/features/fork/screens/ForkTools.tsx
 #: src/features/settings/components/ForkToolsSettings.tsx
@@ -3212,6 +3273,10 @@ msgstr "Name of the merged chapter (optional)"
 msgid "needs a manual source choice"
 msgstr "needs a manual source choice"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Needs a manual source choice"
+msgstr "Needs a manual source choice"
+
 #: src/features/backup/Backup.utils.ts
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Never"
@@ -3250,6 +3315,10 @@ msgstr "Next page"
 #: src/features/reader/viewer/components/ReaderTransitionPage.tsx
 msgid "Next:"
 msgstr "Next:"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "No candidate"
+msgstr "No candidate"
 
 #: src/features/chapter/components/ChapterList.tsx
 msgid "No chapters found"
@@ -3291,7 +3360,7 @@ msgstr "No merge or library tool is enabled. Enable them in Settings > Server."
 msgid "No pages found"
 msgstr "No pages found"
 
-#: src/features/fork/components/ForkPanels.tsx
+#: src/features/fork/components/BatchMergePanel.tsx
 msgid "No possible duplicates found."
 msgstr "No possible duplicates found."
 
@@ -3320,7 +3389,7 @@ msgstr "None"
 msgid "Normalized chapter names"
 msgstr "Normalized chapter names"
 
-#: src/features/fork/components/ForkPanels.tsx
+#: src/features/fork/components/BatchMergePanel.tsx
 msgid "Not a duplicate"
 msgstr "Not a duplicate"
 
@@ -3426,10 +3495,6 @@ msgstr "Ongoing"
 #: src/features/migration/Migration.constants.ts
 msgid "Only outdated matches found"
 msgstr "Only outdated matches found"
-
-#: src/features/fork/components/ForkPanels.tsx
-msgid "Only show strong matches (auto-merge suggestions)"
-msgstr "Only show strong matches (auto-merge suggestions)"
 
 #: src/features/downloads/components/DownloadAheadSetting.tsx
 msgid "Only works if the current chapter plus the next chapter are already downloaded."
@@ -3616,6 +3681,7 @@ msgstr "Prevent synchronized progress from changing a read chapter back to unrea
 msgid "Prevents content from overlapping device cutouts and screen edges"
 msgstr "Prevents content from overlapping device cutouts and screen edges"
 
+#: src/features/fork/components/BatchMergePanel.tsx
 #: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/fork/components/SplitSeriesDialog.tsx
 #: src/features/settings/Settings.constants.ts
@@ -3629,6 +3695,11 @@ msgstr "Preview flag fixes"
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Preview proposed changes before applying any reindex repairs."
 msgstr "Preview proposed changes before applying any reindex repairs."
+
+#. placeholder {0}: selectedMatches.length
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Preview selected ({0})"
+msgstr "Preview selected ({0})"
 
 #: src/features/reader/settings/behaviour/components/ReaderSettingExitMode.tsx
 #: src/features/reader/tap-zones/ReaderTapZone.constants.ts
@@ -3791,6 +3862,14 @@ msgstr "Red"
 msgid "Refresh"
 msgstr "Refresh"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Refresh matches"
+msgstr "Refresh matches"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Refresh preview"
+msgstr "Refresh preview"
+
 #: src/features/fork/screens/ForkTools.tsx
 msgid "Reindex downloads"
 msgstr "Reindex downloads"
@@ -3924,6 +4003,10 @@ msgstr "Restoring"
 msgid "Restoring backup…"
 msgstr "Restoring backup…"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Result"
+msgstr "Result"
+
 #: src/features/manga/components/ResumeFAB.tsx
 msgid "Resume"
 msgstr "Resume"
@@ -3951,6 +4034,10 @@ msgstr "Return source manga to the library when their merged manga is removed."
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Revalidate splits on update"
 msgstr "Revalidate splits on update"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Review each proposed pair, inspect the exact server-generated chapter preview, and select only the groups you want to merge. Each selected group runs independently; a failure in one does not undo the others. Source manga are not deleted."
+msgstr "Review each proposed pair, inspect the exact server-generated chapter preview, and select only the groups you want to merge. Each selected group runs independently; a failure in one does not undo the others. Source manga are not deleted."
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
@@ -4126,6 +4213,11 @@ msgstr "See the official <0>MUI documentation</0> for how to customize the theme
 msgid "Select"
 msgstr "Select"
 
+#. placeholder {0}: manga.title
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Select {0}"
+msgstr "Select {0}"
+
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Select a device to use its server stored UI settings"
 msgstr "Select a device to use its server stored UI settings"
@@ -4144,6 +4236,12 @@ msgstr "Select destination sources"
 #: src/features/migration/screens/MigrationSelectDestinationSources.tsx
 msgid "Select enabled sources"
 msgstr "Select enabled sources"
+
+#. placeholder {0}: match.sourceMangaIds[0]
+#. placeholder {1}: match.sourceMangaIds[1]
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Select match {0} and {1}"
+msgstr "Select match {0} and {1}"
 
 #: src/features/fork/components/SplitSeriesDialog.tsx
 msgid "Select none"
@@ -4302,6 +4400,14 @@ msgstr "Shared title token score weight"
 #: src/features/settings/components/DebugInformation.tsx
 msgid "Show"
 msgstr "Show"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Show 100 more"
+msgstr "Show 100 more"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "Show 100 more matches"
+msgstr "Show 100 more matches"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Show all duplicated entries in your library"
@@ -4715,6 +4821,10 @@ msgstr "Target mode"
 msgid "That haven't been started"
 msgstr "That haven't been started"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "That pair is already in the review list."
+msgstr "That pair is already in the review list."
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "The address of the FlareSolverr server"
 msgstr "The address of the FlareSolverr server"
@@ -4731,6 +4841,10 @@ msgstr "The category is empty"
 msgid "The chapters you select become a separate series. This manga and its chapters stay exactly as they are."
 msgstr "The chapters you select become a separate series. This manga and its chapters stay exactly as they are."
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "The duplicate service returns at most 1,000 candidate pairs. Items in “No candidate” have no pair in this returned set; they are not proof that two titles are unrelated."
+msgstr "The duplicate service returns at most 1,000 candidate pairs. Items in “No candidate” have no pair in this returned set; they are not proof that two titles are unrelated."
+
 #: src/features/fork/components/MergeWizardDialog.tsx
 msgid "The first manga is the preferred source. Source manga stay in your library and keep their categories, trackers and downloads; they are only hidden while the merge exists."
 msgstr "The first manga is the preferred source. Source manga stay in your library and keep their categories, trackers and downloads; they are only hidden while the merge exists."
@@ -4742,6 +4856,10 @@ msgstr "The following sources are not installed:"
 #: src/features/backup/component/BackupValidationDialog.tsx
 msgid "The following trackers are not logged in:"
 msgstr "The following trackers are not logged in:"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "The library query returned no data."
+msgstr "The library query returned no data."
 
 #: src/features/settings/Settings.constants.ts
 msgid "The login will be handled by the client."
@@ -4796,6 +4914,14 @@ msgstr "The previous chapter has a different scanlator than the current one.\n"
 "Previous: {nextScanlator}\n"
 "Current: {currentScanlator}"
 
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "The server returned no batch result."
+msgstr "The server returned no batch result."
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "The server returned no preview for this pair."
+msgstr "The server returned no preview for this pair."
+
 #: src/features/fork/components/MergeWizardDialog.tsx
 msgid "The server returned no result."
 msgstr "The server returned no result."
@@ -4829,6 +4955,10 @@ msgstr "There is no next chapter"
 #: src/features/reader/viewer/components/ReaderTransitionPage.tsx
 msgid "There is no previous chapter"
 msgstr "There is no previous chapter"
+
+#: src/features/fork/components/BatchMergePanel.tsx
+msgid "These library manga do not appear in the current candidate results. This is not a deletion list; nothing here is changed unless you manually pair two items, preview them, select the pair, and confirm."
+msgstr "These library manga do not appear in the current candidate results. This is not a deletion list; nothing here is changed unless you manually pair two items, preview them, select the pair, and confirm."
 
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "These options are slow and dangerous and may lead to restrictions from sources"

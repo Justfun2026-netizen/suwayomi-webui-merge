@@ -24,6 +24,20 @@ export const CREATE_MERGE = gql`
     }
 `;
 
+export const CREATE_MERGES = gql`
+    mutation CREATE_MERGES($input: CreateMergesInput!) {
+        createMerges(input: $input) {
+            results {
+                index
+                ok
+                mergedMangaId
+                errorCode
+                errorMessage
+            }
+        }
+    }
+`;
+
 export const REORDER_MERGE_SOURCES = gql`
     mutation REORDER_MERGE_SOURCES($input: ReorderMergeSourcesInput!) {
         reorderMergeSources(input: $input) {
