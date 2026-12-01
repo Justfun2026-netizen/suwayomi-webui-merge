@@ -44,6 +44,8 @@ import type {
     CreateCategoryMutationVariables,
     CreateMergeMutation,
     CreateMergeMutationVariables,
+    CreateMergesMutation,
+    CreateMergesMutationVariables,
     DeleteCategoryMutation,
     DeleteCategoryMutationVariables,
     DeleteDownloadedChapterMutation,
@@ -262,8 +264,6 @@ import type {
     WebviewClearCacheCookiesMutationVariables,
 } from '@/lib/graphql/generated/graphql.ts';
 import type {
-    CreateMergesInput,
-    ForkBatchMergeResultType,
     CreateBackupInput,
     CreateCategoryInput,
     DeleteCategoryMetasInput,
@@ -460,9 +460,6 @@ enum GQLMethod {
     MUTATION = 'MUTATION',
     USE_SUBSCRIPTION = 'USE_SUBSCRIPTION',
 }
-
-type CreateMergesMutation = { createMerges: { results: ForkBatchMergeResultType[] } };
-type CreateMergesMutationVariables = { input: CreateMergesInput };
 
 type CustomApolloOptions = {
     /**

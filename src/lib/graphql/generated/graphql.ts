@@ -2033,6 +2033,25 @@ export type CreateMergeMutation = {
     };
 };
 
+export type CreateMergesMutationVariables = Exact<{
+    input: Types.CreateMergesInput;
+}>;
+
+export type CreateMergesMutation = {
+    __typename: 'Mutation';
+    createMerges: {
+        __typename: 'CreateMergesPayload';
+        results: Array<{
+            __typename: 'ForkBatchMergeResultType';
+            index: number;
+            ok: boolean;
+            mergedMangaId: number | null;
+            errorCode: string | null;
+            errorMessage: string | null;
+        }>;
+    };
+};
+
 export type ReorderMergeSourcesMutationVariables = Exact<{
     input: Types.ReorderMergeSourcesInput;
 }>;
