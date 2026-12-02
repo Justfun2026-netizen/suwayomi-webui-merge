@@ -273,6 +273,7 @@ import type {
 } from '@/lib/graphql/generated/graphql.ts';
 import type {
     ChapterFilterInput,
+    ForkTimeClearKind,
     CreateBackupInput,
     CreateCategoryInput,
     DeleteCategoryMetasInput,
@@ -302,7 +303,6 @@ import {
     DownloaderState,
     DownloadUpdateType,
     FetchSourceMangaType,
-    ForkTimeClearKind,
     MangaJobStatus,
     SortOrder,
 } from '@/lib/graphql/generated/graphql-base.types.ts';

@@ -86,13 +86,12 @@ export const TimeClearControls = ({ kind }: { kind: ForkTimeClearKind }) => {
         }
     };
 
-    const pauseLabel = paused
-        ? kind === ForkTimeClearKind.History
-            ? t`Turn history pause off`
-            : t`Turn updates pause off`
-        : kind === ForkTimeClearKind.History
-          ? t`Pause history`
-          : t`Pause updates`;
+    const isHistory = kind === ForkTimeClearKind.History;
+    const pauseLabels = {
+        pause: isHistory ? t`Pause history` : t`Pause updates`,
+        resume: isHistory ? t`Turn history pause off` : t`Turn updates pause off`,
+    };
+    const pauseLabel = paused ? pauseLabels.resume : pauseLabels.pause;
 
     return (
         <>

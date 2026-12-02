@@ -121,6 +121,13 @@ export const TimeClearDialog = ({
         };
     }, [open, kind, rangeKey]);
 
+    let statusLine: React.ReactNode = <CircularProgress size={18} />;
+    if (range == null) {
+        statusLine = t`Choose a valid range.`;
+    } else if (count != null) {
+        statusLine = describeDelete(kind, count);
+    }
+
     const confirm = async () => {
         if (!range) {
             return;
@@ -181,14 +188,7 @@ export const TimeClearDialog = ({
                     </Stack>
                 )}
                 <Typography sx={{ mt: 2, minHeight: 48 }} color={error ? 'error' : undefined}>
-                    {error ??
-                        (range == null ? (
-                            t`Choose a valid range.`
-                        ) : count == null ? (
-                            <CircularProgress size={18} />
-                        ) : (
-                            describeDelete(kind, count)
-                        ))}
+                    {error ?? statusLine}
                 </Typography>
             </DialogContent>
             <DialogActions>
@@ -258,18 +258,19 @@ export const ResumeTimeClearDialog = ({
         }
     };
 
-    const message =
-        count == null
-            ? ''
-            : kind === ForkTimeClearKind.History
-              ? plural(count, {
-                    one: 'Delete # history entry from the paused period? Reading progress is kept. This cannot be undone.',
-                    other: 'Delete # history entries from the paused period? Reading progress is kept. This cannot be undone.',
-                })
-              : plural(count, {
-                    one: 'Delete # update entry from the paused period? The chapters stay in your library. This cannot be undone.',
-                    other: 'Delete # update entries from the paused period? The chapters stay in your library. This cannot be undone.',
-                });
+    let message = '';
+    if (count != null) {
+        message =
+            kind === ForkTimeClearKind.History
+                ? plural(count, {
+                      one: 'Delete # history entry from the paused period? Reading progress is kept. This cannot be undone.',
+                      other: 'Delete # history entries from the paused period? Reading progress is kept. This cannot be undone.',
+                  })
+                : plural(count, {
+                      one: 'Delete # update entry from the paused period? The chapters stay in your library. This cannot be undone.',
+                      other: 'Delete # update entries from the paused period? The chapters stay in your library. This cannot be undone.',
+                  });
+    }
 
     return (
         <Dialog open={open} onClose={busy ? undefined : onClose} fullWidth maxWidth="xs">
