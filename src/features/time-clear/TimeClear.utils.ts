@@ -55,7 +55,5 @@ export const getHistoryFilter = (pausedSince?: string | null): ChapterFilterInpu
  */
 export const getUpdatesFilter = (timeClearEnabled: boolean, pausedSince?: string | null): ChapterFilterInput => ({
     inLibrary: { equalTo: true },
-    ...(timeClearEnabled
-        ? { fetchedAt: { greaterThan: '0', ...(pausedSince ? { lessThan: pausedSince } : {}) } }
-        : {}),
+    ...(timeClearEnabled ? { fetchedAt: { greaterThan: '0', ...(pausedSince ? { lessThan: pausedSince } : {}) } } : {}),
 });
