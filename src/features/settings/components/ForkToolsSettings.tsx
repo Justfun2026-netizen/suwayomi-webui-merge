@@ -79,6 +79,7 @@ type ForkToolSettings = Pick<
     | 'reindexAllowFuzzy'
     | 'reindexAdoptMode'
     | 'doctorEnabled'
+    | 'timeClearEnabled'
     | 'doctorSchedule'
     | 'migrationBlockMergedSources'
     | 'sourcePinEnabled'
@@ -767,6 +768,19 @@ export const ForkToolsSettings = ({ settings, availability, updateSettings }: Fo
                 disabledDescription={t`Enable consistency checks to change this setting.`}
                 handleChange={(value) => updateSettings({ doctorSchedule: value })}
             />
+            <ListItem>
+                <ListItemText
+                    primary={t`Clear and pause History and Updates`}
+                    secondary={t`Adds clear by time range and a pause button to the History and Updates tabs. Cleared ranges are remembered, so backups and sync cannot bring them back.`}
+                />
+                <Switch
+                    edge="end"
+                    checked={settings.timeClearEnabled}
+                    slotProps={{ input: { 'aria-label': t`Clear and pause History and Updates` } }}
+                    disabled={dependentSwitchDisabled}
+                    onChange={(event) => updateSettings({ timeClearEnabled: event.target.checked })}
+                />
+            </ListItem>
         </List>
     );
 };

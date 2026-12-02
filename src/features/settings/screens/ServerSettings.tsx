@@ -144,6 +144,7 @@ export const ServerSettings = () => {
                 'duplicatesEnabled',
                 'reindexEnabled',
                 'doctorEnabled',
+                'timeClearEnabled',
             ] satisfies (keyof PartialSettingsTypeInput)[];
             if (availabilitySettings.some((setting) => setting in settings)) {
                 await refetchServerSettings().catch(

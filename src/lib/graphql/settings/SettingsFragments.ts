@@ -193,6 +193,7 @@ export const SERVER_SETTINGS = gql`
         reindexAllowFuzzy
         reindexAdoptMode
         doctorEnabled
+        timeClearEnabled
         doctorSchedule
         migrationBlockMergedSources
         sourcePinEnabled

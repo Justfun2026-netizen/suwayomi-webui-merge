@@ -31,6 +31,10 @@ import difference from 'lodash/fp/difference';
 import uniqBy from 'lodash/fp/uniqBy';
 import { OffsetComponentWithContainer } from '@/base/OffsetComponent.tsx';
 import { useElementSize } from '@mantine/hooks';
+import { TimeClearControls } from '@/features/time-clear/components/TimeClearControls.tsx';
+import { useTimeClearState } from '@/features/time-clear/hooks/useTimeClearState.ts';
+import { getUpdatesFilter } from '@/features/time-clear/TimeClear.utils.ts';
+import { ForkTimeClearKind } from '@/lib/graphql/generated/graphql-base.types.ts';
 
 export const Updates: React.FC = () => {
     const { t } = useLingui();
@@ -38,10 +42,14 @@ export const Updates: React.FC = () => {
     useAppTitleAndAction(
         t`Updates`,
         <>
+            <TimeClearControls kind={ForkTimeClearKind.Updates} />
             <SyncButton />
             <UpdateChecker />
         </>,
     );
+
+    // Fork F15: while paused the list is frozen; the list never loads before the pause state is known.
+    const timeClear = useTimeClearState(ForkTimeClearKind.Updates);
 
     const {
         data: chapterUpdateData,
@@ -49,9 +57,14 @@ export const Updates: React.FC = () => {
         error,
         fetchMore,
         refetch,
-    } = requestManager.useGetRecentlyUpdatedChapters(undefined, {
-        fetchPolicy: 'cache-and-network',
-    });
+    } = requestManager.useGetRecentlyUpdatedChapters(
+        undefined,
+        {
+            fetchPolicy: 'cache-and-network',
+            skip: !timeClear.ready,
+        },
+        getUpdatesFilter(timeClear.enabled, timeClear.pausedSince),
+    );
     const hasNextPage = !!chapterUpdateData?.chapters.pageInfo.hasNextPage;
     const allUpdateEntries = chapterUpdateData?.chapters.nodes ?? STABLE_EMPTY_ARRAY;
 
@@ -161,7 +174,7 @@ export const Updates: React.FC = () => {
         );
     }
 
-    if (!isLoading && firstUnreadUpdatesEntries.length === 0) {
+    if (timeClear.ready && !isLoading && firstUnreadUpdatesEntries.length === 0) {
         return <EmptyViewAbsoluteCentered message={t`You don't have any updates yet.`} />;
     }
 

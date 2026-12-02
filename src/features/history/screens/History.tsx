@@ -20,7 +20,11 @@ import { VirtuosoUtil } from '@/lib/virtuoso/Virtuoso.util.tsx';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { ChapterHistoryCard } from '@/features/history/components/ChapterHistoryCard.tsx';
 import { Chapters } from '@/features/chapter/services/Chapters.ts';
-import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
+import { useAppTitleAndAction } from '@/features/navigation-bar/hooks/useAppTitleAndAction.ts';
+import { TimeClearControls } from '@/features/time-clear/components/TimeClearControls.tsx';
+import { useTimeClearState } from '@/features/time-clear/hooks/useTimeClearState.ts';
+import { getHistoryFilter } from '@/features/time-clear/TimeClear.utils.ts';
+import { ForkTimeClearKind } from '@/lib/graphql/generated/graphql-base.types.ts';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
 import uniqBy from 'lodash/fp/uniqBy';
 import mapValues from 'lodash/fp/mapValues';
@@ -30,7 +34,10 @@ import difference from 'lodash/fp/difference';
 export const History: React.FC = () => {
     const { t } = useLingui();
 
-    useAppTitle(t`History`);
+    useAppTitleAndAction(t`History`, <TimeClearControls kind={ForkTimeClearKind.History} />);
+
+    // Fork F15: while paused the list is frozen; the list never loads before the pause state is known.
+    const timeClear = useTimeClearState(ForkTimeClearKind.History);
 
     const {
         data: chapterHistoryData,
@@ -38,9 +45,14 @@ export const History: React.FC = () => {
         error,
         fetchMore,
         refetch,
-    } = requestManager.useGetRecentlyReadChapters(undefined, {
-        fetchPolicy: 'cache-and-network',
-    });
+    } = requestManager.useGetRecentlyReadChapters(
+        undefined,
+        {
+            fetchPolicy: 'cache-and-network',
+            skip: !timeClear.ready,
+        },
+        getHistoryFilter(timeClear.pausedSince),
+    );
     const hasNextPage = !!chapterHistoryData?.chapters.pageInfo.hasNextPage;
 
     const allReadEntries = chapterHistoryData?.chapters.nodes ?? STABLE_EMPTY_ARRAY;
@@ -139,7 +151,7 @@ export const History: React.FC = () => {
         );
     }
 
-    if (!isLoading && readEntries.length === 0) {
+    if (timeClear.ready && !isLoading && readEntries.length === 0) {
         return <EmptyViewAbsoluteCentered message={t`You have not read any series yet.`} />;
     }
 

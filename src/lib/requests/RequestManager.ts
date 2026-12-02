@@ -46,6 +46,14 @@ import type {
     CreateMergeMutationVariables,
     CreateMergesMutation,
     CreateMergesMutationVariables,
+    ClearTimeRangeMutation,
+    ClearTimeRangeMutationVariables,
+    GetTimeClearStatusQuery,
+    GetTimeClearStatusQueryVariables,
+    PauseTimeClearMutation,
+    PauseTimeClearMutationVariables,
+    ResumeTimeClearMutation,
+    ResumeTimeClearMutationVariables,
     DeleteCategoryMutation,
     DeleteCategoryMutationVariables,
     DeleteDownloadedChapterMutation,
@@ -264,6 +272,7 @@ import type {
     WebviewClearCacheCookiesMutationVariables,
 } from '@/lib/graphql/generated/graphql.ts';
 import type {
+    ChapterFilterInput,
     CreateBackupInput,
     CreateCategoryInput,
     DeleteCategoryMetasInput,
@@ -293,6 +302,7 @@ import {
     DownloaderState,
     DownloadUpdateType,
     FetchSourceMangaType,
+    ForkTimeClearKind,
     MangaJobStatus,
     SortOrder,
 } from '@/lib/graphql/generated/graphql-base.types.ts';
@@ -452,6 +462,12 @@ import {
     SPLIT_SERIES,
     UNDO_FORK_OPERATION,
 } from '@/lib/graphql/fork/ForkMutation.ts';
+import {
+    CLEAR_TIME_RANGE,
+    GET_TIME_CLEAR_STATUS,
+    PAUSE_TIME_CLEAR,
+    RESUME_TIME_CLEAR,
+} from '@/lib/graphql/fork/ForkTimeClear.ts';
 
 enum GQLMethod {
     QUERY = 'QUERY',
@@ -3597,6 +3613,7 @@ export class RequestManager {
     public useGetRecentlyUpdatedChapters(
         initialPages: number = 1,
         options?: QueryHookOptions<GetChaptersUpdatesQuery, GetChaptersUpdatesQueryVariables>,
+        filter: ChapterFilterInput = { inLibrary: { equalTo: true } },
     ): AbortableApolloUseQueryResponse<GetChaptersUpdatesQuery, GetChaptersUpdatesQueryVariables> {
         const PAGE_SIZE = 150;
         const CACHE_KEY = 'useGetRecentlyUpdatedChapters';
@@ -3607,7 +3624,7 @@ export class RequestManager {
         const result = this.useGetChapters<GetChaptersUpdatesQuery, GetChaptersUpdatesQueryVariables>(
             GET_CHAPTERS_UPDATES,
             {
-                filter: { inLibrary: { equalTo: true } },
+                filter,
                 order: [
                     { by: ChapterOrderBy.FetchedAt, byType: SortOrder.Desc },
                     { by: ChapterOrderBy.SourceOrder, byType: SortOrder.Desc },
@@ -3645,6 +3662,7 @@ export class RequestManager {
     public useGetRecentlyReadChapters(
         initialPages: number = 1,
         options?: QueryHookOptions<GetChaptersHistoryQuery, GetChaptersHistoryQueryVariables>,
+        filter: ChapterFilterInput = { lastReadAt: { isNull: false, notEqualToAll: ['0'] } },
     ): AbortableApolloUseQueryResponse<GetChaptersHistoryQuery, GetChaptersHistoryQueryVariables> {
         const PAGE_SIZE = 150;
         const CACHE_KEY = 'useGetRecentlyReadChapters';
@@ -3655,7 +3673,7 @@ export class RequestManager {
         const result = this.useGetChapters<GetChaptersHistoryQuery, GetChaptersHistoryQueryVariables>(
             GET_CHAPTERS_HISTORY,
             {
-                filter: { lastReadAt: { isNull: false, notEqualToAll: ['0'] } },
+                filter,
                 order: [
                     { by: ChapterOrderBy.LastReadAt, byType: SortOrder.Desc },
                     { by: ChapterOrderBy.SourceOrder, byType: SortOrder.Desc },
@@ -4181,6 +4199,62 @@ export class RequestManager {
             options,
         );
         result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork F15: pause state of History or Updates, and the latest auto-clear notice. */
+    public useGetTimeClearStatus(
+        kind: ForkTimeClearKind,
+        options?: QueryHookOptions<GetTimeClearStatusQuery, GetTimeClearStatusQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetTimeClearStatusQuery, GetTimeClearStatusQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_TIME_CLEAR_STATUS, { kind }, options);
+    }
+
+    /** Fork F15: only an explicit `dryRun: false` deletes; a real clear refetches every active list. */
+    public clearTimeRange(
+        variables: ClearTimeRangeMutationVariables,
+        options?: MutationOptions<ClearTimeRangeMutation, ClearTimeRangeMutationVariables>,
+    ): AbortableApolloMutationResponse<ClearTimeRangeMutation> {
+        const result = this.doRequest<ClearTimeRangeMutation, ClearTimeRangeMutationVariables>(
+            GQLMethod.MUTATION,
+            CLEAR_TIME_RANGE,
+            variables,
+            options,
+        );
+        if (variables.input.dryRun === false) {
+            result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        }
+        return result;
+    }
+
+    public pauseTimeClear(
+        variables: PauseTimeClearMutationVariables,
+        options?: MutationOptions<PauseTimeClearMutation, PauseTimeClearMutationVariables>,
+    ): AbortableApolloMutationResponse<PauseTimeClearMutation> {
+        const result = this.doRequest<PauseTimeClearMutation, PauseTimeClearMutationVariables>(
+            GQLMethod.MUTATION,
+            PAUSE_TIME_CLEAR,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork F15: a dry run only counts; a real resume clears the paused period and ends the pause in one step. */
+    public resumeTimeClear(
+        variables: ResumeTimeClearMutationVariables,
+        options?: MutationOptions<ResumeTimeClearMutation, ResumeTimeClearMutationVariables>,
+    ): AbortableApolloMutationResponse<ResumeTimeClearMutation> {
+        const result = this.doRequest<ResumeTimeClearMutation, ResumeTimeClearMutationVariables>(
+            GQLMethod.MUTATION,
+            RESUME_TIME_CLEAR,
+            variables,
+            options,
+        );
+        if (variables.input.dryRun === false) {
+            result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        }
         return result;
     }
 

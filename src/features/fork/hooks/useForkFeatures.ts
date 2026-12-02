@@ -15,6 +15,7 @@ export type ForkFeatures = {
     duplicates: boolean;
     reindex: boolean;
     doctor: boolean;
+    timeClear: boolean;
     trash: boolean;
     chapterLevel: boolean;
     confirmPurgeText: boolean;
@@ -37,6 +38,7 @@ export const useForkFeatures = (): ForkFeatures => {
         duplicates: available && !!settings?.duplicatesEnabled,
         reindex: available && !!settings?.reindexEnabled,
         doctor: available && !!settings?.doctorEnabled,
+        timeClear: available && !!settings?.timeClearEnabled,
         trash: available && !!settings?.mergeEnabled && !!settings?.lifecycleTrashEnabled,
         chapterLevel: available && !!settings?.mergeEnabled && !!settings?.mergeChapterLevelEnabled,
         confirmPurgeText: settings?.lifecycleConfirmPurgeText ?? true,
