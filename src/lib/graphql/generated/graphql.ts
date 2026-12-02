@@ -2529,6 +2529,89 @@ export type GetReindexLastReportQuery = {
     } | null;
 };
 
+export type GetTimeClearStatusQueryVariables = Exact<{
+    kind: Types.ForkTimeClearKind;
+}>;
+
+export type GetTimeClearStatusQuery = {
+    __typename: 'Query';
+    timeClearStatus: {
+        __typename: 'ForkTimeClearStatusType';
+        kind: Types.ForkTimeClearKind;
+        pausedSince: string | null;
+        lastAutoClearJournalId: number | null;
+        lastAutoClearCount: number | null;
+        lastAutoClearAt: string | null;
+    };
+};
+
+export type ClearTimeRangeMutationVariables = Exact<{
+    input: Types.ClearTimeRangeInput;
+}>;
+
+export type ClearTimeRangeMutation = {
+    __typename: 'Mutation';
+    clearTimeRange: {
+        __typename: 'ClearTimeRangePayload';
+        result: {
+            __typename: 'ForkTimeClearResultType';
+            kind: Types.ForkTimeClearKind;
+            from: string;
+            to: string;
+            count: number;
+            dryRun: boolean;
+            journalId: number | null;
+        };
+    };
+};
+
+export type PauseTimeClearMutationVariables = Exact<{
+    input: Types.PauseTimeClearInput;
+}>;
+
+export type PauseTimeClearMutation = {
+    __typename: 'Mutation';
+    pauseTimeClear: {
+        __typename: 'PauseTimeClearPayload';
+        status: {
+            __typename: 'ForkTimeClearStatusType';
+            kind: Types.ForkTimeClearKind;
+            pausedSince: string | null;
+            lastAutoClearJournalId: number | null;
+            lastAutoClearCount: number | null;
+            lastAutoClearAt: string | null;
+        };
+    };
+};
+
+export type ResumeTimeClearMutationVariables = Exact<{
+    input: Types.ResumeTimeClearInput;
+}>;
+
+export type ResumeTimeClearMutation = {
+    __typename: 'Mutation';
+    resumeTimeClear: {
+        __typename: 'ResumeTimeClearPayload';
+        result: {
+            __typename: 'ForkTimeClearResultType';
+            kind: Types.ForkTimeClearKind;
+            from: string;
+            to: string;
+            count: number;
+            dryRun: boolean;
+            journalId: number | null;
+        };
+        status: {
+            __typename: 'ForkTimeClearStatusType';
+            kind: Types.ForkTimeClearKind;
+            pausedSince: string | null;
+            lastAutoClearJournalId: number | null;
+            lastAutoClearCount: number | null;
+            lastAutoClearAt: string | null;
+        };
+    };
+};
+
 export type ClearServerCacheMutationVariables = Exact<{
     input: Types.ClearCachedImagesInput;
 }>;
@@ -3824,6 +3907,7 @@ export type ServerSettingsFragment = {
     reindexAllowFuzzy: boolean;
     reindexAdoptMode: Types.ReindexAdoptMode;
     doctorEnabled: boolean;
+    timeClearEnabled: boolean;
     doctorSchedule: Types.DoctorSchedule;
     migrationBlockMergedSources: boolean;
     sourcePinEnabled: boolean;
@@ -3984,6 +4068,7 @@ export type ResetServerSettingsMutation = {
             reindexAllowFuzzy: boolean;
             reindexAdoptMode: Types.ReindexAdoptMode;
             doctorEnabled: boolean;
+            timeClearEnabled: boolean;
             doctorSchedule: Types.DoctorSchedule;
             migrationBlockMergedSources: boolean;
             sourcePinEnabled: boolean;
@@ -4154,6 +4239,7 @@ export type UpdateServerSettingsMutation = {
             reindexAllowFuzzy: boolean;
             reindexAdoptMode: Types.ReindexAdoptMode;
             doctorEnabled: boolean;
+            timeClearEnabled: boolean;
             doctorSchedule: Types.DoctorSchedule;
             migrationBlockMergedSources: boolean;
             sourcePinEnabled: boolean;
@@ -4321,6 +4407,7 @@ export type GetServerSettingsQuery = {
         reindexAllowFuzzy: boolean;
         reindexAdoptMode: Types.ReindexAdoptMode;
         doctorEnabled: boolean;
+        timeClearEnabled: boolean;
         doctorSchedule: Types.DoctorSchedule;
         migrationBlockMergedSources: boolean;
         sourcePinEnabled: boolean;

@@ -369,6 +369,20 @@ export type ClearDownloaderPayload = {
     downloadStatus: DownloadStatus;
 };
 
+export type ClearTimeRangeInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+    from: Scalars['LongString']['input'];
+    kind: ForkTimeClearKind;
+    to: Scalars['LongString']['input'];
+};
+
+export type ClearTimeRangePayload = {
+    __typename?: 'ClearTimeRangePayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    result: ForkTimeClearResultType;
+};
+
 export type ConfirmPurgeInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     confirmation?: InputMaybe<Scalars['String']['input']>;
@@ -1398,6 +1412,30 @@ export type ForkSourceUpdateResultType = {
     sourceMangaId: Scalars['Int']['output'];
 };
 
+export enum ForkTimeClearKind {
+    History = 'HISTORY',
+    Updates = 'UPDATES',
+}
+
+export type ForkTimeClearResultType = {
+    __typename?: 'ForkTimeClearResultType';
+    count: Scalars['Int']['output'];
+    dryRun: Scalars['Boolean']['output'];
+    from: Scalars['LongString']['output'];
+    journalId?: Maybe<Scalars['Int']['output']>;
+    kind: ForkTimeClearKind;
+    to: Scalars['LongString']['output'];
+};
+
+export type ForkTimeClearStatusType = {
+    __typename?: 'ForkTimeClearStatusType';
+    kind: ForkTimeClearKind;
+    lastAutoClearAt?: Maybe<Scalars['LongString']['output']>;
+    lastAutoClearCount?: Maybe<Scalars['Int']['output']>;
+    lastAutoClearJournalId?: Maybe<Scalars['Int']['output']>;
+    pausedSince?: Maybe<Scalars['LongString']['output']>;
+};
+
 export type ForkTrashItemType = {
     __typename?: 'ForkTrashItemType';
     isMerged: Scalars['Boolean']['output'];
@@ -1936,6 +1974,7 @@ export type Mutation = {
     clearCachedImages: ClearCachedImagesPayload;
     clearCookiesAndCache: ClearCookiesAndCachePayload;
     clearDownloader?: Maybe<ClearDownloaderPayload>;
+    clearTimeRange: ClearTimeRangePayload;
     confirmPurge: ConfirmPurgePayload;
     connectKoSyncAccount: KoSyncConnectPayload;
     createBackup: CreateBackupPayload;
@@ -1977,6 +2016,7 @@ export type Mutation = {
     logoutKoSyncAccount: LogoutKoSyncAccountPayload;
     logoutTracker: LogoutTrackerPayload;
     mergeMergedChapters: ForkReconcilePayload;
+    pauseTimeClear: PauseTimeClearPayload;
     previewPurge: PreviewPurgePayload;
     pullKoSyncProgress?: Maybe<PullKoSyncProgressPayload>;
     pushKoSyncProgress?: Maybe<PushKoSyncProgressPayload>;
@@ -1995,6 +2035,7 @@ export type Mutation = {
     resetWebUIUpdateStatus?: Maybe<WebUiUpdateStatus>;
     restoreBackup: RestoreBackupPayload;
     restoreFromTrash: ForkJournalPayload;
+    resumeTimeClear: ResumeTimeClearPayload;
     setCategoryMeta?: Maybe<SetCategoryMetaPayload>;
     setCategoryMetas?: Maybe<SetCategoryMetasPayload>;
     setChapterMeta?: Maybe<SetChapterMetaPayload>;
@@ -2069,6 +2110,10 @@ export type MutationClearCookiesAndCacheArgs = {
 
 export type MutationClearDownloaderArgs = {
     input: ClearDownloaderInput;
+};
+
+export type MutationClearTimeRangeArgs = {
+    input: ClearTimeRangeInput;
 };
 
 export type MutationConfirmPurgeArgs = {
@@ -2227,6 +2272,10 @@ export type MutationMergeMergedChaptersArgs = {
     input: MergeChaptersInput;
 };
 
+export type MutationPauseTimeClearArgs = {
+    input: PauseTimeClearInput;
+};
+
 export type MutationPreviewPurgeArgs = {
     input: PreviewPurgeInput;
 };
@@ -2293,6 +2342,10 @@ export type MutationRestoreBackupArgs = {
 
 export type MutationRestoreFromTrashArgs = {
     input: RestoreFromTrashInput;
+};
+
+export type MutationResumeTimeClearArgs = {
+    input: ResumeTimeClearInput;
 };
 
 export type MutationSetCategoryMetaArgs = {
@@ -2678,6 +2731,7 @@ export type PartialSettingsType = Settings & {
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
     syncYomiHost?: Maybe<Scalars['String']['output']>;
     systemTrayEnabled?: Maybe<Scalars['Boolean']['output']>;
+    timeClearEnabled?: Maybe<Scalars['Boolean']['output']>;
     updateMangas?: Maybe<Scalars['Boolean']['output']>;
     useHikariConnectionPool?: Maybe<Scalars['Boolean']['output']>;
     webUIChannel?: Maybe<WebUiChannel>;
@@ -2819,12 +2873,24 @@ export type PartialSettingsTypeInput = {
     syncYomiEnabled?: InputMaybe<Scalars['Boolean']['input']>;
     syncYomiHost?: InputMaybe<Scalars['String']['input']>;
     systemTrayEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+    timeClearEnabled?: InputMaybe<Scalars['Boolean']['input']>;
     updateMangas?: InputMaybe<Scalars['Boolean']['input']>;
     useHikariConnectionPool?: InputMaybe<Scalars['Boolean']['input']>;
     webUIChannel?: InputMaybe<WebUiChannel>;
     webUIFlavor?: InputMaybe<WebUiFlavor>;
     webUIInterface?: InputMaybe<WebUiInterface>;
     webUIUpdateCheckInterval?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type PauseTimeClearInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    kind: ForkTimeClearKind;
+};
+
+export type PauseTimeClearPayload = {
+    __typename?: 'PauseTimeClearPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    status: ForkTimeClearStatusType;
 };
 
 export type PlatformInfo = {
@@ -2932,6 +2998,7 @@ export type Query = {
     settings: SettingsType;
     source: SourceType;
     sources: SourceNodeList;
+    timeClearStatus: ForkTimeClearStatusType;
     trackRecord: TrackRecordType;
     trackRecords: TrackRecordNodeList;
     tracker: TrackerType;
@@ -3082,6 +3149,10 @@ export type QuerySourcesArgs = {
     last?: InputMaybe<Scalars['Int']['input']>;
     offset?: InputMaybe<Scalars['Int']['input']>;
     order?: InputMaybe<Array<SourceOrderInput>>;
+};
+
+export type QueryTimeClearStatusArgs = {
+    kind: ForkTimeClearKind;
 };
 
 export type QueryTrackRecordArgs = {
@@ -3248,6 +3319,19 @@ export type RestoreBackupPayload = {
 export type RestoreFromTrashInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     mangaId: Scalars['Int']['input'];
+};
+
+export type ResumeTimeClearInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dryRun?: InputMaybe<Scalars['Boolean']['input']>;
+    kind: ForkTimeClearKind;
+};
+
+export type ResumeTimeClearPayload = {
+    __typename?: 'ResumeTimeClearPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    result: ForkTimeClearResultType;
+    status: ForkTimeClearStatusType;
 };
 
 export type SearchTrackerInput = {
@@ -3599,6 +3683,7 @@ export type Settings = {
     syncYomiEnabled?: Maybe<Scalars['Boolean']['output']>;
     syncYomiHost?: Maybe<Scalars['String']['output']>;
     systemTrayEnabled?: Maybe<Scalars['Boolean']['output']>;
+    timeClearEnabled?: Maybe<Scalars['Boolean']['output']>;
     updateMangas?: Maybe<Scalars['Boolean']['output']>;
     useHikariConnectionPool?: Maybe<Scalars['Boolean']['output']>;
     webUIChannel?: Maybe<WebUiChannel>;
@@ -3807,6 +3892,7 @@ export type SettingsType = Settings & {
     syncYomiEnabled: Scalars['Boolean']['output'];
     syncYomiHost: Scalars['String']['output'];
     systemTrayEnabled: Scalars['Boolean']['output'];
+    timeClearEnabled: Scalars['Boolean']['output'];
     updateMangas: Scalars['Boolean']['output'];
     useHikariConnectionPool: Scalars['Boolean']['output'];
     webUIChannel: WebUiChannel;

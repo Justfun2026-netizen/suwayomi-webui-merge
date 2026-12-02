@@ -246,6 +246,11 @@ export type ClearDownloaderPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     downloadStatus?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ClearTimeRangePayloadKeySpecifier = ('clientMutationId' | 'result' | ClearTimeRangePayloadKeySpecifier)[];
+export type ClearTimeRangePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    result?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ConfirmPurgePayloadKeySpecifier = ('clientMutationId' | 'purged' | ConfirmPurgePayloadKeySpecifier)[];
 export type ConfirmPurgePayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1118,6 +1123,38 @@ export type ForkSourceUpdateResultTypeFieldPolicy = {
     ok?: FieldPolicy<any> | FieldReadFunction<any>;
     sourceMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ForkTimeClearResultTypeKeySpecifier = (
+    | 'count'
+    | 'dryRun'
+    | 'from'
+    | 'journalId'
+    | 'kind'
+    | 'to'
+    | ForkTimeClearResultTypeKeySpecifier
+)[];
+export type ForkTimeClearResultTypeFieldPolicy = {
+    count?: FieldPolicy<any> | FieldReadFunction<any>;
+    dryRun?: FieldPolicy<any> | FieldReadFunction<any>;
+    from?: FieldPolicy<any> | FieldReadFunction<any>;
+    journalId?: FieldPolicy<any> | FieldReadFunction<any>;
+    kind?: FieldPolicy<any> | FieldReadFunction<any>;
+    to?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkTimeClearStatusTypeKeySpecifier = (
+    | 'kind'
+    | 'lastAutoClearAt'
+    | 'lastAutoClearCount'
+    | 'lastAutoClearJournalId'
+    | 'pausedSince'
+    | ForkTimeClearStatusTypeKeySpecifier
+)[];
+export type ForkTimeClearStatusTypeFieldPolicy = {
+    kind?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastAutoClearAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastAutoClearCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastAutoClearJournalId?: FieldPolicy<any> | FieldReadFunction<any>;
+    pausedSince?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ForkTrashItemTypeKeySpecifier = (
     | 'isMerged'
     | 'mangaId'
@@ -1449,6 +1486,7 @@ export type MutationKeySpecifier = (
     | 'clearCachedImages'
     | 'clearCookiesAndCache'
     | 'clearDownloader'
+    | 'clearTimeRange'
     | 'confirmPurge'
     | 'connectKoSyncAccount'
     | 'createBackup'
@@ -1488,6 +1526,7 @@ export type MutationKeySpecifier = (
     | 'logoutKoSyncAccount'
     | 'logoutTracker'
     | 'mergeMergedChapters'
+    | 'pauseTimeClear'
     | 'previewPurge'
     | 'pullKoSyncProgress'
     | 'pushKoSyncProgress'
@@ -1506,6 +1545,7 @@ export type MutationKeySpecifier = (
     | 'resetWebUIUpdateStatus'
     | 'restoreBackup'
     | 'restoreFromTrash'
+    | 'resumeTimeClear'
     | 'setCategoryMeta'
     | 'setCategoryMetas'
     | 'setChapterMeta'
@@ -1559,6 +1599,7 @@ export type MutationFieldPolicy = {
     clearCachedImages?: FieldPolicy<any> | FieldReadFunction<any>;
     clearCookiesAndCache?: FieldPolicy<any> | FieldReadFunction<any>;
     clearDownloader?: FieldPolicy<any> | FieldReadFunction<any>;
+    clearTimeRange?: FieldPolicy<any> | FieldReadFunction<any>;
     confirmPurge?: FieldPolicy<any> | FieldReadFunction<any>;
     connectKoSyncAccount?: FieldPolicy<any> | FieldReadFunction<any>;
     createBackup?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1598,6 +1639,7 @@ export type MutationFieldPolicy = {
     logoutKoSyncAccount?: FieldPolicy<any> | FieldReadFunction<any>;
     logoutTracker?: FieldPolicy<any> | FieldReadFunction<any>;
     mergeMergedChapters?: FieldPolicy<any> | FieldReadFunction<any>;
+    pauseTimeClear?: FieldPolicy<any> | FieldReadFunction<any>;
     previewPurge?: FieldPolicy<any> | FieldReadFunction<any>;
     pullKoSyncProgress?: FieldPolicy<any> | FieldReadFunction<any>;
     pushKoSyncProgress?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1616,6 +1658,7 @@ export type MutationFieldPolicy = {
     resetWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreBackup?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreFromTrash?: FieldPolicy<any> | FieldReadFunction<any>;
+    resumeTimeClear?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setChapterMeta?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1829,6 +1872,7 @@ export type PartialSettingsTypeKeySpecifier = (
     | 'syncYomiEnabled'
     | 'syncYomiHost'
     | 'systemTrayEnabled'
+    | 'timeClearEnabled'
     | 'updateMangas'
     | 'useHikariConnectionPool'
     | 'webUIChannel'
@@ -1981,12 +2025,18 @@ export type PartialSettingsTypeFieldPolicy = {
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     systemTrayEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    timeClearEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
     useHikariConnectionPool?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIChannel?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIFlavor?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIInterface?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIUpdateCheckInterval?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type PauseTimeClearPayloadKeySpecifier = ('clientMutationId' | 'status' | PauseTimeClearPayloadKeySpecifier)[];
+export type PauseTimeClearPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    status?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type PlatformInfoKeySpecifier = ('arch' | 'headless' | 'jvm' | 'os' | PlatformInfoKeySpecifier)[];
 export type PlatformInfoFieldPolicy = {
@@ -2060,6 +2110,7 @@ export type QueryKeySpecifier = (
     | 'settings'
     | 'source'
     | 'sources'
+    | 'timeClearStatus'
     | 'trackRecord'
     | 'trackRecords'
     | 'tracker'
@@ -2107,6 +2158,7 @@ export type QueryFieldPolicy = {
     settings?: FieldPolicy<any> | FieldReadFunction<any>;
     source?: FieldPolicy<any> | FieldReadFunction<any>;
     sources?: FieldPolicy<any> | FieldReadFunction<any>;
+    timeClearStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecords?: FieldPolicy<any> | FieldReadFunction<any>;
     tracker?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2171,6 +2223,17 @@ export type RestoreBackupPayloadKeySpecifier = (
 export type RestoreBackupPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     id?: FieldPolicy<any> | FieldReadFunction<any>;
+    status?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ResumeTimeClearPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'result'
+    | 'status'
+    | ResumeTimeClearPayloadKeySpecifier
+)[];
+export type ResumeTimeClearPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    result?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type SearchTrackerPayloadKeySpecifier = ('trackSearches' | SearchTrackerPayloadKeySpecifier)[];
@@ -2415,6 +2478,7 @@ export type SettingsKeySpecifier = (
     | 'syncYomiEnabled'
     | 'syncYomiHost'
     | 'systemTrayEnabled'
+    | 'timeClearEnabled'
     | 'updateMangas'
     | 'useHikariConnectionPool'
     | 'webUIChannel'
@@ -2567,6 +2631,7 @@ export type SettingsFieldPolicy = {
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     systemTrayEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    timeClearEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
     useHikariConnectionPool?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIChannel?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2770,6 +2835,7 @@ export type SettingsTypeKeySpecifier = (
     | 'syncYomiEnabled'
     | 'syncYomiHost'
     | 'systemTrayEnabled'
+    | 'timeClearEnabled'
     | 'updateMangas'
     | 'useHikariConnectionPool'
     | 'webUIChannel'
@@ -2922,6 +2988,7 @@ export type SettingsTypeFieldPolicy = {
     syncYomiEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     systemTrayEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    timeClearEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
     useHikariConnectionPool?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIChannel?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3586,6 +3653,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | ClearDownloaderPayloadKeySpecifier | (() => undefined | ClearDownloaderPayloadKeySpecifier);
         fields?: ClearDownloaderPayloadFieldPolicy;
     };
+    ClearTimeRangePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ClearTimeRangePayloadKeySpecifier | (() => undefined | ClearTimeRangePayloadKeySpecifier);
+        fields?: ClearTimeRangePayloadFieldPolicy;
+    };
     ConfirmPurgePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ConfirmPurgePayloadKeySpecifier | (() => undefined | ConfirmPurgePayloadKeySpecifier);
         fields?: ConfirmPurgePayloadFieldPolicy;
@@ -3952,6 +4023,20 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | ForkSourceUpdateResultTypeKeySpecifier);
         fields?: ForkSourceUpdateResultTypeFieldPolicy;
     };
+    ForkTimeClearResultType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | ForkTimeClearResultTypeKeySpecifier
+            | (() => undefined | ForkTimeClearResultTypeKeySpecifier);
+        fields?: ForkTimeClearResultTypeFieldPolicy;
+    };
+    ForkTimeClearStatusType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | ForkTimeClearStatusTypeKeySpecifier
+            | (() => undefined | ForkTimeClearStatusTypeKeySpecifier);
+        fields?: ForkTimeClearStatusTypeFieldPolicy;
+    };
     ForkTrashItemType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkTrashItemTypeKeySpecifier | (() => undefined | ForkTrashItemTypeKeySpecifier);
         fields?: ForkTrashItemTypeFieldPolicy;
@@ -4094,6 +4179,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | PartialSettingsTypeKeySpecifier | (() => undefined | PartialSettingsTypeKeySpecifier);
         fields?: PartialSettingsTypeFieldPolicy;
     };
+    PauseTimeClearPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | PauseTimeClearPayloadKeySpecifier | (() => undefined | PauseTimeClearPayloadKeySpecifier);
+        fields?: PauseTimeClearPayloadFieldPolicy;
+    };
     PlatformInfo?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | PlatformInfoKeySpecifier | (() => undefined | PlatformInfoKeySpecifier);
         fields?: PlatformInfoFieldPolicy;
@@ -4160,6 +4249,10 @@ export type StrictTypedTypePolicies = {
     RestoreBackupPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | RestoreBackupPayloadKeySpecifier | (() => undefined | RestoreBackupPayloadKeySpecifier);
         fields?: RestoreBackupPayloadFieldPolicy;
+    };
+    ResumeTimeClearPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ResumeTimeClearPayloadKeySpecifier | (() => undefined | ResumeTimeClearPayloadKeySpecifier);
+        fields?: ResumeTimeClearPayloadFieldPolicy;
     };
     SearchTrackerPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SearchTrackerPayloadKeySpecifier | (() => undefined | SearchTrackerPayloadKeySpecifier);
