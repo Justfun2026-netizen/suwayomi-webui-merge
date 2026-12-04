@@ -357,7 +357,7 @@ export const AutoMergePanel = () => {
             <Typography variant="body2" color="text.secondary">
                 {t`Scans your whole library. Duplicates are the same series on different sources. Seasons are parts of one series that sources list separately, for example "Tower of God", "Tower of God 2" and "Tower of God (Kami no Tou) 3". Nothing changes until you confirm.`}
             </Typography>
-            <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap" useFlexGap>
+            <Stack direction="row" spacing={2} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
                 <Button variant="contained" onClick={scan} disabled={scanning || running}>
                     {plan ? t`Scan again` : t`Scan library`}
                 </Button>
@@ -396,7 +396,7 @@ export const AutoMergePanel = () => {
                 </>
             )}
             {plan && tab === 'duplicates' && (
-                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
                     <Button size="small" onClick={() => selectBucket(['STRONG'])}>
                         {t`Select all strong (${plan.stats.strongGroups})`}
                     </Button>
@@ -418,7 +418,7 @@ export const AutoMergePanel = () => {
                         <Card key={key} variant="outlined">
                             <CardContent>
                                 <Stack spacing={1}>
-                                    <Stack direction="row" spacing={1} alignItems="center">
+                                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                                         <Checkbox
                                             checked={pickedKeys.includes(key)}
                                             onChange={() =>
@@ -441,7 +441,12 @@ export const AutoMergePanel = () => {
                                         </Button>
                                     </Stack>
                                     {members.map((member, index) => (
-                                        <Stack key={member.mangaId} direction="row" spacing={1} alignItems="center">
+                                        <Stack
+                                            key={member.mangaId}
+                                            direction="row"
+                                            spacing={1}
+                                            sx={{ alignItems: 'center' }}
+                                        >
                                             <Checkbox
                                                 checked={isIncluded(key, member.mangaId, true)}
                                                 onChange={() => flip(key, member.mangaId)}
@@ -497,7 +502,7 @@ export const AutoMergePanel = () => {
                         <Card key={key} variant="outlined">
                             <CardContent>
                                 <Stack spacing={1}>
-                                    <Stack direction="row" spacing={1} alignItems="center">
+                                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                                         <Checkbox
                                             checked={pickedKeys.includes(key)}
                                             disabled={!job}
@@ -520,7 +525,7 @@ export const AutoMergePanel = () => {
                                         const id = entry.member.mangaId;
                                         const included = isIncluded(key, id, entry.defaultSelected);
                                         return (
-                                            <Stack key={id} direction="row" spacing={1} alignItems="center">
+                                            <Stack key={id} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                                                 <Checkbox
                                                     checked={included}
                                                     onChange={() => flip(key, id)}
