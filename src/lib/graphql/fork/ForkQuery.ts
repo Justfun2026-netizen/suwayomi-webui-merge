@@ -107,6 +107,60 @@ export const GET_DUPLICATE_CANDIDATES = gql`
     }
 `;
 
+export const GET_AUTO_MERGE_PLAN = gql`
+    query GET_AUTO_MERGE_PLAN($limit: Int, $includeBorderline: Boolean) {
+        autoMergePlan(limit: $limit, includeBorderline: $includeBorderline) {
+            groups {
+                score
+                bucket
+                members {
+                    mangaId
+                    sourceId
+                    title
+                    chapterCount
+                    lastChapter
+                    ordinal
+                }
+                pairs {
+                    mangaIdA
+                    mangaIdB
+                    score
+                }
+            }
+            families {
+                title
+                matchedBy
+                recommendedMode
+                warnings
+                members {
+                    ordinal
+                    suggestedOffset
+                    defaultSelected
+                    member {
+                        mangaId
+                        sourceId
+                        title
+                        chapterCount
+                        lastChapter
+                        ordinal
+                    }
+                }
+            }
+            stats {
+                libraryCount
+                candidatePairs
+                scoredPairs
+                strongGroups
+                likelyGroups
+                borderlineGroups
+                families
+                durationMs
+                algorithmVersion
+            }
+        }
+    }
+`;
+
 export const GET_MERGE_SUGGESTIONS = gql`
     ${FORK_DUPLICATE_CANDIDATE}
     query GET_MERGE_SUGGESTIONS($limit: Int) {

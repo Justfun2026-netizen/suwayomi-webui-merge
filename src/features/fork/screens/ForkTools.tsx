@@ -14,6 +14,7 @@ import Tabs from '@mui/material/Tabs';
 import { useLingui } from '@lingui/react/macro';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
+import { AutoMergePanel } from '@/features/fork/components/AutoMergePanel.tsx';
 import {
     DoctorPanel,
     DuplicatesPanel,
@@ -22,7 +23,7 @@ import {
     TrashPanel,
 } from '@/features/fork/components/ForkPanels.tsx';
 
-type TabKey = 'trash' | 'doctor' | 'reindex' | 'duplicates' | 'history';
+type TabKey = 'auto' | 'trash' | 'doctor' | 'reindex' | 'duplicates' | 'history';
 
 /** "Merge & library tools": only the tabs whose server feature is enabled are shown (R8). */
 export const ForkTools = () => {
@@ -32,6 +33,7 @@ export const ForkTools = () => {
 
     const tabs = (
         [
+            ['auto', t`Auto merge`, features.merge && features.duplicates],
             ['trash', t`Trash`, features.trash],
             ['history', t`History`, features.merge],
             ['doctor', t`Doctor`, features.doctor],
@@ -57,6 +59,7 @@ export const ForkTools = () => {
                 ))}
             </Tabs>
             <Box sx={{ pt: 2 }}>
+                {active === 'auto' && <AutoMergePanel />}
                 {active === 'trash' && <TrashPanel features={features} />}
                 {active === 'history' && <JournalPanel />}
                 {active === 'doctor' && <DoctorPanel />}

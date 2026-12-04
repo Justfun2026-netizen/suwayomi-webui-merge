@@ -78,6 +78,7 @@ const { ImageProcessingSetting } = loadable(
 );
 const { ServerSettings } = loadable(() => import('@/features/settings/screens/ServerSettings.tsx'), lazyLoadFallback);
 const { ForkTools } = loadable(() => import('@/features/fork/screens/ForkTools.tsx'), lazyLoadFallback);
+const { AutoMerge } = loadable(() => import('@/features/fork/screens/AutoMerge.tsx'), lazyLoadFallback);
 const { BrowseSettings } = loadable(() => import('@/features/browse/screens/BrowseSettings.tsx'), lazyLoadFallback);
 const { WebUISettings } = loadable(() => import('@/features/settings/screens/WebUISettings.tsx'), lazyLoadFallback);
 const { Migration } = loadable(() => import('@/features/migration/screens/Migration.tsx'), lazyLoadFallback);
@@ -374,6 +375,7 @@ const MainApp = () => {
                         <Route path={AppRoutes.library.match} element={<Library />} />
                         <Route path={AppRoutes.updates.match} element={<Updates />} />
                         {!hideHistory && <Route path={AppRoutes.history.match} element={<History />} />}
+                        <Route path={AppRoutes.autoMerge.match} element={<AutoMerge />} />
                         <Route path={AppRoutes.browse.match} element={<Browse />} />
                         <Route path={AppRoutes.browse.match} element={<Browse />} />
                         <Route path={AppRoutes.migrate.match}>

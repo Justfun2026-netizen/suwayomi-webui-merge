@@ -90,6 +90,8 @@ import type {
     GetDoctorLastReportQueryVariables,
     GetDownloadStatusQuery,
     GetDownloadStatusQueryVariables,
+    GetAutoMergePlanQuery,
+    GetAutoMergePlanQueryVariables,
     GetDuplicateCandidatesQuery,
     GetDuplicateCandidatesQueryVariables,
     GetExtensionQuery,
@@ -435,6 +437,7 @@ import {
     GET_FORK_JOURNAL,
     GET_FORK_MIGRATION_CHECK,
     GET_MERGE_INFO,
+    GET_AUTO_MERGE_PLAN,
     GET_MERGE_PREVIEW,
     GET_MERGE_SUGGESTIONS,
     GET_REINDEX_LAST_REPORT,
@@ -4151,6 +4154,14 @@ export class RequestManager {
         options?: QueryHookOptions<GetReindexLastReportQuery, GetReindexLastReportQueryVariables>,
     ): AbortableApolloUseQueryResponse<GetReindexLastReportQuery, GetReindexLastReportQueryVariables> {
         return this.doRequest(GQLMethod.USE_QUERY, GET_REINDEX_LAST_REPORT, {}, options);
+    }
+
+    /** Fork F10b: scans the whole library for duplicate groups and season families (no cache, it is a fresh scan). */
+    public getAutoMergePlan(
+        variables: GetAutoMergePlanQueryVariables,
+        options?: QueryOptions<GetAutoMergePlanQueryVariables, GetAutoMergePlanQuery>,
+    ): AbortabaleApolloQueryResponse<GetAutoMergePlanQuery> {
+        return this.doRequest(GQLMethod.QUERY, GET_AUTO_MERGE_PLAN, variables, { fetchPolicy: 'no-cache', ...options });
     }
 
     public getMergePreview(

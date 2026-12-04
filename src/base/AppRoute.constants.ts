@@ -204,6 +204,10 @@ export const AppRoutes = {
         match: 'history',
         path: '/history',
     },
+    autoMerge: {
+        match: 'auto-merge',
+        path: '/auto-merge',
+    },
     recent: {
         match: 'recent',
         path: '/recent',
