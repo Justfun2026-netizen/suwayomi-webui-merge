@@ -71,6 +71,16 @@ const parseOffset = (text: string | undefined, fallback: number) => {
     return value;
 };
 
+const bucketColor = (bucket: string): 'success' | 'primary' | 'warning' => {
+    if (bucket === 'STRONG') {
+        return 'success';
+    }
+    if (bucket === 'LIKELY') {
+        return 'primary';
+    }
+    return 'warning';
+};
+
 /**
  * Fork F10b: the visible batch merge tool. One scan of the whole library produces duplicate groups
  * (the same series on several sources) and season families ("Tower of God", "Tower of God 2", ...).
@@ -322,16 +332,6 @@ export const AutoMergePanel = () => {
             return t`Likely`;
         }
         return t`Borderline`;
-    };
-
-    const bucketColor = (bucket: string): 'success' | 'primary' | 'warning' => {
-        if (bucket === 'STRONG') {
-            return 'success';
-        }
-        if (bucket === 'LIKELY') {
-            return 'primary';
-        }
-        return 'warning';
     };
 
     const warningText = (code: string) => {

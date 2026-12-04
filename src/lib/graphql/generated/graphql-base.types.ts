@@ -1098,6 +1098,51 @@ export type FilterChangeInput = {
     triState?: InputMaybe<TriState>;
 };
 
+export type ForkAutoMergeGroupType = {
+    __typename?: 'ForkAutoMergeGroupType';
+    bucket: Scalars['String']['output'];
+    members: Array<ForkAutoMergeMemberType>;
+    pairs: Array<ForkAutoMergePairType>;
+    score: Scalars['Int']['output'];
+};
+
+export type ForkAutoMergeMemberType = {
+    __typename?: 'ForkAutoMergeMemberType';
+    chapterCount: Scalars['Int']['output'];
+    lastChapter?: Maybe<Scalars['Float']['output']>;
+    mangaId: Scalars['Int']['output'];
+    ordinal?: Maybe<Scalars['Int']['output']>;
+    sourceId: Scalars['String']['output'];
+    title: Scalars['String']['output'];
+};
+
+export type ForkAutoMergePairType = {
+    __typename?: 'ForkAutoMergePairType';
+    mangaIdA: Scalars['Int']['output'];
+    mangaIdB: Scalars['Int']['output'];
+    score: Scalars['Int']['output'];
+};
+
+export type ForkAutoMergePlanType = {
+    __typename?: 'ForkAutoMergePlanType';
+    families: Array<ForkSeriesFamilyType>;
+    groups: Array<ForkAutoMergeGroupType>;
+    stats: ForkAutoMergeStatsType;
+};
+
+export type ForkAutoMergeStatsType = {
+    __typename?: 'ForkAutoMergeStatsType';
+    algorithmVersion: Scalars['Int']['output'];
+    borderlineGroups: Scalars['Int']['output'];
+    candidatePairs: Scalars['Int']['output'];
+    durationMs: Scalars['Int']['output'];
+    families: Scalars['Int']['output'];
+    libraryCount: Scalars['Int']['output'];
+    likelyGroups: Scalars['Int']['output'];
+    scoredPairs: Scalars['Int']['output'];
+    strongGroups: Scalars['Int']['output'];
+};
+
 export type ForkBatchMergeResultType = {
     __typename?: 'ForkBatchMergeResultType';
     errorCode?: Maybe<Scalars['String']['output']>;
@@ -1164,6 +1209,7 @@ export type ForkDuplicateCandidateType = {
     breakdown: Array<ForkDuplicateSignalType>;
     mangaIdA: Scalars['Int']['output'];
     mangaIdB: Scalars['Int']['output'];
+    relation: Scalars['String']['output'];
     score: Scalars['Int']['output'];
     sequelBlocked: Scalars['Boolean']['output'];
     strong: Scalars['Boolean']['output'];
@@ -1398,6 +1444,23 @@ export type ForkReindexReportType = {
     orphans: Array<ForkReindexOrphanType>;
     presentButUnflagged: Array<Scalars['Int']['output']>;
     skippedMergedManga: Scalars['Int']['output'];
+};
+
+export type ForkSeriesFamilyMemberType = {
+    __typename?: 'ForkSeriesFamilyMemberType';
+    defaultSelected: Scalars['Boolean']['output'];
+    member: ForkAutoMergeMemberType;
+    ordinal: Scalars['Int']['output'];
+    suggestedOffset: Scalars['Float']['output'];
+};
+
+export type ForkSeriesFamilyType = {
+    __typename?: 'ForkSeriesFamilyType';
+    matchedBy: Scalars['String']['output'];
+    members: Array<ForkSeriesFamilyMemberType>;
+    recommendedMode: Scalars['String']['output'];
+    title: Scalars['String']['output'];
+    warnings: Array<Scalars['String']['output']>;
 };
 
 export type ForkSourceOffsetInput = {
@@ -2963,6 +3026,7 @@ export type Query = {
     __typename?: 'Query';
     aboutServer: AboutServerPayload;
     aboutWebUI: AboutWebUi;
+    autoMergePlan: ForkAutoMergePlanType;
     categories: CategoryNodeList;
     category: CategoryType;
     chapter: ChapterType;
@@ -3007,6 +3071,11 @@ export type Query = {
     /** @deprecated Replaced with libraryUpdateStatus, replace with libraryUpdateStatus */
     updateStatus: UpdateStatus;
     validateBackup: ValidateBackupResult;
+};
+
+export type QueryAutoMergePlanArgs = {
+    includeBorderline?: InputMaybe<Scalars['Boolean']['input']>;
+    limit?: InputMaybe<Scalars['Int']['input']>;
 };
 
 export type QueryCategoriesArgs = {

@@ -701,6 +701,76 @@ export type FetchTrackPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ForkAutoMergeGroupTypeKeySpecifier = (
+    | 'bucket'
+    | 'members'
+    | 'pairs'
+    | 'score'
+    | ForkAutoMergeGroupTypeKeySpecifier
+)[];
+export type ForkAutoMergeGroupTypeFieldPolicy = {
+    bucket?: FieldPolicy<any> | FieldReadFunction<any>;
+    members?: FieldPolicy<any> | FieldReadFunction<any>;
+    pairs?: FieldPolicy<any> | FieldReadFunction<any>;
+    score?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkAutoMergeMemberTypeKeySpecifier = (
+    | 'chapterCount'
+    | 'lastChapter'
+    | 'mangaId'
+    | 'ordinal'
+    | 'sourceId'
+    | 'title'
+    | ForkAutoMergeMemberTypeKeySpecifier
+)[];
+export type ForkAutoMergeMemberTypeFieldPolicy = {
+    chapterCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastChapter?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    ordinal?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
+    title?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkAutoMergePairTypeKeySpecifier = (
+    | 'mangaIdA'
+    | 'mangaIdB'
+    | 'score'
+    | ForkAutoMergePairTypeKeySpecifier
+)[];
+export type ForkAutoMergePairTypeFieldPolicy = {
+    mangaIdA?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaIdB?: FieldPolicy<any> | FieldReadFunction<any>;
+    score?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkAutoMergePlanTypeKeySpecifier = ('families' | 'groups' | 'stats' | ForkAutoMergePlanTypeKeySpecifier)[];
+export type ForkAutoMergePlanTypeFieldPolicy = {
+    families?: FieldPolicy<any> | FieldReadFunction<any>;
+    groups?: FieldPolicy<any> | FieldReadFunction<any>;
+    stats?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkAutoMergeStatsTypeKeySpecifier = (
+    | 'algorithmVersion'
+    | 'borderlineGroups'
+    | 'candidatePairs'
+    | 'durationMs'
+    | 'families'
+    | 'libraryCount'
+    | 'likelyGroups'
+    | 'scoredPairs'
+    | 'strongGroups'
+    | ForkAutoMergeStatsTypeKeySpecifier
+)[];
+export type ForkAutoMergeStatsTypeFieldPolicy = {
+    algorithmVersion?: FieldPolicy<any> | FieldReadFunction<any>;
+    borderlineGroups?: FieldPolicy<any> | FieldReadFunction<any>;
+    candidatePairs?: FieldPolicy<any> | FieldReadFunction<any>;
+    durationMs?: FieldPolicy<any> | FieldReadFunction<any>;
+    families?: FieldPolicy<any> | FieldReadFunction<any>;
+    libraryCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    likelyGroups?: FieldPolicy<any> | FieldReadFunction<any>;
+    scoredPairs?: FieldPolicy<any> | FieldReadFunction<any>;
+    strongGroups?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ForkBatchMergeResultTypeKeySpecifier = (
     | 'errorCode'
     | 'errorMessage'
@@ -793,6 +863,7 @@ export type ForkDuplicateCandidateTypeKeySpecifier = (
     | 'breakdown'
     | 'mangaIdA'
     | 'mangaIdB'
+    | 'relation'
     | 'score'
     | 'sequelBlocked'
     | 'strong'
@@ -802,6 +873,7 @@ export type ForkDuplicateCandidateTypeFieldPolicy = {
     breakdown?: FieldPolicy<any> | FieldReadFunction<any>;
     mangaIdA?: FieldPolicy<any> | FieldReadFunction<any>;
     mangaIdB?: FieldPolicy<any> | FieldReadFunction<any>;
+    relation?: FieldPolicy<any> | FieldReadFunction<any>;
     score?: FieldPolicy<any> | FieldReadFunction<any>;
     sequelBlocked?: FieldPolicy<any> | FieldReadFunction<any>;
     strong?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1111,6 +1183,34 @@ export type ForkReindexReportTypeFieldPolicy = {
     orphans?: FieldPolicy<any> | FieldReadFunction<any>;
     presentButUnflagged?: FieldPolicy<any> | FieldReadFunction<any>;
     skippedMergedManga?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkSeriesFamilyMemberTypeKeySpecifier = (
+    | 'defaultSelected'
+    | 'member'
+    | 'ordinal'
+    | 'suggestedOffset'
+    | ForkSeriesFamilyMemberTypeKeySpecifier
+)[];
+export type ForkSeriesFamilyMemberTypeFieldPolicy = {
+    defaultSelected?: FieldPolicy<any> | FieldReadFunction<any>;
+    member?: FieldPolicy<any> | FieldReadFunction<any>;
+    ordinal?: FieldPolicy<any> | FieldReadFunction<any>;
+    suggestedOffset?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkSeriesFamilyTypeKeySpecifier = (
+    | 'matchedBy'
+    | 'members'
+    | 'recommendedMode'
+    | 'title'
+    | 'warnings'
+    | ForkSeriesFamilyTypeKeySpecifier
+)[];
+export type ForkSeriesFamilyTypeFieldPolicy = {
+    matchedBy?: FieldPolicy<any> | FieldReadFunction<any>;
+    members?: FieldPolicy<any> | FieldReadFunction<any>;
+    recommendedMode?: FieldPolicy<any> | FieldReadFunction<any>;
+    title?: FieldPolicy<any> | FieldReadFunction<any>;
+    warnings?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkSourceUpdateResultTypeKeySpecifier = (
     | 'error'
@@ -2075,6 +2175,7 @@ export type PushKoSyncProgressPayloadFieldPolicy = {
 export type QueryKeySpecifier = (
     | 'aboutServer'
     | 'aboutWebUI'
+    | 'autoMergePlan'
     | 'categories'
     | 'category'
     | 'chapter'
@@ -2123,6 +2224,7 @@ export type QueryKeySpecifier = (
 export type QueryFieldPolicy = {
     aboutServer?: FieldPolicy<any> | FieldReadFunction<any>;
     aboutWebUI?: FieldPolicy<any> | FieldReadFunction<any>;
+    autoMergePlan?: FieldPolicy<any> | FieldReadFunction<any>;
     categories?: FieldPolicy<any> | FieldReadFunction<any>;
     category?: FieldPolicy<any> | FieldReadFunction<any>;
     chapter?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3887,6 +3989,29 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | FetchTrackPayloadKeySpecifier | (() => undefined | FetchTrackPayloadKeySpecifier);
         fields?: FetchTrackPayloadFieldPolicy;
     };
+    ForkAutoMergeGroupType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkAutoMergeGroupTypeKeySpecifier | (() => undefined | ForkAutoMergeGroupTypeKeySpecifier);
+        fields?: ForkAutoMergeGroupTypeFieldPolicy;
+    };
+    ForkAutoMergeMemberType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | ForkAutoMergeMemberTypeKeySpecifier
+            | (() => undefined | ForkAutoMergeMemberTypeKeySpecifier);
+        fields?: ForkAutoMergeMemberTypeFieldPolicy;
+    };
+    ForkAutoMergePairType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkAutoMergePairTypeKeySpecifier | (() => undefined | ForkAutoMergePairTypeKeySpecifier);
+        fields?: ForkAutoMergePairTypeFieldPolicy;
+    };
+    ForkAutoMergePlanType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkAutoMergePlanTypeKeySpecifier | (() => undefined | ForkAutoMergePlanTypeKeySpecifier);
+        fields?: ForkAutoMergePlanTypeFieldPolicy;
+    };
+    ForkAutoMergeStatsType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkAutoMergeStatsTypeKeySpecifier | (() => undefined | ForkAutoMergeStatsTypeKeySpecifier);
+        fields?: ForkAutoMergeStatsTypeFieldPolicy;
+    };
     ForkBatchMergeResultType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
             | false
@@ -4015,6 +4140,17 @@ export type StrictTypedTypePolicies = {
     ForkReindexReportType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkReindexReportTypeKeySpecifier | (() => undefined | ForkReindexReportTypeKeySpecifier);
         fields?: ForkReindexReportTypeFieldPolicy;
+    };
+    ForkSeriesFamilyMemberType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | ForkSeriesFamilyMemberTypeKeySpecifier
+            | (() => undefined | ForkSeriesFamilyMemberTypeKeySpecifier);
+        fields?: ForkSeriesFamilyMemberTypeFieldPolicy;
+    };
+    ForkSeriesFamilyType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkSeriesFamilyTypeKeySpecifier | (() => undefined | ForkSeriesFamilyTypeKeySpecifier);
+        fields?: ForkSeriesFamilyTypeFieldPolicy;
     };
     ForkSourceUpdateResultType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:

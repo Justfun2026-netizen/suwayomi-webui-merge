@@ -2470,6 +2470,67 @@ export type GetDuplicateCandidatesQuery = {
     }>;
 };
 
+export type GetAutoMergePlanQueryVariables = Exact<{
+    limit?: number | null | undefined;
+    includeBorderline?: boolean | null | undefined;
+}>;
+
+export type GetAutoMergePlanQuery = {
+    __typename: 'Query';
+    autoMergePlan: {
+        __typename: 'ForkAutoMergePlanType';
+        groups: Array<{
+            __typename: 'ForkAutoMergeGroupType';
+            score: number;
+            bucket: string;
+            members: Array<{
+                __typename: 'ForkAutoMergeMemberType';
+                mangaId: number;
+                sourceId: string;
+                title: string;
+                chapterCount: number;
+                lastChapter: number | null;
+                ordinal: number | null;
+            }>;
+            pairs: Array<{ __typename: 'ForkAutoMergePairType'; mangaIdA: number; mangaIdB: number; score: number }>;
+        }>;
+        families: Array<{
+            __typename: 'ForkSeriesFamilyType';
+            title: string;
+            matchedBy: string;
+            recommendedMode: string;
+            warnings: Array<string>;
+            members: Array<{
+                __typename: 'ForkSeriesFamilyMemberType';
+                ordinal: number;
+                suggestedOffset: number;
+                defaultSelected: boolean;
+                member: {
+                    __typename: 'ForkAutoMergeMemberType';
+                    mangaId: number;
+                    sourceId: string;
+                    title: string;
+                    chapterCount: number;
+                    lastChapter: number | null;
+                    ordinal: number | null;
+                };
+            }>;
+        }>;
+        stats: {
+            __typename: 'ForkAutoMergeStatsType';
+            libraryCount: number;
+            candidatePairs: number;
+            scoredPairs: number;
+            strongGroups: number;
+            likelyGroups: number;
+            borderlineGroups: number;
+            families: number;
+            durationMs: number;
+            algorithmVersion: number;
+        };
+    };
+};
+
 export type GetMergeSuggestionsQueryVariables = Exact<{
     limit?: number | null | undefined;
 }>;
