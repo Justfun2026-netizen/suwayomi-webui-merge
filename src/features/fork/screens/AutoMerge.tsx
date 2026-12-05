@@ -8,6 +8,7 @@
 
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import { useLocation } from 'react-router-dom';
 import { useLingui } from '@lingui/react/macro';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
@@ -18,6 +19,7 @@ export const AutoMerge = () => {
     const { t } = useLingui();
     useAppTitle(t`Auto merge`);
     const features = useForkFeatures();
+    const state = useLocation().state as { mangaIds?: number[] } | null;
 
     if (!features.merge || !features.duplicates) {
         return (
@@ -29,7 +31,7 @@ export const AutoMerge = () => {
 
     return (
         <Box sx={{ p: 2 }}>
-            <AutoMergePanel />
+            <AutoMergePanel mangaIds={state?.mangaIds} />
         </Box>
     );
 };

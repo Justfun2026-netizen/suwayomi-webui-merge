@@ -2473,6 +2473,7 @@ export type GetDuplicateCandidatesQuery = {
 export type GetAutoMergePlanQueryVariables = Exact<{
     limit?: number | null | undefined;
     includeBorderline?: boolean | null | undefined;
+    mangaIds?: Array<number> | null | undefined;
 }>;
 
 export type GetAutoMergePlanQuery = {

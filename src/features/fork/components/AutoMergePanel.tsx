@@ -86,7 +86,7 @@ const bucketColor = (bucket: string): 'success' | 'primary' | 'warning' => {
  * (the same series on several sources) and season families ("Tower of God", "Tower of God 2", ...).
  * Nothing is merged until the user confirms; the server reports every merge independently.
  */
-export const AutoMergePanel = () => {
+export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
     const { t } = useLingui();
     const sourcesRequest = requestManager.useGetSourceList();
 
@@ -203,7 +203,8 @@ export const AutoMergePanel = () => {
         setError(null);
         setOutcomes([]);
         try {
-            const { data } = await requestManager.getAutoMergePlan({ limit: 500, includeBorderline }).response;
+            const { data } = await requestManager.getAutoMergePlan({ limit: 500, includeBorderline, mangaIds })
+                .response;
             if (!data?.autoMergePlan) {
                 throw new Error(t`The server returned no plan.`);
             }
@@ -355,11 +356,14 @@ export const AutoMergePanel = () => {
     return (
         <Stack spacing={2}>
             <Typography variant="body2" color="text.secondary">
-                {t`Scans your whole library. Duplicates are the same series on different sources. Seasons are parts of one series that sources list separately, for example "Tower of God", "Tower of God 2" and "Tower of God (Kami no Tou) 3". Nothing changes until you confirm.`}
+                {mangaIds?.length
+                    ? t`Scans only the ${mangaIds.length} entries you selected in the library, comparing them with each other.`
+                    : t`Scans your whole library.`}{' '}
+                {t`Duplicates are the same series on different sources. Seasons are parts of one series that sources list separately, for example "Tower of God", "Tower of God 2" and "Tower of God (Kami no Tou) 3". Nothing changes until you confirm.`}
             </Typography>
             <Stack direction="row" spacing={2} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
                 <Button variant="contained" onClick={scan} disabled={scanning || running}>
-                    {plan ? t`Scan again` : t`Scan library`}
+                    {plan ? t`Scan again` : mangaIds?.length ? t`Scan ${mangaIds.length} selected` : t`Scan library`}
                 </Button>
                 <FormControlLabel
                     control={

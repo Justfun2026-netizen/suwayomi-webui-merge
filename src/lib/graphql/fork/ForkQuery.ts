@@ -108,8 +108,8 @@ export const GET_DUPLICATE_CANDIDATES = gql`
 `;
 
 export const GET_AUTO_MERGE_PLAN = gql`
-    query GET_AUTO_MERGE_PLAN($limit: Int, $includeBorderline: Boolean) {
-        autoMergePlan(limit: $limit, includeBorderline: $includeBorderline) {
+    query GET_AUTO_MERGE_PLAN($limit: Int, $includeBorderline: Boolean, $mangaIds: [Int!]) {
+        autoMergePlan(limit: $limit, includeBorderline: $includeBorderline, mangaIds: $mangaIds) {
             groups {
                 score
                 bucket

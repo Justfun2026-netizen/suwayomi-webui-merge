@@ -17,6 +17,8 @@ import { useMemo, useState } from 'react';
 import SyncAltIcon from '@mui/icons-material/SyncAlt';
 import SyncIcon from '@mui/icons-material/Sync';
 import MergeIcon from '@mui/icons-material/Merge';
+import MergeTypeIcon from '@mui/icons-material/MergeType';
+import { useNavigate } from 'react-router-dom';
 import CallSplitIcon from '@mui/icons-material/CallSplit';
 import Dialog from '@mui/material/Dialog';
 import { AwaitableComponent } from 'awaitable-component';
@@ -50,6 +52,7 @@ import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
 import { isMergedManga } from '@/features/fork/Fork.constants.ts';
 import { MergeWizardDialog } from '@/features/fork/components/MergeWizardDialog.tsx';
 import { MergeManagerDialog } from '@/features/fork/components/MergeManagerDialog.tsx';
+import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { SplitSeriesDialog } from '@/features/fork/components/SplitSeriesDialog.tsx';
 
 type BaseProps = { onClose: () => void; setHideMenu: (hide: boolean) => void };
@@ -85,6 +88,7 @@ export const MangaActionMenuItems = ({
 
     const isSingleMode = !!manga;
     const forkFeatures = useForkFeatures();
+    const navigate = useNavigate();
 
     const getMenuItemTitle = createGetMenuItemTitle(isSingleMode, MANGA_ACTION_TO_TRANSLATION);
     const shouldShowMenuItem = createShouldShowMenuItem(isSingleMode);
@@ -176,6 +180,17 @@ export const MangaActionMenuItems = ({
                         onClose();
                     }}
                     title={t`Merge selected (${selectedMangas.length})`}
+                />
+            )}
+            {forkFeatures.merge && forkFeatures.duplicates && !isSingleMode && (
+                <MenuItem
+                    Icon={MergeTypeIcon}
+                    disabled={selectedMangas.length < 2}
+                    onClick={() => {
+                        navigate(AppRoutes.autoMerge.path, { state: { mangaIds: Mangas.getIds(selectedMangas) } });
+                        onClose();
+                    }}
+                    title={t`Auto merge selected (${selectedMangas.length})`}
                 />
             )}
             {forkFeatures.merge && isSingleMode && isMergedManga(manga) && (
