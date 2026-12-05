@@ -134,6 +134,17 @@ msgstr "{0} / {1}"
 msgid "{0} / {1}{2}"
 msgstr "{0} / {1}{2}"
 
+#. placeholder {0}: member.chapterCount
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "{0} chapters"
+msgstr "{0} chapters"
+
+#. placeholder {0}: jobs.filter((job) => job.kind === 'group').length
+#. placeholder {1}: jobs.filter((job) => job.kind === 'family').length
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "{0} duplicate groups and {1} season chains will be merged. The original entries are kept, and each merge can be reviewed and undone in the History tab of Merge & library tools."
+msgstr "{0} duplicate groups and {1} season chains will be merged. The original entries are kept, and each merge can be reviewed and undone in the History tab of Merge & library tools."
+
 #. placeholder {0}: count.count
 #: src/features/fork/components/ForkPanels.tsx
 msgid "{0} issue(s)"
@@ -144,6 +155,24 @@ msgstr "{0} issue(s)"
 msgid "{0} manga have no pair in the current candidate set."
 msgstr "{0} manga have no pair in the current candidate set."
 
+#. placeholder {0}: plan.stats.libraryCount
+#. placeholder {1}: plan.stats.candidatePairs
+#. placeholder {2}: plan.stats.durationMs
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "{0} manga scanned, {1} pairs compared in {2} ms."
+msgstr "{0} manga scanned, {1} pairs compared in {2} ms."
+
+#. placeholder {0}: merged.length
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "{0} merges created."
+msgstr "{0} merges created."
+
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "{0} of {1} merges done"
+msgstr "{0} of {1} merges done"
+
 #. placeholder {0}: definition.pageCount
 #: src/features/fork/components/MergeManagerDialog.tsx
 msgid "{0} pages"
@@ -153,6 +182,11 @@ msgstr "{0} pages"
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "{0}% | Updating…"
 msgstr "{0}% | Updating…"
+
+#. placeholder {0}: group.score
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "{0}% match"
+msgstr "{0}% match"
 
 #: src/features/navigation-bar/NavigationBar.constants.ts
 msgid "{availableUpdates, plural, one {# update available} other {# updates available}}"
@@ -234,6 +268,22 @@ msgstr "{count, plural, one {Could not uninstall the extension} other {Could not
 msgid "{count, plural, one {Could not update the extension} other {Could not update the extensions}}"
 msgstr "{count, plural, one {Could not update the extension} other {Could not update the extensions}}"
 
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "{count, plural, one {Delete # history entry from the paused period? Reading progress is kept. This cannot be undone.} other {Delete # history entries from the paused period? Reading progress is kept. This cannot be undone.}}"
+msgstr "{count, plural, one {Delete # history entry from the paused period? Reading progress is kept. This cannot be undone.} other {Delete # history entries from the paused period? Reading progress is kept. This cannot be undone.}}"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "{count, plural, one {Delete # update entry from the paused period? The chapters stay in your library. This cannot be undone.} other {Delete # update entries from the paused period? The chapters stay in your library. This cannot be undone.}}"
+msgstr "{count, plural, one {Delete # update entry from the paused period? The chapters stay in your library. This cannot be undone.} other {Delete # update entries from the paused period? The chapters stay in your library. This cannot be undone.}}"
+
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "{count, plural, one {Deleted # paused history entry on startup} other {Deleted # paused history entries on startup}}"
+msgstr "{count, plural, one {Deleted # paused history entry on startup} other {Deleted # paused history entries on startup}}"
+
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "{count, plural, one {Deleted # paused update entry on startup} other {Deleted # paused update entries on startup}}"
+msgstr "{count, plural, one {Deleted # paused update entry on startup} other {Deleted # paused update entries on startup}}"
+
 #: src/features/chapter/Chapter.constants.ts
 msgid "{count, plural, one {Download added} other {# downloads added}}"
 msgstr "{count, plural, one {Download added} other {# downloads added}}"
@@ -277,6 +327,14 @@ msgstr "{count, plural, one {There is # missing chapter.\n"
 "Current: {currentChapter}} other {There are # missing chapters.\n"
 "Previous: {nextChapter}\n"
 "Current: {currentChapter}}}"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "{count, plural, one {This deletes # history entry. Reading progress is kept. This cannot be undone.} other {This deletes # history entries. Reading progress is kept. This cannot be undone.}}"
+msgstr "{count, plural, one {This deletes # history entry. Reading progress is kept. This cannot be undone.} other {This deletes # history entries. Reading progress is kept. This cannot be undone.}}"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "{count, plural, one {This deletes # update entry. The chapters stay in your library. This cannot be undone.} other {This deletes # update entries. The chapters stay in your library. This cannot be undone.}}"
+msgstr "{count, plural, one {This deletes # update entry. The chapters stay in your library. This cannot be undone.} other {This deletes # update entries. The chapters stay in your library. This cannot be undone.}}"
 
 #: src/features/chapter/Chapter.constants.ts
 msgid "{count, plural, one {You are about to cancel one download} other {You are about to cancel # downloads}}"
@@ -332,6 +390,14 @@ msgstr "{currentAutoUpdateIntervalHours}h"
 msgid "{currentDownloadAheadLimit, plural, one {# Chapter} other {# Chapters}}"
 msgstr "{currentDownloadAheadLimit, plural, one {# Chapter} other {# Chapters}}"
 
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "{deleted, plural, one {Deleted # history entry} other {Deleted # history entries}}"
+msgstr "{deleted, plural, one {Deleted # history entry} other {Deleted # history entries}}"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "{deleted, plural, one {Deleted # update entry} other {Deleted # update entries}}"
+msgstr "{deleted, plural, one {Deleted # update entry} other {Deleted # update entries}}"
+
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "{extensionCount, plural, one {# extension} other {# extensions}}"
 msgstr "{extensionCount, plural, one {# extension} other {# extensions}}"
@@ -378,6 +444,10 @@ msgstr "{ttl, plural, one {Delete log files that are older than # day} other {De
 msgid "*: Active setting"
 msgstr "*: Active setting"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "A manga can only be in one selected merge. Unselect the other group that contains it first."
+msgstr "A manga can only be in one selected merge. Unselect the other group that contains it first."
+
 #: src/features/fork/components/BatchMergePanel.tsx
 msgid "A manga can only be included in one selected merge. Deselect the overlapping match first."
 msgstr "A manga can only be included in one selected merge. Deselect the overlapping match first."
@@ -389,6 +459,14 @@ msgstr "A migration is already in progress"
 #: src/features/settings/Settings.constants.ts
 msgid "A preview focused web frontend built with svelte"
 msgstr "A preview focused web frontend built with svelte"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "A season has no chapters yet, so its offset is a guess."
+msgstr "A season has no chapters yet, so its offset is a guess."
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "A season number is missing in this chain."
+msgstr "A season number is missing in this chain."
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "A—Z"
@@ -476,6 +554,10 @@ msgid "Added to the chapter numbers of a source. Leave at 0 unless a source numb
 msgstr "Added to the chapter numbers of a source. Leave at 0 unless a source numbers its chapters differently."
 
 #: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Adds clear by time range and a pause button to the History and Updates tabs. Cleared ranges are remembered, so backups and sync cannot bring them back."
+msgstr "Adds clear by time range and a pause button to the History and Updates tabs. Cleared ranges are remembered, so backups and sync cannot bring them back."
+
+#: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Adopt download mode"
 msgstr "Adopt download mode"
 
@@ -510,6 +592,10 @@ msgstr "All"
 msgid "All sources updated."
 msgstr "All sources updated."
 
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "All time"
+msgstr "All time"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Allow deleting bookmarked chapters"
 msgstr "Allow deleting bookmarked chapters"
@@ -538,6 +624,11 @@ msgstr "Also remove from {0}"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "and"
 msgstr "and"
+
+#. placeholder {0}: jobs.length - 20
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "and {0} more"
+msgstr "and {0} more"
 
 #: src/features/settings/screens/Appearance.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -595,6 +686,21 @@ msgstr "Auto"
 #: src/features/downloads/components/DownloadAheadSetting.tsx
 msgid "Auto download while reading"
 msgstr "Auto download while reading"
+
+#: src/features/fork/components/AutoMergeButton.tsx
+#: src/features/fork/screens/AutoMerge.tsx
+#: src/features/fork/screens/ForkTools.tsx
+msgid "Auto merge"
+msgstr "Auto merge"
+
+#: src/features/fork/screens/AutoMerge.tsx
+msgid "Auto merge needs \"Manga merging\" and \"Duplicates\" enabled in Settings > Server."
+msgstr "Auto merge needs \"Manga merging\" and \"Duplicates\" enabled in Settings > Server."
+
+#. placeholder {0}: selectedMangas.length
+#: src/features/manga/components/MangaActionMenuItems.tsx
+msgid "Auto merge selected ({0})"
+msgstr "Auto merge selected ({0})"
 
 #: src/features/reader/auto-scroll/settings/quick-setting/ReaderNavBarDesktopAutoScroll.tsx
 #: src/features/reader/overlay/navigation/mobile/quick-settings/ReaderBottomBarMobileQuickSettings.tsx
@@ -755,6 +861,10 @@ msgstr "Bookmark selected"
 msgid "Bookmarked"
 msgstr "Bookmarked"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Borderline"
+msgstr "Borderline"
+
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Both"
 msgstr "Both"
@@ -853,6 +963,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
+#: src/features/fork/components/AutoMergePanel.tsx
 #: src/features/fork/components/BatchMergePanel.tsx
 #: src/features/fork/components/MergeWizardDialog.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
@@ -866,6 +977,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/source/configuration/components/ListPreference.tsx
 #: src/features/source/configuration/components/MultiSelectListPreference.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
+#: src/features/time-clear/components/TimeClearDialogs.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Cancel"
 msgstr "Cancel"
@@ -962,6 +1074,10 @@ msgstr "Chapter number"
 msgid "Chapter number offsets"
 msgstr "Chapter number offsets"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Chapter offset"
+msgstr "Chapter offset"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Chapter sort order"
 msgstr "Chapter sort order"
@@ -1017,6 +1133,10 @@ msgstr "Check out"
 #: src/features/app-updates/components/VersionInfo.tsx
 msgid "Checking for update"
 msgstr "Checking for update"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Choose a valid range."
+msgstr "Choose a valid range."
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Choose how bookmarks are combined between source and merged chapters."
@@ -1078,6 +1198,10 @@ msgstr "Cleanup database"
 msgid "Clear"
 msgstr "Clear"
 
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Clear and pause History and Updates"
+msgstr "Clear and pause History and Updates"
+
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Clear cache"
 msgstr "Clear cache"
@@ -1086,9 +1210,23 @@ msgstr "Clear cache"
 msgid "Clear cookies and cache"
 msgstr "Clear cookies and cache"
 
+#: src/features/time-clear/components/TimeClearControls.tsx
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Clear history"
+msgstr "Clear history"
+
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Clear notes"
 msgstr "Clear notes"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Clear selection"
+msgstr "Clear selection"
+
+#: src/features/time-clear/components/TimeClearControls.tsx
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Clear updates"
+msgstr "Clear updates"
 
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Cleared the cache"
@@ -1269,6 +1407,10 @@ msgstr "Could not check for update"
 msgid "Could not check for updates"
 msgstr "Could not check for updates"
 
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Could not clear"
+msgstr "Could not clear"
+
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Could not clear the cache"
 msgstr "Could not clear the cache"
@@ -1370,6 +1512,10 @@ msgstr "Could not migrate manga"
 msgid "Could not open random entry"
 msgstr "Could not open random entry"
 
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "Could not pause"
+msgstr "Could not pause"
+
 #: src/features/downloads/screens/DownloadQueue.tsx
 msgid "Could not remove all downloads from the queue"
 msgstr "Could not remove all downloads from the queue"
@@ -1389,6 +1535,10 @@ msgstr "Could not reset filters"
 #: src/features/backup/screens/Backup.tsx
 msgid "Could not restore backup"
 msgstr "Could not restore backup"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Could not resume. It stays paused."
+msgstr "Could not resume. It stays paused."
 
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 msgid "Could not retry \"{title}\""
@@ -1486,6 +1636,10 @@ msgstr "Create series"
 msgid "Create theme"
 msgstr "Create theme"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Create these merges?"
+msgstr "Create these merges?"
+
 #: src/features/fork/components/BatchMergePanel.tsx
 msgid "created merged manga"
 msgstr "created merged manga"
@@ -1545,6 +1699,10 @@ msgstr "Custom filter"
 #: src/features/reader/filters/settings/components/ReaderSettingHue.tsx
 msgid "Custom hue"
 msgstr "Custom hue"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Custom range"
+msgstr "Custom range"
 
 #: src/features/reader/filters/settings/components/ReaderSettingSaturate.tsx
 msgid "Custom saturate"
@@ -1642,6 +1800,7 @@ msgstr "Default merge mode"
 #: src/features/settings/components/images/Processing.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/theme/components/ThemePreview.tsx
+#: src/features/time-clear/components/TimeClearDialogs.tsx
 msgid "Delete"
 msgstr "Delete"
 
@@ -1649,6 +1808,10 @@ msgstr "Delete"
 #: src/features/downloads/screens/DownloadQueue.tsx
 msgid "Delete all"
 msgstr "Delete all"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Delete and resume"
+msgstr "Delete and resume"
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Delete chapter after manually marking it as read"
@@ -1890,6 +2053,15 @@ msgstr "Duplicated entries"
 #: src/features/fork/screens/ForkTools.tsx
 msgid "Duplicates"
 msgstr "Duplicates"
+
+#. placeholder {0}: plan.groups.length
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Duplicates ({0})"
+msgstr "Duplicates ({0})"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Duplicates are the same series on different sources. Seasons are parts of one series that sources list separately, for example \"Tower of God\", \"Tower of God 2\" and \"Tower of God (Kami no Tou) 3\". Nothing changes until you confirm."
+msgstr "Duplicates are the same series on different sources. Seasons are parts of one series that sources list separately, for example \"Tower of God\", \"Tower of God 2\" and \"Tower of God (Kami no Tou) 3\". Nothing changes until you confirm."
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Dynamic theme colors on manga page"
@@ -2133,6 +2305,10 @@ msgstr "Extension stores"
 msgid "failed"
 msgstr "failed"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "FAILED"
+msgstr "FAILED"
+
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
 msgstr "Failed to connect to KOReader Sync server."
@@ -2215,6 +2391,10 @@ msgstr "Filter"
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
 msgid "Filter and sort"
 msgstr "Filter and sort"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Filter by title"
+msgstr "Filter by title"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Filter manga feed to display only chapters you have downloaded."
@@ -2324,6 +2504,10 @@ msgstr "Fork stock mode"
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Fourth to last read chapter"
 msgstr "Fourth to last read chapter"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "From"
+msgstr "From"
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Full title score weight"
@@ -2525,6 +2709,10 @@ msgstr "In Library via merge"
 msgid "Include"
 msgstr "Include"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Include borderline matches"
+msgstr "Include borderline matches"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Include merge configuration and source links in server backups."
 msgstr "Include merge configuration and source links in server backups."
@@ -2532,6 +2720,14 @@ msgstr "Include merge configuration and source links in server backups."
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Include merge data"
 msgstr "Include merge data"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Include this entry"
+msgstr "Include this entry"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Include this season"
+msgstr "Include this season"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -2716,6 +2912,22 @@ msgstr "Language with code: {code}"
 msgid "Large"
 msgstr "Large"
 
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Last 24 hours"
+msgstr "Last 24 hours"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Last 4 weeks"
+msgstr "Last 4 weeks"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Last 7 days"
+msgstr "Last 7 days"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Last hour"
+msgstr "Last hour"
+
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Last read chapter"
 msgstr "Last read chapter"
@@ -2804,6 +3016,10 @@ msgstr "Light"
 msgid "Lighten"
 msgstr "Lighten"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Likely"
+msgstr "Likely"
+
 #: src/features/reader/settings/layout/components/ReaderSettingWidth.tsx
 msgid "Limit reader width"
 msgstr "Limit reader width"
@@ -2887,6 +3103,10 @@ msgstr "Logging in to {trackerName}…"
 #: src/features/manga/Manga.constants.ts
 msgid "entry-type-detection-long-strip"
 msgstr "Long strip"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Make preferred"
+msgstr "Make preferred"
 
 #: src/features/fork/components/MergeManagerDialog.tsx
 #: src/features/manga/components/MangaActionMenuItems.tsx
@@ -3045,6 +3265,15 @@ msgstr "Medium"
 msgid "Menu"
 msgstr "Menu"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Merge"
+msgstr "Merge"
+
+#. placeholder {0}: jobs.length
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Merge {0} selected"
+msgstr "Merge {0} selected"
+
 #: src/features/fork/screens/ForkTools.tsx
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Merge & library tools"
@@ -3086,6 +3315,11 @@ msgstr "Merged chapter display"
 #: src/features/settings/Settings.constants.ts
 msgid "Merged chapter progress wins"
 msgstr "Merged chapter progress wins"
+
+#. placeholder {0}: result.mergedMangaId
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Merged into #{0}"
+msgstr "Merged into #{0}"
 
 #. placeholder {0}: result.chapterCount
 #: src/features/fork/components/MergeWizardDialog.tsx
@@ -3332,6 +3566,10 @@ msgstr "No chapters matching filter"
 msgid "No downloads"
 msgstr "No downloads"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "No duplicates or seasons found. Your library has no similar entries to merge yet."
+msgstr "No duplicates or seasons found. Your library has no similar entries to merge yet."
+
 #: src/features/fork/components/ForkPanels.tsx
 msgid "No issues found."
 msgstr "No issues found."
@@ -3392,6 +3630,14 @@ msgstr "Normalized chapter names"
 #: src/features/fork/components/BatchMergePanel.tsx
 msgid "Not a duplicate"
 msgstr "Not a duplicate"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Not a series"
+msgstr "Not a series"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Not the same"
+msgstr "Not the same"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
@@ -3608,6 +3854,14 @@ msgstr "Parallel source requests"
 msgid "Password"
 msgstr "Password"
 
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "Pause history"
+msgstr "Pause history"
+
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "Pause updates"
+msgstr "Pause updates"
+
 #: src/features/navigation-bar/NavigationBar.constants.ts
 msgid "Paused — {count} remaining"
 msgstr "Paused — {count} remaining"
@@ -3619,6 +3873,10 @@ msgstr "Pending…"
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Percentage Tolerance"
 msgstr "Percentage Tolerance"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Pick at least two different seasons to merge."
+msgstr "Pick at least two different seasons to merge."
 
 #: src/features/browse/sources/components/SourceCard.tsx
 msgid "Pin source"
@@ -3653,6 +3911,10 @@ msgstr "Prefer the chapter with the newest source upload date."
 #: src/features/settings/Settings.constants.ts
 msgid "Prefer the source chapter with the most pages."
 msgstr "Prefer the source chapter with the most pages."
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Preferred"
+msgstr "Preferred"
 
 #: src/features/fork/components/MergeManagerDialog.tsx
 #: src/features/fork/components/MergeWizardDialog.tsx
@@ -4019,6 +4281,11 @@ msgstr "Resume"
 msgid "Retry"
 msgstr "Retry"
 
+#. placeholder {0}: failed.length
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Retry {0} failed"
+msgstr "Retry {0} failed"
+
 #: src/features/downloads/screens/DownloadQueue.tsx
 msgid "Retry all"
 msgstr "Retry all"
@@ -4101,13 +4368,33 @@ msgstr "Saving theme changes…"
 msgid "Scale type"
 msgstr "Scale type"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Scan {selectedCount} selected"
+msgstr "Scan {selectedCount} selected"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Scan again"
+msgstr "Scan again"
+
 #: src/features/fork/components/ForkPanels.tsx
 msgid "Scan downloads"
 msgstr "Scan downloads"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Scan library"
+msgstr "Scan library"
+
 #: src/features/chapter/components/ChapterExcludeSanlatorsFilter.tsx
 msgid "Scanlator"
 msgstr "Scanlator"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Scans only the {selectedCount} entries you selected in the library, comparing them with each other."
+msgstr "Scans only the {selectedCount} entries you selected in the library, comparing them with each other."
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Scans your whole library."
+msgstr "Scans your whole library."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Schedule automatic consistency checks each day."
@@ -4187,6 +4474,20 @@ msgstr "Search results will include manga that do not match the current filters"
 msgid "Searching…"
 msgstr "Searching…"
 
+#. placeholder {0}: entry.ordinal
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Season {0}"
+msgstr "Season {0}"
+
+#. placeholder {0}: plan.families.length
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Seasons ({0})"
+msgstr "Seasons ({0})"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Seasons chained in order"
+msgstr "Seasons chained in order"
+
 #: src/features/settings/components/images/Processing.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Second"
@@ -4229,6 +4530,11 @@ msgstr "Select a device to use its server stored UI settings"
 msgid "Select all"
 msgstr "Select all"
 
+#. placeholder {0}: plan.stats.strongGroups
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Select all strong ({0})"
+msgstr "Select all strong ({0})"
+
 #: src/features/migration/screens/MigrationSelectDestinationSources.tsx
 msgid "Select destination sources"
 msgstr "Select destination sources"
@@ -4250,6 +4556,18 @@ msgstr "Select none"
 #: src/features/migration/screens/MigrationSelectDestinationSources.tsx
 msgid "Select pinned sources"
 msgstr "Select pinned sources"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Select strong and likely"
+msgstr "Select strong and likely"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Select this group"
+msgstr "Select this group"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Select this series"
+msgstr "Select this series"
 
 #: src/features/fork/components/MergedChapterToolsDialog.tsx
 msgid "Select two or more chapters to merge them into one, or one chapter to split it. Source chapters are never deleted and every change can be undone."
@@ -4438,6 +4756,7 @@ msgstr "Show less"
 
 #: src/base/components/feedback/EmptyView.tsx
 #: src/base/components/feedback/SnackbarWithDescription.tsx
+#: src/features/fork/components/AutoMergePanel.tsx
 #: src/features/global-search/screens/SearchAll.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
@@ -4552,6 +4871,10 @@ msgstr "SOCKS username"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "SOCKS version"
 msgstr "SOCKS version"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Some seasons exist on more than one source; only the entry with the most chapters is selected."
+msgstr "Some seasons exist on more than one source; only the entry with the most chapters is selected."
 
 #: src/base/components/feedback/ErrorBoundary.tsx
 msgid "Something went wrong\n"
@@ -4705,6 +5028,10 @@ msgstr "Stop global update"
 #: src/features/reader/settings/layout/components/ReaderSettingStretchPage.tsx
 msgid "Stretch small pages"
 msgstr "Stretch small pages"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Strong"
+msgstr "Strong"
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Strong duplicate match threshold"
@@ -4914,9 +5241,17 @@ msgstr "The previous chapter has a different scanlator than the current one.\n"
 "Previous: {nextScanlator}\n"
 "Current: {currentScanlator}"
 
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "The seasons list different authors. Check that they really belong together."
+msgstr "The seasons list different authors. Check that they really belong together."
+
 #: src/features/fork/components/BatchMergePanel.tsx
 msgid "The server returned no batch result."
 msgstr "The server returned no batch result."
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "The server returned no plan."
+msgstr "The server returned no plan."
 
 #: src/features/fork/components/BatchMergePanel.tsx
 msgid "The server returned no preview for this pair."
@@ -5018,6 +5353,10 @@ msgstr "Title (optional)"
 msgid "Title of the new series"
 msgstr "Title of the new series"
 
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "To"
+msgstr "To"
+
 #: src/base/utils/DateHelper.ts
 msgid "Today"
 msgstr "Today"
@@ -5112,6 +5451,18 @@ msgstr "Tree Frog Green"
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Try another source when a page list or image fails."
 msgstr "Try another source when a page list or image fails."
+
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "Turn history pause off"
+msgstr "Turn history pause off"
+
+#: src/features/time-clear/components/TimeClearDialogs.tsx
+msgid "Turn pause off"
+msgstr "Turn pause off"
+
+#: src/features/time-clear/components/TimeClearControls.tsx
+msgid "Turn updates pause off"
+msgstr "Turn updates pause off"
 
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx

@@ -3076,6 +3076,7 @@ export type Query = {
 export type QueryAutoMergePlanArgs = {
     includeBorderline?: InputMaybe<Scalars['Boolean']['input']>;
     limit?: InputMaybe<Scalars['Int']['input']>;
+    mangaIds?: InputMaybe<Array<Scalars['Int']['input']>>;
 };
 
 export type QueryCategoriesArgs = {

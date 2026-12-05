@@ -40,11 +40,6 @@ jobs:
       - name: Install modules
         run: pnpm install --frozen-lockfile
 
-      - name: i18n extract (temporary, prints the catalog diff)
-        run: |
-          pnpm i18n:extract
-          git diff -- src/i18n/locales/en.po | sed 's/^/EPD|/'
-
       - name: Lint
         run: pnpm lint
 
