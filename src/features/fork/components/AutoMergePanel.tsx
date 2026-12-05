@@ -353,17 +353,25 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
 
     const memberLine = (member: Member) => `${sourceName(member.sourceId)} · ${t`${member.chapterCount} chapters`}`;
 
+    const selectedCount = mangaIds?.length ?? 0;
+    let scanLabel = t`Scan library`;
+    if (plan) {
+        scanLabel = t`Scan again`;
+    } else if (selectedCount > 0) {
+        scanLabel = t`Scan ${selectedCount} selected`;
+    }
+
     return (
         <Stack spacing={2}>
             <Typography variant="body2" color="text.secondary">
-                {mangaIds?.length
-                    ? t`Scans only the ${mangaIds.length} entries you selected in the library, comparing them with each other.`
+                {selectedCount > 0
+                    ? t`Scans only the ${selectedCount} entries you selected in the library, comparing them with each other.`
                     : t`Scans your whole library.`}{' '}
                 {t`Duplicates are the same series on different sources. Seasons are parts of one series that sources list separately, for example "Tower of God", "Tower of God 2" and "Tower of God (Kami no Tou) 3". Nothing changes until you confirm.`}
             </Typography>
             <Stack direction="row" spacing={2} useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
                 <Button variant="contained" onClick={scan} disabled={scanning || running}>
-                    {plan ? t`Scan again` : mangaIds?.length ? t`Scan ${mangaIds.length} selected` : t`Scan library`}
+                    {scanLabel}
                 </Button>
                 <FormControlLabel
                     control={
