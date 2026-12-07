@@ -180,6 +180,8 @@ export const SERVER_SETTINGS = gql`
         duplicatesEnabled
         duplicatesStrongThreshold
         duplicatesMinThreshold
+        duplicatesSensitivityPreset
+        duplicatesMergeSameSourceParts
         duplicatesWeightTitle
         duplicatesWeightCoreTitle
         duplicatesWeightToken

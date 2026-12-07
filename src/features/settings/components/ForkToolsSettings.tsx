@@ -21,6 +21,7 @@ import type { PartialSettingsTypeInput } from '@/lib/graphql/generated/graphql-b
 import { ForkFeaturesAvailableStatus } from '@/lib/graphql/generated/graphql-base.types.ts';
 import {
     DOCTOR_SCHEDULE_SELECT_VALUES,
+    DUPLICATE_SENSITIVITY_PRESET_SELECT_VALUES,
     MERGE_CHAPTER_DISPLAY_SELECT_VALUES,
     MERGE_DEDUPE_STRATEGY_SELECT_VALUES,
     MERGE_DEFAULT_MODE_SELECT_VALUES,
@@ -66,6 +67,8 @@ type ForkToolSettings = Pick<
     | 'duplicatesEnabled'
     | 'duplicatesStrongThreshold'
     | 'duplicatesMinThreshold'
+    | 'duplicatesSensitivityPreset'
+    | 'duplicatesMergeSameSourceParts'
     | 'duplicatesWeightTitle'
     | 'duplicatesWeightCoreTitle'
     | 'duplicatesWeightToken'
@@ -551,6 +554,28 @@ export const ForkToolsSettings = ({ settings, availability, updateSettings }: Fo
                     slotProps={{ input: { 'aria-label': t`Duplicate detection` } }}
                     disabled={dependentSwitchDisabled}
                     onChange={(event) => updateSettings({ duplicatesEnabled: event.target.checked })}
+                />
+            </ListItem>
+            <SelectSetting
+                settingName={t`Duplicate match sensitivity`}
+                dialogDescription={t`Choose how many matches are suggested. Custom uses the two threshold settings below.`}
+                value={settings.duplicatesSensitivityPreset}
+                values={DUPLICATE_SENSITIVITY_PRESET_SELECT_VALUES}
+                disabled={duplicateSettingsDisabled}
+                disabledDescription={t`Enable duplicate detection to change this setting.`}
+                handleChange={(value) => updateSettings({ duplicatesSensitivityPreset: value })}
+            />
+            <ListItem>
+                <ListItemText
+                    primary={t`Merge numbered parts of one source`}
+                    secondary={t`Treat entries such as "Title 1" and "Title 2", or "Title" and "Title Season 2", as one series to merge in order. Turn off to keep seasons apart for review.`}
+                />
+                <Switch
+                    edge="end"
+                    checked={settings.duplicatesMergeSameSourceParts}
+                    slotProps={{ input: { 'aria-label': t`Merge numbered parts of one source` } }}
+                    disabled={duplicateSettingsDisabled}
+                    onChange={(event) => updateSettings({ duplicatesMergeSameSourceParts: event.target.checked })}
                 />
             </ListItem>
             <NumberSetting

@@ -113,6 +113,10 @@ export const GET_AUTO_MERGE_PLAN = gql`
             groups {
                 score
                 bucket
+                suggestedTitle
+                recommendedMode
+                reasons
+                warnings
                 members {
                     mangaId
                     sourceId
@@ -120,6 +124,9 @@ export const GET_AUTO_MERGE_PLAN = gql`
                     chapterCount
                     lastChapter
                     ordinal
+                    thumbnailUrl
+                    thumbnailUrlLastFetched
+                    suggestedOffset
                 }
                 pairs {
                     mangaIdA
@@ -143,6 +150,8 @@ export const GET_AUTO_MERGE_PLAN = gql`
                         chapterCount
                         lastChapter
                         ordinal
+                        thumbnailUrl
+                        thumbnailUrlLastFetched
                     }
                 }
             }

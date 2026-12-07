@@ -9,6 +9,7 @@
 import { useMemo, useState } from 'react';
 import pLimit from 'p-limit';
 import Alert from '@mui/material/Alert';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
@@ -30,6 +31,7 @@ import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { makeToast } from '@/base/utils/Toast.ts';
+import { Mangas } from '@/features/manga/services/Mangas.ts';
 import { ForkMergeMode } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { GetAutoMergePlanQuery } from '@/lib/graphql/generated/graphql.ts';
 
@@ -45,6 +47,9 @@ type Job = {
     sourceMangaIds: number[];
     mode: ForkMergeMode;
     offsets: { sourceMangaId: number; offset: number }[];
+    /** Name and cover for the merged manga (duplicate groups only; seasons keep the server default). */
+    title?: string;
+    coverSourceMangaId?: number;
 };
 
 type Outcome = { job: Job; ok: boolean; message: string };
@@ -80,6 +85,22 @@ const bucketColor = (bucket: string): 'success' | 'primary' | 'warning' => {
     }
     return 'warning';
 };
+
+/** The cover of one entry, so a match can be judged by looking at it. */
+const MemberCover = ({
+    member,
+}: {
+    member: Pick<Member, 'title' | 'sourceId' | 'thumbnailUrl' | 'thumbnailUrlLastFetched'>;
+}) => (
+    <Avatar
+        variant="rounded"
+        alt={member.title}
+        src={member.thumbnailUrl ? Mangas.getThumbnailUrl(member) : undefined}
+        sx={{ width: 40, height: 56 }}
+    >
+        {member.title.slice(0, 1)}
+    </Avatar>
+);
 
 /**
  * Fork F10b: the visible batch merge tool. One scan of the whole library produces duplicate groups
@@ -143,13 +164,24 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
         if (ids.length < 2) {
             return null;
         }
+        const sequence = group.recommendedMode === 'SEQUENCE';
         return {
             key,
-            label: group.members[0]?.title ?? key,
+            label: group.suggestedTitle || group.members[0]?.title || key,
             kind: 'group',
             sourceMangaIds: ids,
-            mode: ForkMergeMode.Mirror,
-            offsets: [],
+            mode: sequence ? ForkMergeMode.Sequence : ForkMergeMode.Mirror,
+            offsets: sequence
+                ? ids.map((id) => ({
+                      sourceMangaId: id,
+                      offset: parseOffset(
+                          offsetText[`${key}:${id}`],
+                          group.members.find((member) => member.mangaId === id)?.suggestedOffset ?? 0,
+                      ),
+                  }))
+                : [],
+            title: group.suggestedTitle || undefined,
+            coverSourceMangaId: ids[0],
         };
     };
 
@@ -275,6 +307,8 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
                                     sourceMangaIds: job.sourceMangaIds,
                                     mode: job.mode,
                                     offsets: job.offsets,
+                                    title: job.title,
+                                    coverSourceMangaId: job.coverSourceMangaId,
                                 })),
                             },
                         }).response;
@@ -425,6 +459,7 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
                 groups.slice(0, visible).map((group) => {
                     const key = groupKey(group);
                     const members = orderedMembers(group);
+                    const sequence = group.recommendedMode === 'SEQUENCE';
                     const pairs = group.pairs.map((pair): [number, number] => [pair.mangaIdA, pair.mangaIdB]);
                     return (
                         <Card key={key} variant="outlined">
@@ -447,11 +482,27 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
                                             label={bucketLabel(group.bucket)}
                                         />
                                         <Typography variant="body2">{t`${group.score}% match`}</Typography>
+                                        {sequence && (
+                                            <Chip size="small" variant="outlined" label={t`Parts chained in order`} />
+                                        )}
                                         <Box sx={{ flexGrow: 1 }} />
                                         <Button size="small" color="inherit" onClick={() => dismiss(key, pairs)}>
                                             {t`Not the same`}
                                         </Button>
                                     </Stack>
+                                    {group.suggestedTitle && (
+                                        <Typography sx={{ fontWeight: 'bold' }}>{group.suggestedTitle}</Typography>
+                                    )}
+                                    {!!group.reasons.length && (
+                                        <Typography variant="caption" color="text.secondary">
+                                            {group.reasons.join(' · ')}
+                                        </Typography>
+                                    )}
+                                    {group.warnings.map((warning) => (
+                                        <Typography key={warning} variant="caption" color="warning.main">
+                                            {warning}
+                                        </Typography>
+                                    ))}
                                     {members.map((member, index) => (
                                         <Stack
                                             key={member.mangaId}
@@ -464,20 +515,42 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
                                                 onChange={() => flip(key, member.mangaId)}
                                                 slotProps={{ input: { 'aria-label': t`Include this entry` } }}
                                             />
+                                            <MemberCover member={member} />
                                             <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                                                 <Typography noWrap>{member.title}</Typography>
                                                 <Typography variant="caption" color="text.secondary">
                                                     {memberLine(member)}
                                                 </Typography>
                                             </Box>
-                                            {index === 0 ? (
+                                            {sequence && (
+                                                <TextField
+                                                    size="small"
+                                                    type="number"
+                                                    label={t`Chapter offset`}
+                                                    disabled={!isIncluded(key, member.mangaId, true)}
+                                                    sx={{ width: 140 }}
+                                                    value={
+                                                        offsetText[`${key}:${member.mangaId}`] ??
+                                                        String(member.suggestedOffset)
+                                                    }
+                                                    onChange={(event) =>
+                                                        setOffsetText((current) => ({
+                                                            ...current,
+                                                            [`${key}:${member.mangaId}`]: event.target.value,
+                                                        }))
+                                                    }
+                                                />
+                                            )}
+                                            {sequence && <Chip size="small" label={t`Part ${index + 1}`} />}
+                                            {!sequence && index === 0 && (
                                                 <Chip
                                                     size="small"
                                                     color="primary"
                                                     variant="outlined"
                                                     label={t`Preferred`}
                                                 />
-                                            ) : (
+                                            )}
+                                            {!sequence && index > 0 && (
                                                 <Button
                                                     size="small"
                                                     onClick={() =>
@@ -543,6 +616,7 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
                                                     onChange={() => flip(key, id)}
                                                     slotProps={{ input: { 'aria-label': t`Include this season` } }}
                                                 />
+                                                <MemberCover member={entry.member} />
                                                 <Chip size="small" label={t`Season ${entry.ordinal}`} />
                                                 <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                                                     <Typography noWrap>{entry.member.title}</Typography>

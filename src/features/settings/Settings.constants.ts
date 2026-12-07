@@ -23,6 +23,7 @@ import type { SelectSettingValue, SelectSettingValueDisplayInfo } from '@/base/c
 import {
     AuthMode,
     DoctorSchedule,
+    DuplicateSensitivityPreset,
     KoreaderSyncChecksumMethod,
     KoreaderSyncConflictStrategy,
     MergeChapterDisplay,
@@ -343,6 +344,22 @@ export const PROGRESS_BOOKMARK_POLICY_SELECT_VALUES: SelectSettingValue<Progress
 export const PROGRESS_DIRECTION_SELECT_VALUES: SelectSettingValue<ProgressDirection>[] = [
     [ProgressDirection.Both, { text: msg`Synchronize both ways` }],
     [ProgressDirection.ToSourceOnly, { text: msg`Synchronize only to source chapters` }],
+];
+
+export const DUPLICATE_SENSITIVITY_PRESET_SELECT_VALUES: SelectSettingValue<DuplicateSensitivityPreset>[] = [
+    [
+        DuplicateSensitivityPreset.Strict,
+        { text: msg`Strict`, description: msg`Fewer suggestions: minimum score 80, strong from 92.` },
+    ],
+    [
+        DuplicateSensitivityPreset.Balanced,
+        { text: msg`Balanced`, description: msg`Default: minimum score 74, strong from 88.` },
+    ],
+    [
+        DuplicateSensitivityPreset.Aggressive,
+        { text: msg`Aggressive`, description: msg`More suggestions: minimum score 66, strong from 82.` },
+    ],
+    [DuplicateSensitivityPreset.Custom, { text: msg`Custom`, description: msg`Use the two threshold settings below.` }],
 ];
 
 export const REINDEX_ADOPT_MODE_SELECT_VALUES: SelectSettingValue<ReindexAdoptMode>[] = [
