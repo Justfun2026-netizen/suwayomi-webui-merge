@@ -2484,6 +2484,10 @@ export type GetAutoMergePlanQuery = {
             __typename: 'ForkAutoMergeGroupType';
             score: number;
             bucket: string;
+            suggestedTitle: string;
+            recommendedMode: string;
+            reasons: Array<string>;
+            warnings: Array<string>;
             members: Array<{
                 __typename: 'ForkAutoMergeMemberType';
                 mangaId: number;
@@ -2492,6 +2496,9 @@ export type GetAutoMergePlanQuery = {
                 chapterCount: number;
                 lastChapter: number | null;
                 ordinal: number | null;
+                thumbnailUrl: string | null;
+                thumbnailUrlLastFetched: string | null;
+                suggestedOffset: number;
             }>;
             pairs: Array<{ __typename: 'ForkAutoMergePairType'; mangaIdA: number; mangaIdB: number; score: number }>;
         }>;
@@ -2514,6 +2521,8 @@ export type GetAutoMergePlanQuery = {
                     chapterCount: number;
                     lastChapter: number | null;
                     ordinal: number | null;
+                    thumbnailUrl: string | null;
+                    thumbnailUrlLastFetched: string | null;
                 };
             }>;
         }>;
@@ -3956,6 +3965,8 @@ export type ServerSettingsFragment = {
     duplicatesEnabled: boolean;
     duplicatesStrongThreshold: number;
     duplicatesMinThreshold: number;
+    duplicatesSensitivityPreset: Types.DuplicateSensitivityPreset;
+    duplicatesMergeSameSourceParts: boolean;
     duplicatesWeightTitle: number;
     duplicatesWeightCoreTitle: number;
     duplicatesWeightToken: number;
@@ -4117,6 +4128,8 @@ export type ResetServerSettingsMutation = {
             duplicatesEnabled: boolean;
             duplicatesStrongThreshold: number;
             duplicatesMinThreshold: number;
+            duplicatesSensitivityPreset: Types.DuplicateSensitivityPreset;
+            duplicatesMergeSameSourceParts: boolean;
             duplicatesWeightTitle: number;
             duplicatesWeightCoreTitle: number;
             duplicatesWeightToken: number;
@@ -4288,6 +4301,8 @@ export type UpdateServerSettingsMutation = {
             duplicatesEnabled: boolean;
             duplicatesStrongThreshold: number;
             duplicatesMinThreshold: number;
+            duplicatesSensitivityPreset: Types.DuplicateSensitivityPreset;
+            duplicatesMergeSameSourceParts: boolean;
             duplicatesWeightTitle: number;
             duplicatesWeightCoreTitle: number;
             duplicatesWeightToken: number;
@@ -4456,6 +4471,8 @@ export type GetServerSettingsQuery = {
         duplicatesEnabled: boolean;
         duplicatesStrongThreshold: number;
         duplicatesMinThreshold: number;
+        duplicatesSensitivityPreset: Types.DuplicateSensitivityPreset;
+        duplicatesMergeSameSourceParts: boolean;
         duplicatesWeightTitle: number;
         duplicatesWeightCoreTitle: number;
         duplicatesWeightToken: number;

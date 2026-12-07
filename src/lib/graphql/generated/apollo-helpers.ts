@@ -705,14 +705,22 @@ export type ForkAutoMergeGroupTypeKeySpecifier = (
     | 'bucket'
     | 'members'
     | 'pairs'
+    | 'reasons'
+    | 'recommendedMode'
     | 'score'
+    | 'suggestedTitle'
+    | 'warnings'
     | ForkAutoMergeGroupTypeKeySpecifier
 )[];
 export type ForkAutoMergeGroupTypeFieldPolicy = {
     bucket?: FieldPolicy<any> | FieldReadFunction<any>;
     members?: FieldPolicy<any> | FieldReadFunction<any>;
     pairs?: FieldPolicy<any> | FieldReadFunction<any>;
+    reasons?: FieldPolicy<any> | FieldReadFunction<any>;
+    recommendedMode?: FieldPolicy<any> | FieldReadFunction<any>;
     score?: FieldPolicy<any> | FieldReadFunction<any>;
+    suggestedTitle?: FieldPolicy<any> | FieldReadFunction<any>;
+    warnings?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkAutoMergeMemberTypeKeySpecifier = (
     | 'chapterCount'
@@ -720,6 +728,9 @@ export type ForkAutoMergeMemberTypeKeySpecifier = (
     | 'mangaId'
     | 'ordinal'
     | 'sourceId'
+    | 'suggestedOffset'
+    | 'thumbnailUrl'
+    | 'thumbnailUrlLastFetched'
     | 'title'
     | ForkAutoMergeMemberTypeKeySpecifier
 )[];
@@ -729,6 +740,9 @@ export type ForkAutoMergeMemberTypeFieldPolicy = {
     mangaId?: FieldPolicy<any> | FieldReadFunction<any>;
     ordinal?: FieldPolicy<any> | FieldReadFunction<any>;
     sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
+    suggestedOffset?: FieldPolicy<any> | FieldReadFunction<any>;
+    thumbnailUrl?: FieldPolicy<any> | FieldReadFunction<any>;
+    thumbnailUrlLastFetched?: FieldPolicy<any> | FieldReadFunction<any>;
     title?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkAutoMergePairTypeKeySpecifier = (
@@ -1864,7 +1878,9 @@ export type PartialSettingsTypeKeySpecifier = (
     | 'duplicatesBackgroundRefresh'
     | 'duplicatesBlockSequels'
     | 'duplicatesEnabled'
+    | 'duplicatesMergeSameSourceParts'
     | 'duplicatesMinThreshold'
+    | 'duplicatesSensitivityPreset'
     | 'duplicatesStrongThreshold'
     | 'duplicatesUseThumbnailHash'
     | 'duplicatesUseTrackerMatching'
@@ -2017,7 +2033,9 @@ export type PartialSettingsTypeFieldPolicy = {
     duplicatesBackgroundRefresh?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesBlockSequels?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicatesMergeSameSourceParts?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesMinThreshold?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicatesSensitivityPreset?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesStrongThreshold?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesUseThumbnailHash?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesUseTrackerMatching?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2472,7 +2490,9 @@ export type SettingsKeySpecifier = (
     | 'duplicatesBackgroundRefresh'
     | 'duplicatesBlockSequels'
     | 'duplicatesEnabled'
+    | 'duplicatesMergeSameSourceParts'
     | 'duplicatesMinThreshold'
+    | 'duplicatesSensitivityPreset'
     | 'duplicatesStrongThreshold'
     | 'duplicatesUseThumbnailHash'
     | 'duplicatesUseTrackerMatching'
@@ -2625,7 +2645,9 @@ export type SettingsFieldPolicy = {
     duplicatesBackgroundRefresh?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesBlockSequels?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicatesMergeSameSourceParts?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesMinThreshold?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicatesSensitivityPreset?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesStrongThreshold?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesUseThumbnailHash?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesUseTrackerMatching?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2829,7 +2851,9 @@ export type SettingsTypeKeySpecifier = (
     | 'duplicatesBackgroundRefresh'
     | 'duplicatesBlockSequels'
     | 'duplicatesEnabled'
+    | 'duplicatesMergeSameSourceParts'
     | 'duplicatesMinThreshold'
+    | 'duplicatesSensitivityPreset'
     | 'duplicatesStrongThreshold'
     | 'duplicatesUseThumbnailHash'
     | 'duplicatesUseTrackerMatching'
@@ -2982,7 +3006,9 @@ export type SettingsTypeFieldPolicy = {
     duplicatesBackgroundRefresh?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesBlockSequels?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesEnabled?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicatesMergeSameSourceParts?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesMinThreshold?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicatesSensitivityPreset?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesStrongThreshold?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesUseThumbnailHash?: FieldPolicy<any> | FieldReadFunction<any>;
     duplicatesUseTrackerMatching?: FieldPolicy<any> | FieldReadFunction<any>;

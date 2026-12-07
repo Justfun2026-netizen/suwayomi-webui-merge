@@ -796,6 +796,13 @@ export enum DownloaderState {
     Stopped = 'STOPPED',
 }
 
+export enum DuplicateSensitivityPreset {
+    Aggressive = 'AGGRESSIVE',
+    Balanced = 'BALANCED',
+    Custom = 'CUSTOM',
+    Strict = 'STRICT',
+}
+
 export type Edge = {
     /** A cursor for use in pagination. */
     cursor: Scalars['Cursor']['output'];
@@ -1103,7 +1110,11 @@ export type ForkAutoMergeGroupType = {
     bucket: Scalars['String']['output'];
     members: Array<ForkAutoMergeMemberType>;
     pairs: Array<ForkAutoMergePairType>;
+    reasons: Array<Scalars['String']['output']>;
+    recommendedMode: Scalars['String']['output'];
     score: Scalars['Int']['output'];
+    suggestedTitle: Scalars['String']['output'];
+    warnings: Array<Scalars['String']['output']>;
 };
 
 export type ForkAutoMergeMemberType = {
@@ -1113,6 +1124,9 @@ export type ForkAutoMergeMemberType = {
     mangaId: Scalars['Int']['output'];
     ordinal?: Maybe<Scalars['Int']['output']>;
     sourceId: Scalars['String']['output'];
+    suggestedOffset: Scalars['Float']['output'];
+    thumbnailUrl?: Maybe<Scalars['String']['output']>;
+    thumbnailUrlLastFetched?: Maybe<Scalars['LongString']['output']>;
     title: Scalars['String']['output'];
 };
 
@@ -2679,7 +2693,9 @@ export type PartialSettingsType = Settings & {
     duplicatesBackgroundRefresh?: Maybe<Scalars['Boolean']['output']>;
     duplicatesBlockSequels?: Maybe<Scalars['Boolean']['output']>;
     duplicatesEnabled?: Maybe<Scalars['Boolean']['output']>;
+    duplicatesMergeSameSourceParts?: Maybe<Scalars['Boolean']['output']>;
     duplicatesMinThreshold?: Maybe<Scalars['Int']['output']>;
+    duplicatesSensitivityPreset?: Maybe<DuplicateSensitivityPreset>;
     duplicatesStrongThreshold?: Maybe<Scalars['Int']['output']>;
     duplicatesUseThumbnailHash?: Maybe<Scalars['Boolean']['output']>;
     duplicatesUseTrackerMatching?: Maybe<Scalars['Boolean']['output']>;
@@ -2835,7 +2851,9 @@ export type PartialSettingsTypeInput = {
     duplicatesBackgroundRefresh?: InputMaybe<Scalars['Boolean']['input']>;
     duplicatesBlockSequels?: InputMaybe<Scalars['Boolean']['input']>;
     duplicatesEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+    duplicatesMergeSameSourceParts?: InputMaybe<Scalars['Boolean']['input']>;
     duplicatesMinThreshold?: InputMaybe<Scalars['Int']['input']>;
+    duplicatesSensitivityPreset?: InputMaybe<DuplicateSensitivityPreset>;
     duplicatesStrongThreshold?: InputMaybe<Scalars['Int']['input']>;
     duplicatesUseThumbnailHash?: InputMaybe<Scalars['Boolean']['input']>;
     duplicatesUseTrackerMatching?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3638,7 +3656,9 @@ export type Settings = {
     duplicatesBackgroundRefresh?: Maybe<Scalars['Boolean']['output']>;
     duplicatesBlockSequels?: Maybe<Scalars['Boolean']['output']>;
     duplicatesEnabled?: Maybe<Scalars['Boolean']['output']>;
+    duplicatesMergeSameSourceParts?: Maybe<Scalars['Boolean']['output']>;
     duplicatesMinThreshold?: Maybe<Scalars['Int']['output']>;
+    duplicatesSensitivityPreset?: Maybe<DuplicateSensitivityPreset>;
     duplicatesStrongThreshold?: Maybe<Scalars['Int']['output']>;
     duplicatesUseThumbnailHash?: Maybe<Scalars['Boolean']['output']>;
     duplicatesUseTrackerMatching?: Maybe<Scalars['Boolean']['output']>;
@@ -3847,7 +3867,9 @@ export type SettingsType = Settings & {
     duplicatesBackgroundRefresh: Scalars['Boolean']['output'];
     duplicatesBlockSequels: Scalars['Boolean']['output'];
     duplicatesEnabled: Scalars['Boolean']['output'];
+    duplicatesMergeSameSourceParts: Scalars['Boolean']['output'];
     duplicatesMinThreshold: Scalars['Int']['output'];
+    duplicatesSensitivityPreset: DuplicateSensitivityPreset;
     duplicatesStrongThreshold: Scalars['Int']['output'];
     duplicatesUseThumbnailHash: Scalars['Boolean']['output'];
     duplicatesUseTrackerMatching: Scalars['Boolean']['output'];

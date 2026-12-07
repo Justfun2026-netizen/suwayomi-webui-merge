@@ -577,6 +577,10 @@ msgstr "After changing this setting go to the \"About\" page and check for a web
 msgid "Age rating"
 msgstr "Age rating"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Aggressive"
+msgstr "Aggressive"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Alias score weight"
 msgstr "Alias score weight"
@@ -815,6 +819,10 @@ msgstr "Backup validation"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Badges"
 msgstr "Badges"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Balanced"
+msgstr "Balanced"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Basic Authentication"
@@ -1145,6 +1153,10 @@ msgstr "Choose how bookmarks are combined between source and merged chapters."
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Choose how confirmed downloads are adopted. Copy keeps the original; Move is destructive to the original location and is only used after explicit adoption."
 msgstr "Choose how confirmed downloads are adopted. Copy keeps the original; Move is destructive to the original location and is only used after explicit adoption."
+
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Choose how many matches are suggested. Custom uses the two threshold settings below."
+msgstr "Choose how many matches are suggested. Custom uses the two threshold settings below."
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Choose how merged chapters behave while offline."
@@ -1789,6 +1801,10 @@ msgstr "Default from settings"
 msgid "Default merge mode"
 msgstr "Default merge mode"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Default: minimum score 74, strong from 88."
+msgstr "Default: minimum score 74, strong from 88."
+
 #: src/base/components/AppbarSearch.tsx
 #: src/base/components/settings/MutableListSetting.tsx
 #: src/features/category/components/CategorySettingsCard.tsx
@@ -2044,6 +2060,10 @@ msgstr "Duplicate chapters"
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Duplicate detection"
 msgstr "Duplicate detection"
+
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Duplicate match sensitivity"
+msgstr "Duplicate match sensitivity"
 
 #: src/features/library/screens/LibraryDuplicates.tsx
 #: src/features/library/screens/LibrarySettings.tsx
@@ -2372,6 +2392,10 @@ msgstr "Features and changes in this version might not be completely ready yet a
 #: src/features/settings/screens/Appearance.tsx
 msgid "Feel free to translate the project on Weblate (<0>WebUI</0> and <1>Server</1>)"
 msgstr "Feel free to translate the project on Weblate (<0>WebUI</0> and <1>Server</1>)"
+
+#: src/features/settings/Settings.constants.ts
+msgid "Fewer suggestions: minimum score 80, strong from 92."
+msgstr "Fewer suggestions: minimum score 80, strong from 92."
 
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Fifth to last read chapter"
@@ -3295,6 +3319,10 @@ msgstr "Merge manga"
 msgid "Merge mode"
 msgstr "Merge mode"
 
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Merge numbered parts of one source"
+msgstr "Merge numbered parts of one source"
+
 #: src/features/fork/components/MergedChapterToolsDialog.tsx
 msgid "Merge or split chapters"
 msgstr "Merge or split chapters"
@@ -3443,6 +3471,10 @@ msgstr "Modern"
 #: src/features/settings/screens/More.tsx
 msgid "More"
 msgstr "More"
+
+#: src/features/settings/Settings.constants.ts
+msgid "More suggestions: minimum score 66, strong from 82."
+msgstr "More suggestions: minimum score 66, strong from 82."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Most pages"
@@ -3848,6 +3880,15 @@ msgstr "Pages count from 1. For example \"5, 9\" makes three parts."
 #: src/features/browse/screens/BrowseSettings.tsx
 msgid "Parallel source requests"
 msgstr "Parallel source requests"
+
+#. placeholder {0}: index + 1
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Part {0}"
+msgstr "Part {0}"
+
+#: src/features/fork/components/AutoMergePanel.tsx
+msgid "Parts chained in order"
+msgstr "Parts chained in order"
 
 #: src/base/components/inputs/PasswordTextField.tsx
 #: src/features/settings/screens/ServerSettings.tsx
@@ -5029,6 +5070,10 @@ msgstr "Stop global update"
 msgid "Stretch small pages"
 msgstr "Stretch small pages"
 
+#: src/features/settings/Settings.constants.ts
+msgid "Strict"
+msgstr "Strict"
+
 #: src/features/fork/components/AutoMergePanel.tsx
 msgid "Strong"
 msgstr "Strong"
@@ -5444,6 +5489,10 @@ msgstr "Trash retention days"
 msgid "Trash, history and undo, doctor, download reindex and duplicates."
 msgstr "Trash, history and undo, doctor, download reindex and duplicates."
 
+#: src/features/settings/components/ForkToolsSettings.tsx
+msgid "Treat entries such as \"Title 1\" and \"Title 2\", or \"Title\" and \"Title Season 2\", as one series to merge in order. Turn off to keep seasons apart for review."
+msgstr "Treat entries such as \"Title 1\" and \"Title 2\", or \"Title\" and \"Title Season 2\", as one series to merge in order. Turn off to keep seasons apart for review."
+
 #: src/features/theme/Themes.ts
 msgid "Tree Frog Green"
 msgstr "Tree Frog Green"
@@ -5708,6 +5757,10 @@ msgstr "Use the latest features and help us get them ready for a stable release.
 #: src/features/settings/Settings.constants.ts
 msgid "Use the latest released version."
 msgstr "Use the latest released version."
+
+#: src/features/settings/Settings.constants.ts
+msgid "Use the two threshold settings below."
+msgstr "Use the two threshold settings below."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Use the version that was delivered with the server release"
