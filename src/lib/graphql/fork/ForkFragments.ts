@@ -24,6 +24,8 @@ export const FORK_MERGE_INFO = gql`
             title
             sourceId
             state
+            thumbnailUrl
+            thumbnailUrlLastFetched
         }
         partDefinitions {
             key

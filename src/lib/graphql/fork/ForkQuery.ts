@@ -30,6 +30,9 @@ export const GET_MERGE_PREVIEW = gql`
                 sourceMangaId
                 title
                 chapterCount
+                sourceId
+                thumbnailUrl
+                thumbnailUrlLastFetched
             }
             chapterCount
             excludedEntryKeys

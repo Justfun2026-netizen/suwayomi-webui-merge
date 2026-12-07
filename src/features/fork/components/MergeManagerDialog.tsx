@@ -17,6 +17,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
@@ -38,6 +39,7 @@ import {
 import type { ApplyLifecycleActionMutation } from '@/lib/graphql/generated/graphql.ts';
 import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
 import { MergedChapterToolsDialog } from '@/features/fork/components/MergedChapterToolsDialog.tsx';
+import { MangaCover } from '@/features/fork/components/MangaCovers.tsx';
 
 type Props = AwaitableComponentProps<void> & { mangaId: number };
 
@@ -226,6 +228,9 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                                         </>
                                     }
                                 >
+                                    <ListItemAvatar>
+                                        <MangaCover info={source} />
+                                    </ListItemAvatar>
                                     <ListItemText
                                         primary={source.title}
                                         secondary={index === 0 ? t`Preferred source` : t`Source ${index + 1}`}

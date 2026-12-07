@@ -16,6 +16,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
@@ -28,6 +29,7 @@ import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { makeToast } from '@/base/utils/Toast.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
+import { MangaCover, useMangaInfo } from '@/features/fork/components/MangaCovers.tsx';
 import { ForkMergeMode } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { GetMergePreviewQuery } from '@/lib/graphql/generated/graphql.ts';
 
@@ -50,7 +52,9 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
 
-    const titleOf = (id: number) => preview?.sources.find((source) => source.sourceMangaId === id)?.title ?? `#${id}`;
+    const info = useMangaInfo(order);
+    const titleOf = (id: number) =>
+        preview?.sources.find((source) => source.sourceMangaId === id)?.title ?? info.get(id)?.title ?? `#${id}`;
 
     const move = (index: number, delta: number) => {
         const next = [...order];
@@ -132,6 +136,9 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
                                     </>
                                 }
                             >
+                                <ListItemAvatar>
+                                    <MangaCover info={info.get(id) ?? { title: titleOf(id) }} />
+                                </ListItemAvatar>
                                 <ListItemText
                                     primary={titleOf(id)}
                                     secondary={index === 0 ? t`Preferred source` : undefined}

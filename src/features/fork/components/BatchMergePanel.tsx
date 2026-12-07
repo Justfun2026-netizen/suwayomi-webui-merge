@@ -13,6 +13,7 @@ import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
 import Tab from '@mui/material/Tab';
@@ -23,6 +24,7 @@ import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { GET_MANGAS_LIBRARY } from '@/lib/graphql/manga/MangaQuery.ts';
+import { MangaCover, useMangaInfo } from '@/features/fork/components/MangaCovers.tsx';
 import type {
     GetDuplicateCandidatesQuery,
     GetMangasLibraryQuery,
@@ -73,6 +75,9 @@ export const BatchMergePanel = () => {
         [candidates, manualMatches],
     );
     const matchesByKey = useMemo(() => new Map(matches.map((match) => [match.key, match])), [matches]);
+    // Titles and covers are only fetched for the rows that are shown, so a long match list stays one small query.
+    const mangaInfo = useMangaInfo(matches.slice(0, matchVisibleCount).flatMap((match) => match.sourceMangaIds));
+    const infoOf = (id: number) => mangaInfo.get(id) ?? { title: `#${id}` };
     const selectedMatches = selected.map((key) => matchesByKey.get(key)).filter((match): match is Match => !!match);
     const candidateMangaIds = useMemo(
         () => new Set(candidates.flatMap(({ mangaIdA, mangaIdB }) => [mangaIdA, mangaIdB])),
@@ -333,8 +338,13 @@ export const BatchMergePanel = () => {
                                                 },
                                             }}
                                         />
+                                        <ListItemAvatar sx={{ display: 'flex', gap: 0.5 }}>
+                                            {match.sourceMangaIds.map((id) => (
+                                                <MangaCover key={id} info={infoOf(id)} width={36} height={50} />
+                                            ))}
+                                        </ListItemAvatar>
                                         <ListItemText
-                                            primary={`#${match.sourceMangaIds[0]} ↔ #${match.sourceMangaIds[1]}${candidate ? ` · ${candidate.score}%` : ` · ${t`manual pair`}`}`}
+                                            primary={`${infoOf(match.sourceMangaIds[0]).title} ↔ ${infoOf(match.sourceMangaIds[1]).title}${candidate ? ` · ${candidate.score}%` : ` · ${t`manual pair`}`}`}
                                             secondary={
                                                 candidate
                                                     ? `${candidate.sequelBlocked ? `${t`Different season or part`} · ` : ''}${candidate.breakdown.map((signal) => `${signal.signal} ${Math.round(signal.similarity * 100)}%`).join(' · ')}`
@@ -445,6 +455,9 @@ export const BatchMergePanel = () => {
                                             }
                                             slotProps={{ input: { 'aria-label': t`Select ${manga.title}` } }}
                                         />
+                                        <ListItemAvatar>
+                                            <MangaCover info={manga} />
+                                        </ListItemAvatar>
                                         <ListItemText primary={manga.title} secondary={`#${manga.id}`} />
                                     </ListItem>
                                 ))}
