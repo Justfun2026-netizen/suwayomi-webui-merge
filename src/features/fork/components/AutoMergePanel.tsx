@@ -385,7 +385,8 @@ export const AutoMergePanel = ({ mangaIds }: { mangaIds?: number[] }) => {
         return code;
     };
 
-    const memberLine = (member: Pick<Member, 'sourceId' | 'chapterCount'>) => `${sourceName(member.sourceId)} · ${t`${member.chapterCount} chapters`}`;
+    const memberLine = (member: Pick<Member, 'sourceId' | 'chapterCount'>) =>
+        `${sourceName(member.sourceId)} · ${t`${member.chapterCount} chapters`}`;
 
     const selectedCount = mangaIds?.length ?? 0;
     let scanLabel = t`Scan library`;
