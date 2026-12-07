@@ -1065,6 +1065,8 @@ export type ForkMergeSourceTypeKeySpecifier = (
     | 'sourceId'
     | 'sourceMangaId'
     | 'state'
+    | 'thumbnailUrl'
+    | 'thumbnailUrlLastFetched'
     | 'title'
     | ForkMergeSourceTypeKeySpecifier
 )[];
@@ -1075,6 +1077,8 @@ export type ForkMergeSourceTypeFieldPolicy = {
     sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
     sourceMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
     state?: FieldPolicy<any> | FieldReadFunction<any>;
+    thumbnailUrl?: FieldPolicy<any> | FieldReadFunction<any>;
+    thumbnailUrlLastFetched?: FieldPolicy<any> | FieldReadFunction<any>;
     title?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkMergeUpdateResultTypeKeySpecifier = (
@@ -1122,13 +1126,19 @@ export type ForkPartDefinitionTypeFieldPolicy = {
 };
 export type ForkPreviewSourceTypeKeySpecifier = (
     | 'chapterCount'
+    | 'sourceId'
     | 'sourceMangaId'
+    | 'thumbnailUrl'
+    | 'thumbnailUrlLastFetched'
     | 'title'
     | ForkPreviewSourceTypeKeySpecifier
 )[];
 export type ForkPreviewSourceTypeFieldPolicy = {
     chapterCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
     sourceMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    thumbnailUrl?: FieldPolicy<any> | FieldReadFunction<any>;
+    thumbnailUrlLastFetched?: FieldPolicy<any> | FieldReadFunction<any>;
     title?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkPurgePreviewTypeKeySpecifier = (

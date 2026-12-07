@@ -1931,6 +1931,8 @@ export type ForkMergeInfoFragment = {
         title: string;
         sourceId: string;
         state: Types.ForkMangaState;
+        thumbnailUrl: string | null;
+        thumbnailUrlLastFetched: string | null;
     }>;
     partDefinitions: Array<{
         __typename: 'ForkPartDefinitionType';
@@ -2333,6 +2335,8 @@ export type GetMergeInfoQuery = {
             title: string;
             sourceId: string;
             state: Types.ForkMangaState;
+            thumbnailUrl: string | null;
+            thumbnailUrlLastFetched: string | null;
         }>;
         partDefinitions: Array<{
             __typename: 'ForkPartDefinitionType';
@@ -2377,6 +2381,9 @@ export type GetMergePreviewQuery = {
             sourceMangaId: number;
             title: string;
             chapterCount: number;
+            sourceId: string;
+            thumbnailUrl: string | null;
+            thumbnailUrlLastFetched: string | null;
         }>;
         entries: Array<{
             __typename: 'ForkMergePlanEntryType';

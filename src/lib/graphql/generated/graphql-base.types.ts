@@ -1375,6 +1375,8 @@ export type ForkMergeSourceType = {
     sourceId: Scalars['String']['output'];
     sourceMangaId: Scalars['Int']['output'];
     state: ForkMangaState;
+    thumbnailUrl?: Maybe<Scalars['String']['output']>;
+    thumbnailUrlLastFetched?: Maybe<Scalars['LongString']['output']>;
     title: Scalars['String']['output'];
 };
 
@@ -1407,7 +1409,10 @@ export type ForkPartDefinitionType = {
 export type ForkPreviewSourceType = {
     __typename?: 'ForkPreviewSourceType';
     chapterCount: Scalars['Int']['output'];
+    sourceId: Scalars['String']['output'];
     sourceMangaId: Scalars['Int']['output'];
+    thumbnailUrl?: Maybe<Scalars['String']['output']>;
+    thumbnailUrlLastFetched?: Maybe<Scalars['LongString']['output']>;
     title: Scalars['String']['output'];
 };
 
