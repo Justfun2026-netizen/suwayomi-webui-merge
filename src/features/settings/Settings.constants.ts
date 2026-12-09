@@ -303,6 +303,14 @@ const MERGE_DEDUPE_STRATEGY_TO_TRANSLATIONS: Record<MergeDedupeStrategy, SelectS
         text: msg`Choose per chapter`,
         description: msg`Let you choose the preferred source separately for each chapter.`,
     },
+    [MergeDedupeStrategy.KeepAll]: {
+        text: msg`Keep all chapters`,
+        description: msg`Keep every chapter of every source, even when the chapter numbers are equal.`,
+    },
+    [MergeDedupeStrategy.KeepFirstManga]: {
+        text: msg`Keep all chapters of the first manga`,
+        description: msg`Keep every chapter of the first manga; later manga only add chapter numbers it does not have.`,
+    },
 };
 
 export const MERGE_DEDUPE_STRATEGY_SELECT_VALUES: SelectSettingValue<MergeDedupeStrategy>[] = Object.values(

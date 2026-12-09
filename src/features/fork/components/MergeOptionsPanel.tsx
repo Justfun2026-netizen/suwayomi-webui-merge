@@ -160,7 +160,7 @@ export const MergeOptionsPanel = ({
     return (
         <Stack spacing={2}>
             {list.length > 0 && (
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                     <TextField
                         select
                         size="small"
@@ -246,7 +246,7 @@ export const MergeOptionsPanel = ({
                     onChange={(value) => set({ bookmarked: value })}
                 />
             </Stack>
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                 <TextField
                     size="small"
                     label={t`Save as preset`}
