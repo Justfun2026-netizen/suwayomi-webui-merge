@@ -268,6 +268,8 @@ import type {
     UpdateSourceMetadataMutationVariables,
     UpdateSourcePreferencesMutation,
     UpdateSourcePreferencesMutationVariables,
+    RefreshLocalLibraryMutation,
+    RefreshLocalLibraryMutationVariables,
     UpdateWebuiMutation,
     UpdateWebuiMutationVariables,
     UpdaterSubscription,
@@ -353,6 +355,7 @@ import {
 import {
     GET_SOURCE_MANGAS_FETCH,
     UPDATE_SOURCE_METADATA,
+    REFRESH_LOCAL_LIBRARY,
     UPDATE_SOURCE_PREFERENCES,
 } from '@/lib/graphql/source/SourceMutation.ts';
 import {
@@ -2385,6 +2388,12 @@ export class RequestManager {
         options?: MutationOptions<UpdateSourcePreferencesMutation, UpdateSourcePreferencesMutationVariables>,
     ): AbortableApolloMutationResponse<UpdateSourcePreferencesMutation> {
         return this.doRequest(GQLMethod.MUTATION, UPDATE_SOURCE_PREFERENCES, { input: { source, change } }, options);
+    }
+
+    public refreshLocalLibrary(
+        options?: MutationOptions<RefreshLocalLibraryMutation, RefreshLocalLibraryMutationVariables>,
+    ): AbortableApolloMutationResponse<RefreshLocalLibraryMutation> {
+        return this.doRequest(GQLMethod.MUTATION, REFRESH_LOCAL_LIBRARY, { input: {} }, options);
     }
 
     public useSourceSearch(

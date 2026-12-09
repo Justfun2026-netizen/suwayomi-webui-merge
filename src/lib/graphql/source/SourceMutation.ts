@@ -36,6 +36,20 @@ export const GET_MIGRATION_SOURCE_MANGAS_FETCH = gql`
     }
 `;
 
+export const REFRESH_LOCAL_LIBRARY = gql`
+    mutation REFRESH_LOCAL_LIBRARY($input: RefreshLocalLibraryInput!) {
+        refreshLocalLibrary(input: $input) {
+            foldersScanned
+            foldersConverted
+            comicInfoRebuilt
+            comicInfoKept
+            mangaUpdated
+            chaptersUpdated
+            failed
+        }
+    }
+`;
+
 export const UPDATE_SOURCE_PREFERENCES = gql`
     ${SOURCE_SETTING_FIELDS}
 

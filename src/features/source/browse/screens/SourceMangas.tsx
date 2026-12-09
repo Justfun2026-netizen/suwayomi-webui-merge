@@ -11,6 +11,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import IconButton from '@mui/material/IconButton';
 import SettingsIcon from '@mui/icons-material/Settings';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import CircularProgress from '@mui/material/CircularProgress';
 import { StringParam, useQueryParam } from 'use-query-params';
 import Link from '@mui/material/Link';
 import Box from '@mui/material/Box';
@@ -349,6 +351,31 @@ export function SourceMangas() {
 
     const message = !isLoading ? t(SOURCE_CONTENT_TYPE_TO_ERROR_MSG_KEY[contentType]) : undefined;
     const isLocalSource = sourceId === Sources.LOCAL_SOURCE_ID;
+
+    const [isRefreshingLocalLibrary, setIsRefreshingLocalLibrary] = useState(false);
+    const loadPageRef = useRef(loadPage);
+    loadPageRef.current = loadPage;
+    const refreshLocalLibrary = useCallback(async () => {
+        setIsRefreshingLocalLibrary(true);
+        try {
+            const result = await requestManager.refreshLocalLibrary().response;
+            const summary = result.data?.refreshLocalLibrary;
+            if (summary) {
+                const { foldersScanned, foldersConverted, comicInfoRebuilt, mangaUpdated, failed } = summary;
+                makeToast(
+                    `Local library refreshed: ${foldersScanned} folders, ${foldersConverted} converted, ${comicInfoRebuilt} info files rebuilt, ${mangaUpdated} manga updated`,
+                    failed ? 'warning' : 'success',
+                    failed ? `${failed} could not be refreshed, see the server log` : undefined,
+                );
+            }
+            // the folder list and the details of the entries changed: read them again
+            await loadPageRef.current(1);
+        } catch (e) {
+            makeToast(t`Failed to refresh the Local library`, 'error', getErrorMessage(e));
+        } finally {
+            setIsRefreshingLocalLibrary(false);
+        }
+    }, [t]);
     const messageExtra = isLocalSource ? (
         <>
             <span>{t`Check out`} </span>
@@ -428,6 +455,20 @@ export function SourceMangas() {
         <>
             <AppbarSearch searchHistoryKey="source" />
             <SourceGridLayout />
+            {isLocalSource && (
+                <CustomTooltip title={t`Refresh the Local library`}>
+                    <span>
+                        <IconButton
+                            onClick={refreshLocalLibrary}
+                            disabled={isRefreshingLocalLibrary}
+                            aria-label={t`Refresh the Local library`}
+                            color="inherit"
+                        >
+                            {isRefreshingLocalLibrary ? <CircularProgress size={24} color="inherit" /> : <RefreshIcon />}
+                        </IconButton>
+                    </span>
+                </CustomTooltip>
+            )}
             <CustomTooltip title={t`Open in WebView`} disabled={!source?.homeUrl}>
                 <IconButton
                     disabled={!source?.homeUrl}
@@ -452,7 +493,7 @@ export function SourceMangas() {
                 </CustomTooltip>
             )}
         </>,
-        [source],
+        [source, isRefreshingLocalLibrary, isLocalSource],
     );
 
     const EmptyViewComponent = mangas.length ? EmptyView : EmptyViewAbsoluteCentered;
