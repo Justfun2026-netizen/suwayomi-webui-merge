@@ -385,6 +385,15 @@ export type DeleteMangaMetasPayloadFieldPolicy = {
     mangas?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type DeleteMergePresetPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'deleted'
+    | DeleteMergePresetPayloadKeySpecifier
+)[];
+export type DeleteMergePresetPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleted?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type DeleteSourceMetaPayloadKeySpecifier = (
     | 'clientMutationId'
     | 'meta'
@@ -800,6 +809,17 @@ export type ForkBatchMergeResultTypeFieldPolicy = {
     mergedMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
     ok?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ForkChapterFilterTypeKeySpecifier = (
+    | 'bookmarked'
+    | 'downloaded'
+    | 'read'
+    | ForkChapterFilterTypeKeySpecifier
+)[];
+export type ForkChapterFilterTypeFieldPolicy = {
+    bookmarked?: FieldPolicy<any> | FieldReadFunction<any>;
+    downloaded?: FieldPolicy<any> | FieldReadFunction<any>;
+    read?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ForkChapterLinkTypeKeySpecifier = (
     | 'entryKey'
     | 'fallbackSourceMangaIds'
@@ -1022,18 +1042,43 @@ export type ForkMergePlanEntryTypeFieldPolicy = {
     sourceChapterId?: FieldPolicy<any> | FieldReadFunction<any>;
     sourceMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ForkMergePresetTypeKeySpecifier = (
+    | 'chapterFilter'
+    | 'chapterOrder'
+    | 'dedupeStrategy'
+    | 'keepFirstMangaChapters'
+    | 'name'
+    | 'offlineMode'
+    | 'onlyMissingFromLaterSources'
+    | ForkMergePresetTypeKeySpecifier
+)[];
+export type ForkMergePresetTypeFieldPolicy = {
+    chapterFilter?: FieldPolicy<any> | FieldReadFunction<any>;
+    chapterOrder?: FieldPolicy<any> | FieldReadFunction<any>;
+    dedupeStrategy?: FieldPolicy<any> | FieldReadFunction<any>;
+    keepFirstMangaChapters?: FieldPolicy<any> | FieldReadFunction<any>;
+    name?: FieldPolicy<any> | FieldReadFunction<any>;
+    offlineMode?: FieldPolicy<any> | FieldReadFunction<any>;
+    onlyMissingFromLaterSources?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ForkMergePreviewTypeKeySpecifier = (
     | 'chapterCount'
+    | 'conflicts'
     | 'entries'
     | 'excludedEntryKeys'
+    | 'gaps'
+    | 'offsets'
     | 'sources'
     | 'warnings'
     | ForkMergePreviewTypeKeySpecifier
 )[];
 export type ForkMergePreviewTypeFieldPolicy = {
     chapterCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    conflicts?: FieldPolicy<any> | FieldReadFunction<any>;
     entries?: FieldPolicy<any> | FieldReadFunction<any>;
     excludedEntryKeys?: FieldPolicy<any> | FieldReadFunction<any>;
+    gaps?: FieldPolicy<any> | FieldReadFunction<any>;
+    offsets?: FieldPolicy<any> | FieldReadFunction<any>;
     sources?: FieldPolicy<any> | FieldReadFunction<any>;
     warnings?: FieldPolicy<any> | FieldReadFunction<any>;
 };
@@ -1123,6 +1168,26 @@ export type ForkPartDefinitionTypeFieldPolicy = {
     number?: FieldPolicy<any> | FieldReadFunction<any>;
     pageCount?: FieldPolicy<any> | FieldReadFunction<any>;
     sourceChapterIds?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkPlanConflictTypeKeySpecifier = (
+    | 'chapterNumber'
+    | 'duplicateChapterIds'
+    | 'keptChapterId'
+    | ForkPlanConflictTypeKeySpecifier
+)[];
+export type ForkPlanConflictTypeFieldPolicy = {
+    chapterNumber?: FieldPolicy<any> | FieldReadFunction<any>;
+    duplicateChapterIds?: FieldPolicy<any> | FieldReadFunction<any>;
+    keptChapterId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkPlanGapTypeKeySpecifier = (
+    | 'afterChapterNumber'
+    | 'beforeChapterNumber'
+    | ForkPlanGapTypeKeySpecifier
+)[];
+export type ForkPlanGapTypeFieldPolicy = {
+    afterChapterNumber?: FieldPolicy<any> | FieldReadFunction<any>;
+    beforeChapterNumber?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkPreviewSourceTypeKeySpecifier = (
     | 'chapterCount'
@@ -1235,6 +1300,11 @@ export type ForkSeriesFamilyTypeFieldPolicy = {
     recommendedMode?: FieldPolicy<any> | FieldReadFunction<any>;
     title?: FieldPolicy<any> | FieldReadFunction<any>;
     warnings?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ForkSourceOffsetTypeKeySpecifier = ('offset' | 'sourceMangaId' | ForkSourceOffsetTypeKeySpecifier)[];
+export type ForkSourceOffsetTypeFieldPolicy = {
+    offset?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type ForkSourceUpdateResultTypeKeySpecifier = (
     | 'error'
@@ -1628,6 +1698,7 @@ export type MutationKeySpecifier = (
     | 'deleteGlobalMetas'
     | 'deleteMangaMeta'
     | 'deleteMangaMetas'
+    | 'deleteMergePreset'
     | 'deleteSourceMeta'
     | 'deleteSourceMetas'
     | 'dequeueChapterDownload'
@@ -1665,11 +1736,13 @@ export type MutationKeySpecifier = (
     | 'reorderChapterDownload'
     | 'reorderChapterDownloads'
     | 'reorderMergeSources'
+    | 'reorderMergedChapters'
     | 'resetSettings'
     | 'resetWebUIUpdateStatus'
     | 'restoreBackup'
     | 'restoreFromTrash'
     | 'resumeTimeClear'
+    | 'saveMergePreset'
     | 'setCategoryMeta'
     | 'setCategoryMetas'
     | 'setChapterMeta'
@@ -1681,6 +1754,7 @@ export type MutationKeySpecifier = (
     | 'setMergeCover'
     | 'setMergeEntry'
     | 'setMergeOffsets'
+    | 'setMergeOptions'
     | 'setSettings'
     | 'setSourceMeta'
     | 'setSourceMetas'
@@ -1741,6 +1815,7 @@ export type MutationFieldPolicy = {
     deleteGlobalMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteMangaMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteMangaMetas?: FieldPolicy<any> | FieldReadFunction<any>;
+    deleteMergePreset?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteSourceMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteSourceMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     dequeueChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1778,11 +1853,13 @@ export type MutationFieldPolicy = {
     reorderChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownloads?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderMergeSources?: FieldPolicy<any> | FieldReadFunction<any>;
+    reorderMergedChapters?: FieldPolicy<any> | FieldReadFunction<any>;
     resetSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     resetWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreBackup?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreFromTrash?: FieldPolicy<any> | FieldReadFunction<any>;
     resumeTimeClear?: FieldPolicy<any> | FieldReadFunction<any>;
+    saveMergePreset?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setChapterMeta?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1794,6 +1871,7 @@ export type MutationFieldPolicy = {
     setMergeCover?: FieldPolicy<any> | FieldReadFunction<any>;
     setMergeEntry?: FieldPolicy<any> | FieldReadFunction<any>;
     setMergeOffsets?: FieldPolicy<any> | FieldReadFunction<any>;
+    setMergeOptions?: FieldPolicy<any> | FieldReadFunction<any>;
     setSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     setSourceMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setSourceMetas?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2229,6 +2307,7 @@ export type QueryKeySpecifier = (
     | 'manga'
     | 'mangas'
     | 'mergeInfo'
+    | 'mergePresets'
     | 'mergePreview'
     | 'mergeSuggestions'
     | 'meta'
@@ -2278,6 +2357,7 @@ export type QueryFieldPolicy = {
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
     mangas?: FieldPolicy<any> | FieldReadFunction<any>;
     mergeInfo?: FieldPolicy<any> | FieldReadFunction<any>;
+    mergePresets?: FieldPolicy<any> | FieldReadFunction<any>;
     mergePreview?: FieldPolicy<any> | FieldReadFunction<any>;
     mergeSuggestions?: FieldPolicy<any> | FieldReadFunction<any>;
     meta?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2365,6 +2445,11 @@ export type ResumeTimeClearPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     result?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SaveMergePresetPayloadKeySpecifier = ('clientMutationId' | 'preset' | SaveMergePresetPayloadKeySpecifier)[];
+export type SaveMergePresetPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    preset?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type SearchTrackerPayloadKeySpecifier = ('trackSearches' | SearchTrackerPayloadKeySpecifier)[];
 export type SearchTrackerPayloadFieldPolicy = {
@@ -3886,6 +3971,13 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | DeleteMangaMetasPayloadKeySpecifier);
         fields?: DeleteMangaMetasPayloadFieldPolicy;
     };
+    DeleteMergePresetPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | DeleteMergePresetPayloadKeySpecifier
+            | (() => undefined | DeleteMergePresetPayloadKeySpecifier);
+        fields?: DeleteMergePresetPayloadFieldPolicy;
+    };
     DeleteSourceMetaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
             | false
@@ -4055,6 +4147,10 @@ export type StrictTypedTypePolicies = {
             | (() => undefined | ForkBatchMergeResultTypeKeySpecifier);
         fields?: ForkBatchMergeResultTypeFieldPolicy;
     };
+    ForkChapterFilterType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkChapterFilterTypeKeySpecifier | (() => undefined | ForkChapterFilterTypeKeySpecifier);
+        fields?: ForkChapterFilterTypeFieldPolicy;
+    };
     ForkChapterLinkType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkChapterLinkTypeKeySpecifier | (() => undefined | ForkChapterLinkTypeKeySpecifier);
         fields?: ForkChapterLinkTypeFieldPolicy;
@@ -4123,6 +4219,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | ForkMergePlanEntryTypeKeySpecifier | (() => undefined | ForkMergePlanEntryTypeKeySpecifier);
         fields?: ForkMergePlanEntryTypeFieldPolicy;
     };
+    ForkMergePresetType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkMergePresetTypeKeySpecifier | (() => undefined | ForkMergePresetTypeKeySpecifier);
+        fields?: ForkMergePresetTypeFieldPolicy;
+    };
     ForkMergePreviewType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkMergePreviewTypeKeySpecifier | (() => undefined | ForkMergePreviewTypeKeySpecifier);
         fields?: ForkMergePreviewTypeFieldPolicy;
@@ -4149,6 +4249,14 @@ export type StrictTypedTypePolicies = {
     ForkPartDefinitionType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkPartDefinitionTypeKeySpecifier | (() => undefined | ForkPartDefinitionTypeKeySpecifier);
         fields?: ForkPartDefinitionTypeFieldPolicy;
+    };
+    ForkPlanConflictType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkPlanConflictTypeKeySpecifier | (() => undefined | ForkPlanConflictTypeKeySpecifier);
+        fields?: ForkPlanConflictTypeFieldPolicy;
+    };
+    ForkPlanGapType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkPlanGapTypeKeySpecifier | (() => undefined | ForkPlanGapTypeKeySpecifier);
+        fields?: ForkPlanGapTypeFieldPolicy;
     };
     ForkPreviewSourceType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkPreviewSourceTypeKeySpecifier | (() => undefined | ForkPreviewSourceTypeKeySpecifier);
@@ -4187,6 +4295,10 @@ export type StrictTypedTypePolicies = {
     ForkSeriesFamilyType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ForkSeriesFamilyTypeKeySpecifier | (() => undefined | ForkSeriesFamilyTypeKeySpecifier);
         fields?: ForkSeriesFamilyTypeFieldPolicy;
+    };
+    ForkSourceOffsetType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ForkSourceOffsetTypeKeySpecifier | (() => undefined | ForkSourceOffsetTypeKeySpecifier);
+        fields?: ForkSourceOffsetTypeFieldPolicy;
     };
     ForkSourceUpdateResultType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
@@ -4425,6 +4537,10 @@ export type StrictTypedTypePolicies = {
     ResumeTimeClearPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ResumeTimeClearPayloadKeySpecifier | (() => undefined | ResumeTimeClearPayloadKeySpecifier);
         fields?: ResumeTimeClearPayloadFieldPolicy;
+    };
+    SaveMergePresetPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SaveMergePresetPayloadKeySpecifier | (() => undefined | SaveMergePresetPayloadKeySpecifier);
+        fields?: SaveMergePresetPayloadFieldPolicy;
     };
     SearchTrackerPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SearchTrackerPayloadKeySpecifier | (() => undefined | SearchTrackerPayloadKeySpecifier);

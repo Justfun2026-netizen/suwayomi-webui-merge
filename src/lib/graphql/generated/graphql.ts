@@ -2312,6 +2312,51 @@ export type SplitSeriesMutation = {
     splitSeries: { __typename: 'SplitSeriesPayload'; chapterCounts: Array<number>; createdMangaIds: Array<number> };
 };
 
+export type SetMergeOptionsMutationVariables = Exact<{
+    input: Types.SetMergeOptionsInput;
+}>;
+
+export type SetMergeOptionsMutation = {
+    __typename: 'Mutation';
+    setMergeOptions: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type ReorderMergedChaptersMutationVariables = Exact<{
+    input: Types.ReorderMergedChaptersInput;
+}>;
+
+export type ReorderMergedChaptersMutation = {
+    __typename: 'Mutation';
+    reorderMergedChapters: {
+        __typename: 'ForkReconcilePayload';
+        result: { __typename: 'ForkReconcileResultType'; chapterCount: number };
+    };
+};
+
+export type SaveMergePresetMutationVariables = Exact<{
+    input: Types.SaveMergePresetInput;
+}>;
+
+export type SaveMergePresetMutation = {
+    __typename: 'Mutation';
+    saveMergePreset: {
+        __typename: 'SaveMergePresetPayload';
+        preset: { __typename: 'ForkMergePresetType'; name: string };
+    };
+};
+
+export type DeleteMergePresetMutationVariables = Exact<{
+    input: Types.DeleteMergePresetInput;
+}>;
+
+export type DeleteMergePresetMutation = {
+    __typename: 'Mutation';
+    deleteMergePreset: { __typename: 'DeleteMergePresetPayload'; deleted: boolean };
+};
+
 export type GetMergeInfoQueryVariables = Exact<{
     mangaId: number;
 }>;
@@ -2385,6 +2430,14 @@ export type GetMergePreviewQuery = {
             thumbnailUrl: string | null;
             thumbnailUrlLastFetched: string | null;
         }>;
+        gaps: Array<{ __typename: 'ForkPlanGapType'; afterChapterNumber: number; beforeChapterNumber: number }>;
+        conflicts: Array<{
+            __typename: 'ForkPlanConflictType';
+            chapterNumber: number;
+            keptChapterId: number | null;
+            duplicateChapterIds: Array<number>;
+        }>;
+        offsets: Array<{ __typename: 'ForkSourceOffsetType'; sourceMangaId: number; offset: number }>;
         entries: Array<{
             __typename: 'ForkMergePlanEntryType';
             entryKey: string;
@@ -2398,6 +2451,27 @@ export type GetMergePreviewQuery = {
             needsManualChoice: boolean;
         }>;
     };
+};
+
+export type GetMergePresetsQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetMergePresetsQuery = {
+    __typename: 'Query';
+    mergePresets: Array<{
+        __typename: 'ForkMergePresetType';
+        name: string;
+        dedupeStrategy: Types.MergeDedupeStrategy;
+        chapterOrder: Types.MergeChapterOrder;
+        offlineMode: Types.MergeOfflineMode;
+        keepFirstMangaChapters: boolean;
+        onlyMissingFromLaterSources: boolean;
+        chapterFilter: {
+            __typename: 'ForkChapterFilterType';
+            downloaded: boolean | null;
+            read: boolean | null;
+            bookmarked: boolean | null;
+        } | null;
+    }>;
 };
 
 export type GetTrashMangasQueryVariables = Exact<{ [key: string]: never }>;

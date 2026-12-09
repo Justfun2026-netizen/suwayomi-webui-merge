@@ -40,14 +40,6 @@ jobs:
       - name: Install modules
         run: pnpm install --frozen-lockfile
 
-      - name: TEMP codegen and i18n diff
-        run: |
-          CODEGEN_SERVER_URL_GQL=./schema/schema.json pnpm gql:codegen
-          pnpm exec oxfmt --write src/lib/graphql/generated
-          git diff -- src/lib/graphql/generated | sed 's/^/GPD|/'
-          pnpm i18n:extract
-          git diff -- src/i18n/locales/en.po | sed 's/^/EPD|/'
-
       - name: Lint
         run: pnpm lint
 

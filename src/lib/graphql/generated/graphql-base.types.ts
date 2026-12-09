@@ -457,6 +457,7 @@ export type CreateMergeInput = {
     coverSourceMangaId?: InputMaybe<Scalars['Int']['input']>;
     mode?: InputMaybe<ForkMergeMode>;
     offsets?: InputMaybe<Array<ForkSourceOffsetInput>>;
+    options?: InputMaybe<ForkMergeOptionsInput>;
     sourceMangaIds: Array<Scalars['Int']['input']>;
     title?: InputMaybe<Scalars['String']['input']>;
 };
@@ -631,6 +632,17 @@ export type DeleteMangaMetasPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
     mangas: Array<MangaType>;
     metas: Array<MangaMetaType>;
+};
+
+export type DeleteMergePresetInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    name: Scalars['String']['input'];
+};
+
+export type DeleteMergePresetPayload = {
+    __typename?: 'DeleteMergePresetPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    deleted: Scalars['Boolean']['output'];
 };
 
 export type DeleteSourceMetaInput = {
@@ -1166,6 +1178,19 @@ export type ForkBatchMergeResultType = {
     ok: Scalars['Boolean']['output'];
 };
 
+export type ForkChapterFilterInput = {
+    bookmarked?: InputMaybe<Scalars['Boolean']['input']>;
+    downloaded?: InputMaybe<Scalars['Boolean']['input']>;
+    read?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type ForkChapterFilterType = {
+    __typename?: 'ForkChapterFilterType';
+    bookmarked?: Maybe<Scalars['Boolean']['output']>;
+    downloaded?: Maybe<Scalars['Boolean']['output']>;
+    read?: Maybe<Scalars['Boolean']['output']>;
+};
+
 export type ForkChapterLinkType = {
     __typename?: 'ForkChapterLinkType';
     entryKey: Scalars['String']['output'];
@@ -1333,6 +1358,14 @@ export enum ForkMergeMode {
     Split = 'SPLIT',
 }
 
+export type ForkMergeOptionsInput = {
+    chapterFilter?: InputMaybe<ForkChapterFilterInput>;
+    chapterOrder?: InputMaybe<MergeChapterOrder>;
+    dedupeStrategy?: InputMaybe<MergeDedupeStrategy>;
+    onlyMissingFromLaterSources?: InputMaybe<Scalars['Boolean']['input']>;
+    unnumberedMatching?: InputMaybe<MergeUnnumberedChapterMatching>;
+};
+
 export type ForkMergePlanEntryType = {
     __typename?: 'ForkMergePlanEntryType';
     entryKey: Scalars['String']['output'];
@@ -1346,11 +1379,25 @@ export type ForkMergePlanEntryType = {
     sourceMangaId: Scalars['Int']['output'];
 };
 
+export type ForkMergePresetType = {
+    __typename?: 'ForkMergePresetType';
+    chapterFilter?: Maybe<ForkChapterFilterType>;
+    chapterOrder: MergeChapterOrder;
+    dedupeStrategy: MergeDedupeStrategy;
+    keepFirstMangaChapters: Scalars['Boolean']['output'];
+    name: Scalars['String']['output'];
+    offlineMode: MergeOfflineMode;
+    onlyMissingFromLaterSources: Scalars['Boolean']['output'];
+};
+
 export type ForkMergePreviewType = {
     __typename?: 'ForkMergePreviewType';
     chapterCount: Scalars['Int']['output'];
+    conflicts: Array<ForkPlanConflictType>;
     entries: Array<ForkMergePlanEntryType>;
     excludedEntryKeys: Array<Scalars['String']['output']>;
+    gaps: Array<ForkPlanGapType>;
+    offsets: Array<ForkSourceOffsetType>;
     sources: Array<ForkPreviewSourceType>;
     warnings: Array<Scalars['String']['output']>;
 };
@@ -1404,6 +1451,19 @@ export type ForkPartDefinitionType = {
     number: Scalars['Float']['output'];
     pageCount: Scalars['Int']['output'];
     sourceChapterIds: Array<Scalars['Int']['output']>;
+};
+
+export type ForkPlanConflictType = {
+    __typename?: 'ForkPlanConflictType';
+    chapterNumber: Scalars['Float']['output'];
+    duplicateChapterIds: Array<Scalars['Int']['output']>;
+    keptChapterId?: Maybe<Scalars['Int']['output']>;
+};
+
+export type ForkPlanGapType = {
+    __typename?: 'ForkPlanGapType';
+    afterChapterNumber: Scalars['Float']['output'];
+    beforeChapterNumber: Scalars['Float']['output'];
 };
 
 export type ForkPreviewSourceType = {
@@ -1485,6 +1545,12 @@ export type ForkSeriesFamilyType = {
 export type ForkSourceOffsetInput = {
     offset: Scalars['Float']['input'];
     sourceMangaId: Scalars['Int']['input'];
+};
+
+export type ForkSourceOffsetType = {
+    __typename?: 'ForkSourceOffsetType';
+    offset: Scalars['Float']['output'];
+    sourceMangaId: Scalars['Int']['output'];
 };
 
 export type ForkSourceUpdateResultType = {
@@ -1940,6 +2006,15 @@ export enum MergeChapterDisplay {
     Original = 'ORIGINAL',
 }
 
+export enum MergeChapterOrder {
+    FetchedAt = 'FETCHED_AT',
+    InterleaveByChapterNumber = 'INTERLEAVE_BY_CHAPTER_NUMBER',
+    Manual = 'MANUAL',
+    NameNatural = 'NAME_NATURAL',
+    SourceBlocks = 'SOURCE_BLOCKS',
+    UploadDate = 'UPLOAD_DATE',
+}
+
 export type MergeChaptersInput = {
     chapterIds: Array<Scalars['Int']['input']>;
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
@@ -1947,6 +2022,8 @@ export type MergeChaptersInput = {
 };
 
 export enum MergeDedupeStrategy {
+    KeepAll = 'KEEP_ALL',
+    KeepFirstManga = 'KEEP_FIRST_MANGA',
     ManualPerChapter = 'MANUAL_PER_CHAPTER',
     MostPages = 'MOST_PAGES',
     NewestUpload = 'NEWEST_UPLOAD',
@@ -1972,6 +2049,7 @@ export enum MergeOpdsVisibility {
 export type MergePreviewInput = {
     mode?: InputMaybe<ForkMergeMode>;
     offsets?: InputMaybe<Array<ForkSourceOffsetInput>>;
+    options?: InputMaybe<ForkMergeOptionsInput>;
     sourceMangaIds: Array<Scalars['Int']['input']>;
 };
 
@@ -2074,6 +2152,7 @@ export type Mutation = {
     deleteGlobalMetas?: Maybe<DeleteGlobalMetasPayload>;
     deleteMangaMeta?: Maybe<DeleteMangaMetaPayload>;
     deleteMangaMetas?: Maybe<DeleteMangaMetasPayload>;
+    deleteMergePreset: DeleteMergePresetPayload;
     deleteSourceMeta?: Maybe<DeleteSourceMetaPayload>;
     deleteSourceMetas?: Maybe<DeleteSourceMetasPayload>;
     dequeueChapterDownload?: Maybe<DequeueChapterDownloadPayload>;
@@ -2113,11 +2192,13 @@ export type Mutation = {
     reorderChapterDownload?: Maybe<ReorderChapterDownloadPayload>;
     reorderChapterDownloads?: Maybe<ReorderChapterDownloadPayload>;
     reorderMergeSources: ForkReconcilePayload;
+    reorderMergedChapters: ForkReconcilePayload;
     resetSettings: ResetSettingsPayload;
     resetWebUIUpdateStatus?: Maybe<WebUiUpdateStatus>;
     restoreBackup: RestoreBackupPayload;
     restoreFromTrash: ForkJournalPayload;
     resumeTimeClear: ResumeTimeClearPayload;
+    saveMergePreset: SaveMergePresetPayload;
     setCategoryMeta?: Maybe<SetCategoryMetaPayload>;
     setCategoryMetas?: Maybe<SetCategoryMetasPayload>;
     setChapterMeta?: Maybe<SetChapterMetaPayload>;
@@ -2129,6 +2210,7 @@ export type Mutation = {
     setMergeCover: SetMergeCoverPayload;
     setMergeEntry: ForkReconcilePayload;
     setMergeOffsets: ForkReconcilePayload;
+    setMergeOptions: ForkReconcilePayload;
     setSettings: SetSettingsPayload;
     setSourceMeta?: Maybe<SetSourceMetaPayload>;
     setSourceMetas?: Maybe<SetSourceMetasPayload>;
@@ -2264,6 +2346,10 @@ export type MutationDeleteMangaMetaArgs = {
 
 export type MutationDeleteMangaMetasArgs = {
     input: DeleteMangaMetasInput;
+};
+
+export type MutationDeleteMergePresetArgs = {
+    input: DeleteMergePresetInput;
 };
 
 export type MutationDeleteSourceMetaArgs = {
@@ -2414,6 +2500,10 @@ export type MutationReorderMergeSourcesArgs = {
     input: ReorderMergeSourcesInput;
 };
 
+export type MutationReorderMergedChaptersArgs = {
+    input: ReorderMergedChaptersInput;
+};
+
 export type MutationResetSettingsArgs = {
     input: ResetSettingsInput;
 };
@@ -2428,6 +2518,10 @@ export type MutationRestoreFromTrashArgs = {
 
 export type MutationResumeTimeClearArgs = {
     input: ResumeTimeClearInput;
+};
+
+export type MutationSaveMergePresetArgs = {
+    input: SaveMergePresetInput;
 };
 
 export type MutationSetCategoryMetaArgs = {
@@ -2472,6 +2566,10 @@ export type MutationSetMergeEntryArgs = {
 
 export type MutationSetMergeOffsetsArgs = {
     input: SetMergeOffsetsInput;
+};
+
+export type MutationSetMergeOptionsArgs = {
+    input: SetMergeOptionsInput;
 };
 
 export type MutationSetSettingsArgs = {
@@ -3075,6 +3173,7 @@ export type Query = {
     manga: MangaType;
     mangas: MangaNodeList;
     mergeInfo?: Maybe<ForkMergeInfoType>;
+    mergePresets: Array<ForkMergePresetType>;
     mergePreview: ForkMergePreviewType;
     mergeSuggestions: Array<ForkDuplicateCandidateType>;
     meta: GlobalMetaType;
@@ -3386,6 +3485,12 @@ export type ReorderMergeSourcesInput = {
     sourceMangaIds: Array<Scalars['Int']['input']>;
 };
 
+export type ReorderMergedChaptersInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    entryKeys: Array<Scalars['String']['input']>;
+    groupId: Scalars['Int']['input'];
+};
+
 export type ResetSettingsInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
 };
@@ -3425,6 +3530,23 @@ export type ResumeTimeClearPayload = {
     clientMutationId?: Maybe<Scalars['String']['output']>;
     result: ForkTimeClearResultType;
     status: ForkTimeClearStatusType;
+};
+
+export type SaveMergePresetInput = {
+    chapterFilter?: InputMaybe<ForkChapterFilterInput>;
+    chapterOrder: MergeChapterOrder;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dedupeStrategy: MergeDedupeStrategy;
+    keepFirstMangaChapters: Scalars['Boolean']['input'];
+    name: Scalars['String']['input'];
+    offlineMode: MergeOfflineMode;
+    onlyMissingFromLaterSources: Scalars['Boolean']['input'];
+};
+
+export type SaveMergePresetPayload = {
+    __typename?: 'SaveMergePresetPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    preset: ForkMergePresetType;
 };
 
 export type SearchTrackerInput = {
@@ -3580,6 +3702,14 @@ export type SetMergeOffsetsInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     groupId: Scalars['Int']['input'];
     offsets: Array<ForkSourceOffsetInput>;
+};
+
+export type SetMergeOptionsInput = {
+    chapterOrder?: InputMaybe<MergeChapterOrder>;
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    dedupeStrategy?: InputMaybe<MergeDedupeStrategy>;
+    groupId: Scalars['Int']['input'];
+    onlyMissingFromLaterSources?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type SetSettingsInput = {
