@@ -227,3 +227,41 @@ export const SPLIT_SERIES = gql`
         }
     }
 `;
+
+export const SET_MERGE_OPTIONS = gql`
+    mutation SET_MERGE_OPTIONS($input: SetMergeOptionsInput!) {
+        setMergeOptions(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const REORDER_MERGED_CHAPTERS = gql`
+    mutation REORDER_MERGED_CHAPTERS($input: ReorderMergedChaptersInput!) {
+        reorderMergedChapters(input: $input) {
+            result {
+                chapterCount
+            }
+        }
+    }
+`;
+
+export const SAVE_MERGE_PRESET = gql`
+    mutation SAVE_MERGE_PRESET($input: SaveMergePresetInput!) {
+        saveMergePreset(input: $input) {
+            preset {
+                name
+            }
+        }
+    }
+`;
+
+export const DELETE_MERGE_PRESET = gql`
+    mutation DELETE_MERGE_PRESET($input: DeleteMergePresetInput!) {
+        deleteMergePreset(input: $input) {
+            deleted
+        }
+    }
+`;

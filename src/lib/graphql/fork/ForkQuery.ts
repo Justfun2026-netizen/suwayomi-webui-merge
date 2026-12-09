@@ -37,6 +37,19 @@ export const GET_MERGE_PREVIEW = gql`
             chapterCount
             excludedEntryKeys
             warnings
+            gaps {
+                afterChapterNumber
+                beforeChapterNumber
+            }
+            conflicts {
+                chapterNumber
+                keptChapterId
+                duplicateChapterIds
+            }
+            offsets {
+                sourceMangaId
+                offset
+            }
             entries {
                 entryKey
                 number
@@ -47,6 +60,24 @@ export const GET_MERGE_PREVIEW = gql`
                 fallbackSourceMangaIds
                 kind
                 needsManualChoice
+            }
+        }
+    }
+`;
+
+export const GET_MERGE_PRESETS = gql`
+    query GET_MERGE_PRESETS {
+        mergePresets {
+            name
+            dedupeStrategy
+            chapterOrder
+            offlineMode
+            keepFirstMangaChapters
+            onlyMissingFromLaterSources
+            chapterFilter {
+                downloaded
+                read
+                bookmarked
             }
         }
     }

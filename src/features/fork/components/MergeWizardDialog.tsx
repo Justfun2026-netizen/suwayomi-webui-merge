@@ -9,6 +9,7 @@
 import { useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
+import Collapse from '@mui/material/Collapse';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -30,6 +31,12 @@ import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { makeToast } from '@/base/utils/Toast.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { MangaCover, useMangaInfo } from '@/features/fork/components/MangaCovers.tsx';
+import {
+    DEFAULT_MERGE_OPTIONS,
+    MergeOptionsPanel,
+    toMergeOptionsInput,
+} from '@/features/fork/components/MergeOptionsPanel.tsx';
+import type { MergeOptionsState } from '@/features/fork/components/MergeOptionsPanel.tsx';
 import { ForkMergeMode } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { GetMergePreviewQuery } from '@/lib/graphql/generated/graphql.ts';
 
@@ -51,6 +58,21 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
     const [preview, setPreview] = useState<Preview | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [advanced, setAdvanced] = useState(false);
+    const [options, setOptions] = useState<MergeOptionsState>(DEFAULT_MERGE_OPTIONS);
+    // Offsets typed by the user; null = the server's automatic ones.
+    const [offsets, setOffsets] = useState<Record<number, string> | null>(null);
+    // The automatic offsets of the last preview; they stay editable while the preview is outdated.
+    const [autoOffsets, setAutoOffsets] = useState<{ sourceMangaId: number; offset: number }[]>([]);
+
+    const offsetsInput = () =>
+        offsets ? order.map((id) => ({ sourceMangaId: id, offset: Number(offsets[id] ?? 0) || 0 })) : undefined;
+    const requestInput = () => ({
+        sourceMangaIds: order,
+        mode: mode || undefined,
+        offsets: offsetsInput(),
+        options: toMergeOptionsInput(options),
+    });
 
     const info = useMangaInfo(order);
     const titleOf = (id: number) =>
@@ -62,6 +84,8 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
         next.splice(index + delta, 0, item);
         setOrder(next);
         setPreview(null);
+        setOffsets(null);
+        setAutoOffsets([]);
     };
 
     const runPreview = async () => {
@@ -69,9 +93,10 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
         setError(null);
         try {
             const { data } = await requestManager.getMergePreview({
-                input: { sourceMangaIds: order, mode: mode || undefined },
+                input: requestInput(),
             }).response;
             setPreview(data?.mergePreview ?? null);
+            setAutoOffsets(data?.mergePreview.offsets ?? []);
         } catch (e) {
             setError(getErrorMessage(e));
         } finally {
@@ -84,7 +109,7 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
         setError(null);
         try {
             const { data } = await requestManager.createMerge({
-                input: { sourceMangaIds: order, mode: mode || undefined, title: title.trim() || undefined },
+                input: { ...requestInput(), title: title.trim() || undefined },
             }).response;
             const result = data?.createMerge.result;
             if (!result) {
@@ -153,6 +178,8 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
                         onChange={(event) => {
                             setMode(event.target.value as ForkMergeMode | '');
                             setPreview(null);
+                            setOffsets(null);
+                            setAutoOffsets([]);
                         }}
                     >
                         <MenuItem value="">{t`Default from settings`}</MenuItem>
@@ -164,12 +191,70 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
                     />
+                    <Button
+                        size="small"
+                        onClick={() => setAdvanced((value) => !value)}
+                        sx={{ alignSelf: 'flex-start' }}
+                    >
+                        {advanced ? t`Hide advanced options` : t`Advanced options`}
+                    </Button>
+                    <Collapse in={advanced} unmountOnExit>
+                        <MergeOptionsPanel
+                            state={options}
+                            onChange={(next) => {
+                                setOptions(next);
+                                setPreview(null);
+                            }}
+                        />
+                    </Collapse>
                     {preview && (
                         <Alert severity={preview.warnings.length ? 'warning' : 'info'}>
                             {t`The merged manga will have ${preview.chapterCount} chapters.`}
                             {preview.warnings.map((warning) => (
                                 <div key={warning}>{warning}</div>
                             ))}
+                        </Alert>
+                    )}
+                    {autoOffsets.length > 0 && (
+                        <Stack spacing={1}>
+                            <Typography variant="subtitle2">{t`Chapter number offsets`}</Typography>
+                            <Typography variant="caption" color="text.secondary">
+                                {t`Each manga continues after the one before it. Change a value to place a manga differently.`}
+                            </Typography>
+                            {autoOffsets.map((entry) => (
+                                <TextField
+                                    key={entry.sourceMangaId}
+                                    size="small"
+                                    type="number"
+                                    label={titleOf(entry.sourceMangaId)}
+                                    value={offsets ? (offsets[entry.sourceMangaId] ?? '0') : String(entry.offset)}
+                                    onChange={(event) => {
+                                        setOffsets({
+                                            ...Object.fromEntries(
+                                                autoOffsets.map((o) => [o.sourceMangaId, String(o.offset)]),
+                                            ),
+                                            ...(offsets ?? {}),
+                                            [entry.sourceMangaId]: event.target.value,
+                                        });
+                                        setPreview(null);
+                                    }}
+                                />
+                            ))}
+                        </Stack>
+                    )}
+                    {preview && preview.conflicts.length > 0 && (
+                        <Alert severity="info">
+                            {t`${preview.conflicts.length} chapter numbers exist in more than one manga.`}
+                        </Alert>
+                    )}
+                    {preview && preview.gaps.length > 0 && (
+                        <Alert severity="warning">
+                            {t`Missing chapters between:`}{' '}
+                            {preview.gaps
+                                .slice(0, 8)
+                                .map((gap) => `${gap.afterChapterNumber} → ${gap.beforeChapterNumber}`)
+                                .join(', ')}
+                            {preview.gaps.length > 8 ? ' …' : ''}
                         </Alert>
                     )}
                     {preview && (

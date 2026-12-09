@@ -48,10 +48,16 @@ import type {
     CreateMergesMutationVariables,
     ClearTimeRangeMutation,
     ClearTimeRangeMutationVariables,
+    DeleteMergePresetMutation,
+    DeleteMergePresetMutationVariables,
+    GetMergePresetsQuery,
+    GetMergePresetsQueryVariables,
     GetTimeClearStatusQuery,
     GetTimeClearStatusQueryVariables,
     PauseTimeClearMutation,
     PauseTimeClearMutationVariables,
+    ReorderMergedChaptersMutation,
+    ReorderMergedChaptersMutationVariables,
     ResumeTimeClearMutation,
     ResumeTimeClearMutationVariables,
     DeleteCategoryMutation,
@@ -182,12 +188,16 @@ import type {
     RestoreBackupMutationVariables,
     RestoreFromTrashMutation,
     RestoreFromTrashMutationVariables,
+    SaveMergePresetMutation,
+    SaveMergePresetMutationVariables,
     SetMergeCoverMutation,
     SetMergeCoverMutationVariables,
     SetMergeEntryMutation,
     SetMergeEntryMutationVariables,
     SetMergeOffsetsMutation,
     SetMergeOffsetsMutationVariables,
+    SetMergeOptionsMutation,
+    SetMergeOptionsMutationVariables,
     SplitMergedChapterMutation,
     SplitMergedChapterMutationVariables,
     SplitSeriesMutation,
@@ -438,6 +448,7 @@ import {
     GET_FORK_MIGRATION_CHECK,
     GET_MERGE_INFO,
     GET_AUTO_MERGE_PLAN,
+    GET_MERGE_PRESETS,
     GET_MERGE_PREVIEW,
     GET_MERGE_SUGGESTIONS,
     GET_REINDEX_LAST_REPORT,
@@ -448,6 +459,7 @@ import {
     CONFIRM_PURGE,
     CREATE_MERGE,
     CREATE_MERGES,
+    DELETE_MERGE_PRESET,
     DOCTOR_RUN,
     IGNORE_DUPLICATE_PAIR,
     MERGE_MERGED_CHAPTERS,
@@ -456,11 +468,14 @@ import {
     REINDEX_FIX_FLAGS,
     REINDEX_SCAN,
     REMOVE_CHAPTER_PART_DEFINITION,
+    REORDER_MERGED_CHAPTERS,
     REORDER_MERGE_SOURCES,
     RESTORE_FROM_TRASH,
+    SAVE_MERGE_PRESET,
     SET_MERGE_COVER,
     SET_MERGE_ENTRY,
     SET_MERGE_OFFSETS,
+    SET_MERGE_OPTIONS,
     SPLIT_MERGED_CHAPTER,
     SPLIT_SERIES,
     UNDO_FORK_OPERATION,
@@ -2182,8 +2197,9 @@ export class RequestManager {
 
         const cachedPages = this.cache.getResponseFor<Set<number>>(CACHE_PAGES_KEY, getVariablesFor(0)) ?? new Set();
         const cachedResults = [...cachedPages]
-            .map((cachedPage) =>
-                this.cache.getResponseFor<MutationDataResult>(CACHE_RESULTS_KEY, getVariablesFor(cachedPage))!,
+            .map(
+                (cachedPage) =>
+                    this.cache.getResponseFor<MutationDataResult>(CACHE_RESULTS_KEY, getVariablesFor(cachedPage))!,
             )
             .sort((a, b) => a.size - b.size);
         const areFetchingInitialPages = !!this.cache.getResponseFor<boolean>(
@@ -4337,6 +4353,72 @@ export class RequestManager {
         const result = this.doRequest<SetMergeOffsetsMutation, SetMergeOffsetsMutationVariables>(
             GQLMethod.MUTATION,
             SET_MERGE_OFFSETS,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    public useGetMergePresets(
+        options?: QueryHookOptions<GetMergePresetsQuery, GetMergePresetsQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetMergePresetsQuery, GetMergePresetsQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_MERGE_PRESETS, {}, options);
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public saveMergePreset(
+        variables: SaveMergePresetMutationVariables,
+        options?: MutationOptions<SaveMergePresetMutation, SaveMergePresetMutationVariables>,
+    ): AbortableApolloMutationResponse<SaveMergePresetMutation> {
+        const result = this.doRequest<SaveMergePresetMutation, SaveMergePresetMutationVariables>(
+            GQLMethod.MUTATION,
+            SAVE_MERGE_PRESET,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public deleteMergePreset(
+        variables: DeleteMergePresetMutationVariables,
+        options?: MutationOptions<DeleteMergePresetMutation, DeleteMergePresetMutationVariables>,
+    ): AbortableApolloMutationResponse<DeleteMergePresetMutation> {
+        const result = this.doRequest<DeleteMergePresetMutation, DeleteMergePresetMutationVariables>(
+            GQLMethod.MUTATION,
+            DELETE_MERGE_PRESET,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public setMergeOptions(
+        variables: SetMergeOptionsMutationVariables,
+        options?: MutationOptions<SetMergeOptionsMutation, SetMergeOptionsMutationVariables>,
+    ): AbortableApolloMutationResponse<SetMergeOptionsMutation> {
+        const result = this.doRequest<SetMergeOptionsMutation, SetMergeOptionsMutationVariables>(
+            GQLMethod.MUTATION,
+            SET_MERGE_OPTIONS,
+            variables,
+            options,
+        );
+        result.response.then(() => this.graphQLClient.client.refetchQueries({ include: 'active' })).catch(() => {});
+        return result;
+    }
+
+    /** Fork: waits for the server result (R12); refetches active queries so lists never show stale state. */
+    public reorderMergedChapters(
+        variables: ReorderMergedChaptersMutationVariables,
+        options?: MutationOptions<ReorderMergedChaptersMutation, ReorderMergedChaptersMutationVariables>,
+    ): AbortableApolloMutationResponse<ReorderMergedChaptersMutation> {
+        const result = this.doRequest<ReorderMergedChaptersMutation, ReorderMergedChaptersMutationVariables>(
+            GQLMethod.MUTATION,
+            REORDER_MERGED_CHAPTERS,
             variables,
             options,
         );
