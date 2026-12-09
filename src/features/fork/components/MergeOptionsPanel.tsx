@@ -49,7 +49,9 @@ export const DEFAULT_MERGE_OPTIONS: MergeOptionsState = {
 
 const triToBoolean = (value: TriState): boolean | undefined => (value === '' ? undefined : value === 'yes');
 const booleanToTri = (value: boolean | null | undefined): TriState => {
-    if (value == null) return '';
+    if (value == null) {
+        return '';
+    }
     return value ? 'yes' : 'no';
 };
 
@@ -168,7 +170,9 @@ export const MergeOptionsPanel = ({
                             const name = event.target.value;
                             setSelectedPreset(name);
                             const preset = list.find((entry) => entry.name === name);
-                            if (preset) onChange(presetToState(preset));
+                            if (preset) {
+                                onChange(presetToState(preset));
+                            }
                         }}
                         sx={{ flex: 1 }}
                     >
