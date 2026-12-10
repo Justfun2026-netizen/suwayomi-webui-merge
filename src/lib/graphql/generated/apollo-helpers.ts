@@ -444,6 +444,15 @@ export type DownloadEdgeFieldPolicy = {
     cursor?: FieldPolicy<any> | FieldReadFunction<any>;
     node?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type DownloadMergedMangaPayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'queued'
+    | DownloadMergedMangaPayloadKeySpecifier
+)[];
+export type DownloadMergedMangaPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    queued?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type DownloadNodeListKeySpecifier = (
     | 'edges'
     | 'nodes'
@@ -1634,6 +1643,21 @@ export type MangaUpdateTypeFieldPolicy = {
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type MergeProgressTypeKeySpecifier = (
+    | 'done'
+    | 'mergedMangaId'
+    | 'message'
+    | 'stage'
+    | 'total'
+    | MergeProgressTypeKeySpecifier
+)[];
+export type MergeProgressTypeFieldPolicy = {
+    done?: FieldPolicy<any> | FieldReadFunction<any>;
+    mergedMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    message?: FieldPolicy<any> | FieldReadFunction<any>;
+    stage?: FieldPolicy<any> | FieldReadFunction<any>;
+    total?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type MetaEdgeKeySpecifier = ('cursor' | 'node' | MetaEdgeKeySpecifier)[];
 export type MetaEdgeFieldPolicy = {
     cursor?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1704,6 +1728,7 @@ export type MutationKeySpecifier = (
     | 'dequeueChapterDownload'
     | 'dequeueChapterDownloads'
     | 'doctorRun'
+    | 'downloadMergedManga'
     | 'enqueueChapterDownload'
     | 'enqueueChapterDownloads'
     | 'fetchChapterPages'
@@ -1822,6 +1847,7 @@ export type MutationFieldPolicy = {
     dequeueChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
     dequeueChapterDownloads?: FieldPolicy<any> | FieldReadFunction<any>;
     doctorRun?: FieldPolicy<any> | FieldReadFunction<any>;
+    downloadMergedManga?: FieldPolicy<any> | FieldReadFunction<any>;
     enqueueChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
     enqueueChapterDownloads?: FieldPolicy<any> | FieldReadFunction<any>;
     fetchChapterPages?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -3349,6 +3375,7 @@ export type SubscriptionKeySpecifier = (
     | 'downloadChanged'
     | 'downloadStatusChanged'
     | 'libraryUpdateStatusChanged'
+    | 'mergeProgress'
     | 'syncStatusChanged'
     | 'updateStatusChanged'
     | 'webUIUpdateStatusChange'
@@ -3358,6 +3385,7 @@ export type SubscriptionFieldPolicy = {
     downloadChanged?: FieldPolicy<any> | FieldReadFunction<any>;
     downloadStatusChanged?: FieldPolicy<any> | FieldReadFunction<any>;
     libraryUpdateStatusChanged?: FieldPolicy<any> | FieldReadFunction<any>;
+    mergeProgress?: FieldPolicy<any> | FieldReadFunction<any>;
     syncStatusChanged?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStatusChanged?: FieldPolicy<any> | FieldReadFunction<any>;
     webUIUpdateStatusChange?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -4039,6 +4067,13 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | DownloadEdgeKeySpecifier | (() => undefined | DownloadEdgeKeySpecifier);
         fields?: DownloadEdgeFieldPolicy;
     };
+    DownloadMergedMangaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | DownloadMergedMangaPayloadKeySpecifier
+            | (() => undefined | DownloadMergedMangaPayloadKeySpecifier);
+        fields?: DownloadMergedMangaPayloadFieldPolicy;
+    };
     DownloadNodeList?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | DownloadNodeListKeySpecifier | (() => undefined | DownloadNodeListKeySpecifier);
         fields?: DownloadNodeListFieldPolicy;
@@ -4452,6 +4487,10 @@ export type StrictTypedTypePolicies = {
     MangaUpdateType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MangaUpdateTypeKeySpecifier | (() => undefined | MangaUpdateTypeKeySpecifier);
         fields?: MangaUpdateTypeFieldPolicy;
+    };
+    MergeProgressType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MergeProgressTypeKeySpecifier | (() => undefined | MergeProgressTypeKeySpecifier);
+        fields?: MergeProgressTypeFieldPolicy;
     };
     MetaEdge?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MetaEdgeKeySpecifier | (() => undefined | MetaEdgeKeySpecifier);

@@ -745,6 +745,17 @@ export type DownloadEdge = Edge & {
     node: DownloadType;
 };
 
+export type DownloadMergedMangaInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    mergedMangaId: Scalars['Int']['input'];
+};
+
+export type DownloadMergedMangaPayload = {
+    __typename?: 'DownloadMergedMangaPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    queued: Scalars['Int']['output'];
+};
+
 export type DownloadNodeList = NodeList & {
     __typename?: 'DownloadNodeList';
     edges: Array<DownloadEdge>;
@@ -1362,6 +1373,7 @@ export type ForkMergeOptionsInput = {
     chapterFilter?: InputMaybe<ForkChapterFilterInput>;
     chapterOrder?: InputMaybe<MergeChapterOrder>;
     dedupeStrategy?: InputMaybe<MergeDedupeStrategy>;
+    offlineMode?: InputMaybe<MergeOfflineMode>;
     onlyMissingFromLaterSources?: InputMaybe<Scalars['Boolean']['input']>;
     unnumberedMatching?: InputMaybe<MergeUnnumberedChapterMatching>;
 };
@@ -2053,6 +2065,30 @@ export type MergePreviewInput = {
     sourceMangaIds: Array<Scalars['Int']['input']>;
 };
 
+export type MergeProgressInput = {
+    maxUpdates?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export enum MergeProgressStage {
+    CollectingChapters = 'COLLECTING_CHAPTERS',
+    Deduplicating = 'DEDUPLICATING',
+    Done = 'DONE',
+    Error = 'ERROR',
+    Inserting = 'INSERTING',
+    RemovingSourcesFromLibrary = 'REMOVING_SOURCES_FROM_LIBRARY',
+    Sorting = 'SORTING',
+    Validating = 'VALIDATING',
+}
+
+export type MergeProgressType = {
+    __typename?: 'MergeProgressType';
+    done: Scalars['Int']['output'];
+    mergedMangaId?: Maybe<Scalars['Int']['output']>;
+    message?: Maybe<Scalars['String']['output']>;
+    stage: MergeProgressStage;
+    total: Scalars['Int']['output'];
+};
+
 export type MergeSourceInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
     groupId: Scalars['Int']['input'];
@@ -2158,6 +2194,7 @@ export type Mutation = {
     dequeueChapterDownload?: Maybe<DequeueChapterDownloadPayload>;
     dequeueChapterDownloads?: Maybe<DequeueChapterDownloadsPayload>;
     doctorRun: DoctorRunPayload;
+    downloadMergedManga: DownloadMergedMangaPayload;
     enqueueChapterDownload?: Maybe<EnqueueChapterDownloadPayload>;
     enqueueChapterDownloads?: Maybe<EnqueueChapterDownloadsPayload>;
     fetchChapterPages?: Maybe<FetchChapterPagesPayload>;
@@ -2371,6 +2408,10 @@ export type MutationDequeueChapterDownloadsArgs = {
 
 export type MutationDoctorRunArgs = {
     input: DoctorRunInput;
+};
+
+export type MutationDownloadMergedMangaArgs = {
+    input: DownloadMergedMangaInput;
 };
 
 export type MutationEnqueueChapterDownloadArgs = {
@@ -4407,6 +4448,7 @@ export type Subscription = {
     downloadChanged: DownloadStatus;
     downloadStatusChanged: DownloadUpdates;
     libraryUpdateStatusChanged: UpdaterUpdates;
+    mergeProgress: MergeProgressType;
     syncStatusChanged: SyncStatus;
     /** @deprecated Replaced with updates, replace with updates(input) */
     updateStatusChanged: UpdateStatus;
@@ -4419,6 +4461,10 @@ export type SubscriptionDownloadStatusChangedArgs = {
 
 export type SubscriptionLibraryUpdateStatusChangedArgs = {
     input: LibraryUpdateStatusChangedInput;
+};
+
+export type SubscriptionMergeProgressArgs = {
+    input: MergeProgressInput;
 };
 
 export type SwitchPreference = {

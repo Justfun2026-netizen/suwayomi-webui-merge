@@ -2357,6 +2357,15 @@ export type DeleteMergePresetMutation = {
     deleteMergePreset: { __typename: 'DeleteMergePresetPayload'; deleted: boolean };
 };
 
+export type DownloadMergedMangaMutationVariables = Exact<{
+    input: Types.DownloadMergedMangaInput;
+}>;
+
+export type DownloadMergedMangaMutation = {
+    __typename: 'Mutation';
+    downloadMergedManga: { __typename: 'DownloadMergedMangaPayload'; queued: number };
+};
+
 export type GetMergeInfoQueryVariables = Exact<{
     mangaId: number;
 }>;
@@ -2679,6 +2688,22 @@ export type GetReindexLastReportQuery = {
             chapterIds: Array<number>;
         }>;
     } | null;
+};
+
+export type MergeProgressSubscriptionVariables = Exact<{
+    input: Types.MergeProgressInput;
+}>;
+
+export type MergeProgressSubscription = {
+    __typename: 'Subscription';
+    mergeProgress: {
+        __typename: 'MergeProgressType';
+        stage: Types.MergeProgressStage;
+        message: string | null;
+        done: number;
+        total: number;
+        mergedMangaId: number | null;
+    };
 };
 
 export type GetTimeClearStatusQueryVariables = Exact<{

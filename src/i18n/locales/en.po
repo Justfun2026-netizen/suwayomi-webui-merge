@@ -2038,6 +2038,10 @@ msgstr "Download ahead"
 msgid "Download ahead ({count})"
 msgstr "Download ahead ({count})"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Download all"
+msgstr "Download all"
+
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Download badges"
 msgstr "Download badges"
@@ -2045,6 +2049,10 @@ msgstr "Download badges"
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Download location"
 msgstr "Download location"
+
+#: src/features/fork/components/MergeOptionsPanel.tsx
+msgid "Download merged manga for offline reading"
+msgstr "Download merged manga for offline reading"
 
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Download mirror chapters once"
@@ -3817,6 +3825,10 @@ msgstr "OEL"
 msgid "Off"
 msgstr "Off"
 
+#: src/features/fork/components/MergeOptionsPanel.tsx
+msgid "Offline behavior"
+msgstr "Offline behavior"
+
 #: src/features/settings/components/ForkToolsSettings.tsx
 msgid "Offline merge behavior"
 msgstr "Offline merge behavior"
@@ -3872,6 +3884,10 @@ msgstr "Oneshot"
 #: src/features/manga/Manga.constants.ts
 msgid "Ongoing"
 msgstr "Ongoing"
+
+#: src/features/fork/components/MergeOptionsPanel.tsx
+msgid "Online only"
+msgstr "Online only"
 
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Only add missing chapters from later manga"
@@ -4203,6 +4219,11 @@ msgstr "px"
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 msgid "Queued"
 msgstr "Queued"
+
+#. placeholder {0}: result?.downloadMergedManga.queued ?? 0
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Queued {0} chapters for download."
+msgstr "Queued {0} chapters for download."
 
 #: src/features/reader/overlay/navigation/mobile/ReaderBottomBarMobile.tsx
 msgid "Quick settings"
@@ -5853,6 +5874,10 @@ msgstr "Use a custom WebUI.\n"
 #: src/features/settings/Settings.constants.ts
 msgid "Use existing downloads"
 msgstr "Use existing downloads"
+
+#: src/features/fork/components/MergeOptionsPanel.tsx
+msgid "Use existing downloads, fetch missing online"
+msgstr "Use existing downloads, fetch missing online"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Use SOCKS proxy"
