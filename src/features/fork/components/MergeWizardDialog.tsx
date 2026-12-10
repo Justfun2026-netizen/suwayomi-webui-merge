@@ -31,6 +31,7 @@ import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { makeToast } from '@/base/utils/Toast.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { MangaCover, useMangaInfo } from '@/features/fork/components/MangaCovers.tsx';
+import { MergeProgressOverlay } from '@/features/fork/components/MergeProgressOverlay.tsx';
 import {
     DEFAULT_MERGE_OPTIONS,
     MergeOptionsPanel,
@@ -58,6 +59,7 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
     const [preview, setPreview] = useState<Preview | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [creating, setCreating] = useState(false);
     const [advanced, setAdvanced] = useState(false);
     const [options, setOptions] = useState<MergeOptionsState>(DEFAULT_MERGE_OPTIONS);
     // Offsets typed by the user; null = the server's automatic ones.
@@ -106,6 +108,7 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
 
     const create = async () => {
         setBusy(true);
+        setCreating(true);
         setError(null);
         try {
             const { data } = await requestManager.createMerge({
@@ -121,6 +124,7 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
             setError(getErrorMessage(e));
         } finally {
             setBusy(false);
+            setCreating(false);
         }
     };
 
@@ -273,6 +277,7 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
                             ))}
                         </List>
                     )}
+                    <MergeProgressOverlay active={creating} />
                     {error && <Alert severity="error">{error}</Alert>}
                 </Stack>
             </DialogContent>

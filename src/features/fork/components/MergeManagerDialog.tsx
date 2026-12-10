@@ -72,6 +72,14 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
         }
     };
 
+    /** Queues the real chapters behind the merge for download, once each. */
+    const downloadAll = () =>
+        run(async () => {
+            const { data: result } = await requestManager.downloadMergedManga({ input: { mergedMangaId: mangaId } })
+                .response;
+            makeToast(t`Queued ${result?.downloadMergedManga.queued ?? 0} chapters for download.`, 'success');
+        });
+
     /** Step 1: dry run. The server answers with the exact effect, nothing changes yet. */
     const previewAction = (action: ForkLifecycleAction, sourceMangaId?: number) =>
         run(async () => {
@@ -332,6 +340,9 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                         )}
                         <Button onClick={refresh} disabled={busy}>
                             {t`Update sources`}
+                        </Button>
+                        <Button onClick={downloadAll} disabled={busy}>
+                            {t`Download all`}
                         </Button>
                         <Button onClick={() => previewAction(ForkLifecycleAction.SoftRemove)} disabled={busy}>
                             {t`Move to trash`}

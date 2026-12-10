@@ -25,6 +25,7 @@ import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { GET_MANGAS_LIBRARY } from '@/lib/graphql/manga/MangaQuery.ts';
 import { MangaCover, useMangaInfo } from '@/features/fork/components/MangaCovers.tsx';
+import { MergeProgressOverlay } from '@/features/fork/components/MergeProgressOverlay.tsx';
 import type {
     GetDuplicateCandidatesQuery,
     GetMangasLibraryQuery,
@@ -52,6 +53,7 @@ export const BatchMergePanel = () => {
     const [previews, setPreviews] = useState<Record<string, Preview>>({});
     const [previewErrors, setPreviewErrors] = useState<Record<string, string>>({});
     const [busy, setBusy] = useState(false);
+    const [creating, setCreating] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [confirming, setConfirming] = useState(false);
     const [outcomes, setOutcomes] = useState<Array<{ match: Match; outcome: BatchOutcome }>>([]);
@@ -237,6 +239,7 @@ export const BatchMergePanel = () => {
 
     const createSelected = async () => {
         setBusy(true);
+        setCreating(true);
         setError(null);
         setConfirming(false);
         try {
@@ -264,6 +267,7 @@ export const BatchMergePanel = () => {
             setError(getErrorMessage(e));
         } finally {
             setBusy(false);
+            setCreating(false);
         }
     };
 
@@ -482,6 +486,7 @@ export const BatchMergePanel = () => {
                     ))}
                 </Stack>
             )}
+            <MergeProgressOverlay active={creating} />
             {error && <Alert severity="error">{error}</Alert>}
         </Stack>
     );

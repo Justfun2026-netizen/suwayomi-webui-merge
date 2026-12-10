@@ -33,6 +33,7 @@ export type MergeOptionsState = {
     dedupe: MergeDedupeStrategy | '';
     order: MergeChapterOrder | '';
     onlyMissing: boolean;
+    offline: MergeOfflineMode | '';
     downloaded: TriState;
     read: TriState;
     bookmarked: TriState;
@@ -42,6 +43,7 @@ export const DEFAULT_MERGE_OPTIONS: MergeOptionsState = {
     dedupe: '',
     order: '',
     onlyMissing: false,
+    offline: '',
     downloaded: '',
     read: '',
     bookmarked: '',
@@ -63,13 +65,14 @@ export const toMergeOptionsInput = (state: MergeOptionsState): ForkMergeOptionsI
         bookmarked: triToBoolean(state.bookmarked),
     };
     const hasFilter = Object.values(filter).some((value) => value !== undefined);
-    if (!state.dedupe && !state.order && !state.onlyMissing && !hasFilter) {
+    if (!state.dedupe && !state.order && !state.onlyMissing && !state.offline && !hasFilter) {
         return undefined;
     }
     return {
         dedupeStrategy: state.dedupe || undefined,
         chapterOrder: state.order || undefined,
         onlyMissingFromLaterSources: state.onlyMissing || undefined,
+        offlineMode: state.offline || undefined,
         chapterFilter: hasFilter ? filter : undefined,
     };
 };
@@ -80,6 +83,7 @@ const presetToState = (preset: Preset): MergeOptionsState => ({
     dedupe: preset.keepFirstMangaChapters ? MergeDedupeStrategy.KeepFirstManga : preset.dedupeStrategy,
     order: preset.chapterOrder,
     onlyMissing: preset.onlyMissingFromLaterSources,
+    offline: preset.offlineMode,
     downloaded: booleanToTri(preset.chapterFilter?.downloaded),
     read: booleanToTri(preset.chapterFilter?.read),
     bookmarked: booleanToTri(preset.chapterFilter?.bookmarked),
@@ -134,7 +138,7 @@ export const MergeOptionsPanel = ({
                     name: presetName,
                     dedupeStrategy: state.dedupe || MergeDedupeStrategy.PreferredSource,
                     chapterOrder: state.order || MergeChapterOrder.InterleaveByChapterNumber,
-                    offlineMode: MergeOfflineMode.UseExisting,
+                    offlineMode: state.offline || MergeOfflineMode.UseExisting,
                     keepFirstMangaChapters: state.dedupe === MergeDedupeStrategy.KeepFirstManga,
                     onlyMissingFromLaterSources: state.onlyMissing,
                     chapterFilter: toMergeOptionsInput(state)?.chapterFilter,
@@ -219,6 +223,20 @@ export const MergeOptionsPanel = ({
                 <MenuItem value={MergeChapterOrder.UploadDate}>{t`By upload date`}</MenuItem>
                 <MenuItem value={MergeChapterOrder.FetchedAt}>{t`By fetch time`}</MenuItem>
                 <MenuItem value={MergeChapterOrder.NameNatural}>{t`By name`}</MenuItem>
+            </TextField>
+            <TextField
+                select
+                size="small"
+                label={t`Offline behavior`}
+                value={state.offline}
+                onChange={(event) => set({ offline: event.target.value as MergeOfflineMode | '' })}
+            >
+                <MenuItem value="">{t`Default from settings`}</MenuItem>
+                <MenuItem
+                    value={MergeOfflineMode.UseExisting}
+                >{t`Use existing downloads, fetch missing online`}</MenuItem>
+                <MenuItem value={MergeOfflineMode.Materialize}>{t`Download merged manga for offline reading`}</MenuItem>
+                <MenuItem value={MergeOfflineMode.OnlineOnly}>{t`Online only`}</MenuItem>
             </TextField>
             <FormControlLabel
                 control={

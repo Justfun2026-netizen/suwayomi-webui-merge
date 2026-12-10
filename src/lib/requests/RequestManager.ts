@@ -268,6 +268,10 @@ import type {
     UpdateSourceMetadataMutationVariables,
     UpdateSourcePreferencesMutation,
     UpdateSourcePreferencesMutationVariables,
+    DownloadMergedMangaMutation,
+    DownloadMergedMangaMutationVariables,
+    MergeProgressSubscription,
+    MergeProgressSubscriptionVariables,
     RefreshLocalLibraryMutation,
     RefreshLocalLibraryMutationVariables,
     UpdateWebuiMutation,
@@ -442,6 +446,7 @@ import { assertIsDefined } from '@/base/Asserts.ts';
 import { GET_EXTENSION_STORE, GET_EXTENSION_STORES } from '@/lib/graphql/extension/store/ExtensionStoreQuery.ts';
 import { SYNC_SUBSCRIPTION } from '@/lib/graphql/sync/SyncSubscription.ts';
 import { START_SYNC } from '@/lib/graphql/sync/SyncMutation.ts';
+import { MERGE_PROGRESS_SUBSCRIPTION } from '@/lib/graphql/fork/ForkSubscription.ts';
 import { GET_SYNC_STATUS } from '@/lib/graphql/sync/SyncQuery.ts';
 import { WEBVIEW_CLEAR_CACHE_COOKIES } from '@/lib/graphql/web-view/WebViewMutation.ts';
 import {
@@ -464,6 +469,7 @@ import {
     CREATE_MERGES,
     DELETE_MERGE_PRESET,
     DOCTOR_RUN,
+    DOWNLOAD_MERGED_MANGA,
     IGNORE_DUPLICATE_PAIR,
     MERGE_MERGED_CHAPTERS,
     PREVIEW_PURGE,
@@ -4083,6 +4089,24 @@ export class RequestManager {
         options?: SubscriptionHookOptions<SyncSubscription, SyncSubscriptionVariables>,
     ): useSubscription.Result<SyncSubscription> {
         return this.doRequest(GQLMethod.USE_SUBSCRIPTION, SYNC_SUBSCRIPTION, undefined, options);
+    }
+
+    public useMergeProgress(
+        options?: SubscriptionHookOptions<MergeProgressSubscription, MergeProgressSubscriptionVariables>,
+    ): useSubscription.Result<MergeProgressSubscription> {
+        return this.doRequest(
+            GQLMethod.USE_SUBSCRIPTION,
+            MERGE_PROGRESS_SUBSCRIPTION,
+            { input: { maxUpdates: 100 } },
+            options,
+        );
+    }
+
+    public downloadMergedManga(
+        variables: DownloadMergedMangaMutationVariables,
+        options?: MutationOptions<DownloadMergedMangaMutation, DownloadMergedMangaMutationVariables>,
+    ): AbortableApolloMutationResponse<DownloadMergedMangaMutation> {
+        return this.doRequest(GQLMethod.MUTATION, DOWNLOAD_MERGED_MANGA, variables, options);
     }
 
     public useKoSyncStatus(

@@ -265,3 +265,11 @@ export const DELETE_MERGE_PRESET = gql`
         }
     }
 `;
+
+export const DOWNLOAD_MERGED_MANGA = gql`
+    mutation DOWNLOAD_MERGED_MANGA($input: DownloadMergedMangaInput!) {
+        downloadMergedManga(input: $input) {
+            queued
+        }
+    }
+`;
