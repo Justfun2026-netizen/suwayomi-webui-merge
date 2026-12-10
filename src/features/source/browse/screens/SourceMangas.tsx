@@ -464,7 +464,11 @@ export function SourceMangas() {
                             aria-label={t`Refresh the Local library`}
                             color="inherit"
                         >
-                            {isRefreshingLocalLibrary ? <CircularProgress size={24} color="inherit" /> : <RefreshIcon />}
+                            {isRefreshingLocalLibrary ? (
+                                <CircularProgress size={24} color="inherit" />
+                            ) : (
+                                <RefreshIcon />
+                            )}
                         </IconButton>
                     </span>
                 </CustomTooltip>

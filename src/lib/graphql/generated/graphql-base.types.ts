@@ -2182,6 +2182,7 @@ export type Mutation = {
     pullKoSyncProgress?: Maybe<PullKoSyncProgressPayload>;
     pushKoSyncProgress?: Maybe<PushKoSyncProgressPayload>;
     refreshDuplicateSignatures: ForkCountPayload;
+    refreshLocalLibrary: RefreshLocalLibraryPayload;
     refreshMergedManga: RefreshMergedMangaPayload;
     refreshToken: RefreshTokenPayload;
     reindexAdopt: ReindexAdoptPayload;
@@ -2458,6 +2459,10 @@ export type MutationPushKoSyncProgressArgs = {
 
 export type MutationRefreshDuplicateSignaturesArgs = {
     input: ForkClientMutationInput;
+};
+
+export type MutationRefreshLocalLibraryArgs = {
+    input: RefreshLocalLibraryInput;
 };
 
 export type MutationRefreshMergedMangaArgs = {
@@ -3378,6 +3383,23 @@ export type QueryTrackersArgs = {
 
 export type QueryValidateBackupArgs = {
     input: ValidateBackupInput;
+};
+
+export type RefreshLocalLibraryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type RefreshLocalLibraryPayload = {
+    __typename?: 'RefreshLocalLibraryPayload';
+    chaptersUpdated: Scalars['Int']['output'];
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    comicInfoKept: Scalars['Int']['output'];
+    comicInfoRebuilt: Scalars['Int']['output'];
+    failed: Scalars['Int']['output'];
+    failureSamples: Array<Scalars['String']['output']>;
+    foldersConverted: Scalars['Int']['output'];
+    foldersScanned: Scalars['Int']['output'];
+    mangaUpdated: Scalars['Int']['output'];
 };
 
 export type RefreshMergedMangaInput = {

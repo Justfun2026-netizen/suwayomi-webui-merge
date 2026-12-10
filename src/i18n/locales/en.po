@@ -2390,6 +2390,10 @@ msgstr "Failed to connect to KOReader Sync server."
 msgid "Failed to disconnect from KOReader Sync server."
 msgstr "Failed to disconnect from KOReader Sync server."
 
+#: src/features/source/browse/screens/SourceMangas.tsx
+msgid "Failed to refresh the Local library"
+msgstr "Failed to refresh the Local library"
+
 #: src/features/backup/screens/Backup.tsx
 #: src/features/browse/extensions/Extensions.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
@@ -4287,6 +4291,10 @@ msgstr "Refresh matches"
 #: src/features/fork/components/BatchMergePanel.tsx
 msgid "Refresh preview"
 msgstr "Refresh preview"
+
+#: src/features/source/browse/screens/SourceMangas.tsx
+msgid "Refresh the Local library"
+msgstr "Refresh the Local library"
 
 #: src/features/fork/screens/ForkTools.tsx
 msgid "Reindex downloads"

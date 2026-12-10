@@ -4951,6 +4951,24 @@ export type GetMigrationSourceMangasFetchMutation = {
     } | null;
 };
 
+export type RefreshLocalLibraryMutationVariables = Exact<{
+    input: Types.RefreshLocalLibraryInput;
+}>;
+
+export type RefreshLocalLibraryMutation = {
+    __typename: 'Mutation';
+    refreshLocalLibrary: {
+        __typename: 'RefreshLocalLibraryPayload';
+        foldersScanned: number;
+        foldersConverted: number;
+        comicInfoRebuilt: number;
+        comicInfoKept: number;
+        mangaUpdated: number;
+        chaptersUpdated: number;
+        failed: number;
+    };
+};
+
 export type UpdateSourcePreferencesMutationVariables = Exact<{
     input: Types.UpdateSourcePreferenceInput;
 }>;

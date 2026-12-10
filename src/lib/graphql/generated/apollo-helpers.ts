@@ -1726,6 +1726,7 @@ export type MutationKeySpecifier = (
     | 'pullKoSyncProgress'
     | 'pushKoSyncProgress'
     | 'refreshDuplicateSignatures'
+    | 'refreshLocalLibrary'
     | 'refreshMergedManga'
     | 'refreshToken'
     | 'reindexAdopt'
@@ -1843,6 +1844,7 @@ export type MutationFieldPolicy = {
     pullKoSyncProgress?: FieldPolicy<any> | FieldReadFunction<any>;
     pushKoSyncProgress?: FieldPolicy<any> | FieldReadFunction<any>;
     refreshDuplicateSignatures?: FieldPolicy<any> | FieldReadFunction<any>;
+    refreshLocalLibrary?: FieldPolicy<any> | FieldReadFunction<any>;
     refreshMergedManga?: FieldPolicy<any> | FieldReadFunction<any>;
     refreshToken?: FieldPolicy<any> | FieldReadFunction<any>;
     reindexAdopt?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2376,6 +2378,29 @@ export type QueryFieldPolicy = {
     trashMangas?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     validateBackup?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type RefreshLocalLibraryPayloadKeySpecifier = (
+    | 'chaptersUpdated'
+    | 'clientMutationId'
+    | 'comicInfoKept'
+    | 'comicInfoRebuilt'
+    | 'failed'
+    | 'failureSamples'
+    | 'foldersConverted'
+    | 'foldersScanned'
+    | 'mangaUpdated'
+    | RefreshLocalLibraryPayloadKeySpecifier
+)[];
+export type RefreshLocalLibraryPayloadFieldPolicy = {
+    chaptersUpdated?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    comicInfoKept?: FieldPolicy<any> | FieldReadFunction<any>;
+    comicInfoRebuilt?: FieldPolicy<any> | FieldReadFunction<any>;
+    failed?: FieldPolicy<any> | FieldReadFunction<any>;
+    failureSamples?: FieldPolicy<any> | FieldReadFunction<any>;
+    foldersConverted?: FieldPolicy<any> | FieldReadFunction<any>;
+    foldersScanned?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaUpdated?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type RefreshMergedMangaPayloadKeySpecifier = (
     | 'clientMutationId'
@@ -4492,6 +4517,13 @@ export type StrictTypedTypePolicies = {
     Query?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | QueryKeySpecifier | (() => undefined | QueryKeySpecifier);
         fields?: QueryFieldPolicy;
+    };
+    RefreshLocalLibraryPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | RefreshLocalLibraryPayloadKeySpecifier
+            | (() => undefined | RefreshLocalLibraryPayloadKeySpecifier);
+        fields?: RefreshLocalLibraryPayloadFieldPolicy;
     };
     RefreshMergedMangaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
