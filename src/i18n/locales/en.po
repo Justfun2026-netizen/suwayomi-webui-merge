@@ -656,6 +656,10 @@ msgstr "Appearance"
 msgid "Apply flag fixes"
 msgstr "Apply flag fixes"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
+msgid "Apply options"
+msgstr "Apply options"
+
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Apply safe area padding"
 msgstr "Apply safe area padding"
@@ -936,6 +940,7 @@ msgid "Bundled"
 msgstr "Bundled"
 
 #: src/features/chapter/Chapter.constants.ts
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "By chapter number"
 msgstr "By chapter number"
@@ -944,6 +949,7 @@ msgstr "By chapter number"
 msgid "By date fetched"
 msgstr "By date fetched"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "By fetch time"
 msgstr "By fetch time"
@@ -952,6 +958,7 @@ msgstr "By fetch time"
 msgid "By manga count"
 msgstr "By manga count"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "By name"
 msgstr "By name"
@@ -965,6 +972,7 @@ msgid "By source name"
 msgstr "By source name"
 
 #: src/features/chapter/Chapter.constants.ts
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "By upload date"
 msgstr "By upload date"
@@ -1115,6 +1123,7 @@ msgstr "Chapter number offsets"
 msgid "Chapter offset"
 msgstr "Chapter offset"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Chapter order"
 msgstr "Chapter order"
@@ -1211,6 +1220,7 @@ msgstr "Choose how often consistency checks should run automatically. Off keeps 
 msgid "Choose how the merge planner matches chapters without numbers."
 msgstr "Choose how the merge planner matches chapters without numbers."
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Choose per chapter"
@@ -2113,6 +2123,7 @@ msgstr "Dune"
 msgid "Duplicate chapter strategy"
 msgstr "Duplicate chapter strategy"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Duplicate chapters"
@@ -2944,11 +2955,13 @@ msgstr "JWT audience claim"
 msgid "JWT refresh token expiry"
 msgstr "JWT refresh token expiry"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Keep all chapters"
 msgstr "Keep all chapters"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Keep all chapters of the first manga"
@@ -2957,6 +2970,10 @@ msgstr "Keep all chapters of the first manga"
 #: src/features/settings/Settings.constants.ts
 msgid "Keep all unnumbered chapters"
 msgstr "Keep all unnumbered chapters"
+
+#: src/features/fork/components/MergeOptionsEditor.tsx
+msgid "Keep as it is"
+msgstr "Keep as it is"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Keep bookmarks from both chapters"
@@ -3002,14 +3019,17 @@ msgstr "Keep screen on"
 msgid "Keep soft-removed fork items in trash so they can be restored."
 msgstr "Keep soft-removed fork items in trash so they can be restored."
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Keep the chapter with the most pages"
 msgstr "Keep the chapter with the most pages"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Keep the newest upload"
 msgstr "Keep the newest upload"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Keep the preferred source's chapter"
 msgstr "Keep the preferred source's chapter"
@@ -3430,6 +3450,14 @@ msgstr "Merge mode"
 msgid "Merge numbered parts of one source"
 msgstr "Merge numbered parts of one source"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
+msgid "Merge options"
+msgstr "Merge options"
+
+#: src/features/fork/components/MergeOptionsEditor.tsx
+msgid "Merge options changed."
+msgstr "Merge options changed."
+
 #: src/features/fork/components/MergedChapterToolsDialog.tsx
 msgid "Merge or split chapters"
 msgstr "Merge or split chapters"
@@ -3693,6 +3721,7 @@ msgstr "Next page"
 msgid "Next:"
 msgstr "Next:"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "No"
 msgstr "No"
@@ -3881,6 +3910,7 @@ msgstr "Offsets saved."
 msgid "Ok"
 msgstr "Ok"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "One manga after the other"
 msgstr "One manga after the other"
@@ -3897,6 +3927,7 @@ msgstr "Ongoing"
 msgid "Online only"
 msgstr "Online only"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Only add missing chapters from later manga"
 msgstr "Only add missing chapters from later manga"
@@ -6060,6 +6091,7 @@ msgstr "With \"Completed\" status"
 msgid "With unread chapter(s)"
 msgstr "With unread chapter(s)"
 
+#: src/features/fork/components/MergeOptionsEditor.tsx
 #: src/features/fork/components/MergeOptionsPanel.tsx
 msgid "Yes"
 msgstr "Yes"
