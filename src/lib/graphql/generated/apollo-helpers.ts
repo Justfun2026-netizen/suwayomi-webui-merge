@@ -1643,6 +1643,45 @@ export type MangaUpdateTypeFieldPolicy = {
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type MergeHealthIssueTypeKeySpecifier = (
+    | 'chapterId'
+    | 'code'
+    | 'mangaId'
+    | 'message'
+    | 'repairable'
+    | 'severity'
+    | 'sourceChapterId'
+    | 'sourceMangaId'
+    | MergeHealthIssueTypeKeySpecifier
+)[];
+export type MergeHealthIssueTypeFieldPolicy = {
+    chapterId?: FieldPolicy<any> | FieldReadFunction<any>;
+    code?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    message?: FieldPolicy<any> | FieldReadFunction<any>;
+    repairable?: FieldPolicy<any> | FieldReadFunction<any>;
+    severity?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceChapterId?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type MergeHealthPayloadKeySpecifier = ('clientMutationId' | 'result' | MergeHealthPayloadKeySpecifier)[];
+export type MergeHealthPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    result?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type MergeHealthResultTypeKeySpecifier = (
+    | 'issues'
+    | 'mergedMangaId'
+    | 'ok'
+    | 'repaired'
+    | MergeHealthResultTypeKeySpecifier
+)[];
+export type MergeHealthResultTypeFieldPolicy = {
+    issues?: FieldPolicy<any> | FieldReadFunction<any>;
+    mergedMangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    ok?: FieldPolicy<any> | FieldReadFunction<any>;
+    repaired?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type MergeProgressTypeKeySpecifier = (
     | 'done'
     | 'mergedMangaId'
@@ -1745,6 +1784,7 @@ export type MutationKeySpecifier = (
     | 'loginTrackerOAuth'
     | 'logoutKoSyncAccount'
     | 'logoutTracker'
+    | 'mergeHealth'
     | 'mergeMergedChapters'
     | 'pauseTimeClear'
     | 'previewPurge'
@@ -1864,6 +1904,7 @@ export type MutationFieldPolicy = {
     loginTrackerOAuth?: FieldPolicy<any> | FieldReadFunction<any>;
     logoutKoSyncAccount?: FieldPolicy<any> | FieldReadFunction<any>;
     logoutTracker?: FieldPolicy<any> | FieldReadFunction<any>;
+    mergeHealth?: FieldPolicy<any> | FieldReadFunction<any>;
     mergeMergedChapters?: FieldPolicy<any> | FieldReadFunction<any>;
     pauseTimeClear?: FieldPolicy<any> | FieldReadFunction<any>;
     previewPurge?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -4487,6 +4528,18 @@ export type StrictTypedTypePolicies = {
     MangaUpdateType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MangaUpdateTypeKeySpecifier | (() => undefined | MangaUpdateTypeKeySpecifier);
         fields?: MangaUpdateTypeFieldPolicy;
+    };
+    MergeHealthIssueType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MergeHealthIssueTypeKeySpecifier | (() => undefined | MergeHealthIssueTypeKeySpecifier);
+        fields?: MergeHealthIssueTypeFieldPolicy;
+    };
+    MergeHealthPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MergeHealthPayloadKeySpecifier | (() => undefined | MergeHealthPayloadKeySpecifier);
+        fields?: MergeHealthPayloadFieldPolicy;
+    };
+    MergeHealthResultType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MergeHealthResultTypeKeySpecifier | (() => undefined | MergeHealthResultTypeKeySpecifier);
+        fields?: MergeHealthResultTypeFieldPolicy;
     };
     MergeProgressType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MergeProgressTypeKeySpecifier | (() => undefined | MergeProgressTypeKeySpecifier);

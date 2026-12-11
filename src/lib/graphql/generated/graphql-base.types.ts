@@ -2047,6 +2047,38 @@ export enum MergeDefaultMode {
     Sequence = 'SEQUENCE',
 }
 
+export type MergeHealthInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    mergedMangaId: Scalars['Int']['input'];
+    repair?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type MergeHealthIssueType = {
+    __typename?: 'MergeHealthIssueType';
+    chapterId?: Maybe<Scalars['Int']['output']>;
+    code: Scalars['String']['output'];
+    mangaId: Scalars['Int']['output'];
+    message: Scalars['String']['output'];
+    repairable: Scalars['Boolean']['output'];
+    severity: Scalars['String']['output'];
+    sourceChapterId?: Maybe<Scalars['Int']['output']>;
+    sourceMangaId?: Maybe<Scalars['Int']['output']>;
+};
+
+export type MergeHealthPayload = {
+    __typename?: 'MergeHealthPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    result: MergeHealthResultType;
+};
+
+export type MergeHealthResultType = {
+    __typename?: 'MergeHealthResultType';
+    issues: Array<MergeHealthIssueType>;
+    mergedMangaId: Scalars['Int']['output'];
+    ok: Scalars['Boolean']['output'];
+    repaired: Scalars['Int']['output'];
+};
+
 export enum MergeOfflineMode {
     Materialize = 'MATERIALIZE',
     OnlineOnly = 'ONLINE_ONLY',
@@ -2213,6 +2245,7 @@ export type Mutation = {
     loginTrackerOAuth: LoginTrackerOAuthPayload;
     logoutKoSyncAccount: LogoutKoSyncAccountPayload;
     logoutTracker: LogoutTrackerPayload;
+    mergeHealth: MergeHealthPayload;
     mergeMergedChapters: ForkReconcilePayload;
     pauseTimeClear: PauseTimeClearPayload;
     previewPurge: PreviewPurgePayload;
@@ -2476,6 +2509,10 @@ export type MutationLogoutKoSyncAccountArgs = {
 
 export type MutationLogoutTrackerArgs = {
     input: LogoutTrackerInput;
+};
+
+export type MutationMergeHealthArgs = {
+    input: MergeHealthInput;
 };
 
 export type MutationMergeMergedChaptersArgs = {

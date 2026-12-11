@@ -85,13 +85,13 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
         run(async () => {
             const { data: result } = await requestManager.mergeHealth({ input: { mergedMangaId: mangaId, repair } })
                 .response;
-            const health = result?.mergeHealth.result;
-            setHealth(health ?? null);
-            if (health) {
+            const report = result?.mergeHealth.result;
+            setHealth(report ?? null);
+            if (report) {
                 makeToast(
-                    health.ok ? t`The merge is healthy.` : t`The merge has problems.`,
-                    health.ok ? 'success' : 'warning',
-                    repair ? t`Repaired ${health.repaired} item(s).` : undefined,
+                    report.ok ? t`The merge is healthy.` : t`The merge has problems.`,
+                    report.ok ? 'success' : 'warning',
+                    repair ? t`Repaired ${report.repaired} item(s).` : undefined,
                 );
             }
         });

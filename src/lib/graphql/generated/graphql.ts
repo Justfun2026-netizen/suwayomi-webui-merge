@@ -2366,6 +2366,33 @@ export type DownloadMergedMangaMutation = {
     downloadMergedManga: { __typename: 'DownloadMergedMangaPayload'; queued: number };
 };
 
+export type MergeHealthMutationVariables = Exact<{
+    input: Types.MergeHealthInput;
+}>;
+
+export type MergeHealthMutation = {
+    __typename: 'Mutation';
+    mergeHealth: {
+        __typename: 'MergeHealthPayload';
+        result: {
+            __typename: 'MergeHealthResultType';
+            mergedMangaId: number;
+            ok: boolean;
+            repaired: number;
+            issues: Array<{
+                __typename: 'MergeHealthIssueType';
+                severity: string;
+                code: string;
+                message: string;
+                chapterId: number | null;
+                sourceMangaId: number | null;
+                sourceChapterId: number | null;
+                repairable: boolean;
+            }>;
+        };
+    };
+};
+
 export type GetMergeInfoQueryVariables = Exact<{
     mangaId: number;
 }>;

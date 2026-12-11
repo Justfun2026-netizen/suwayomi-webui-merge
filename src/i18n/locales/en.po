@@ -973,6 +973,10 @@ msgstr "By upload date"
 msgid "Call timeout"
 msgstr "Call timeout"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "can be repaired"
+msgstr "can be repaired"
+
 #: src/features/migration/MangaMigration.ts
 msgid "Can't migrate an entry to itself"
 msgstr "Can't migrate an entry to itself"
@@ -2669,6 +2673,10 @@ msgstr "Headers"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Headers ({0})"
 msgstr "Headers ({0})"
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Health check"
+msgstr "Health check"
 
 #: src/features/manga/Manga.constants.ts
 #: src/features/tracker/Tracker.constants.ts
@@ -4383,6 +4391,10 @@ msgstr "Removed from library: {0}"
 msgid "Removed non library manga from categories"
 msgstr "Removed non library manga from categories"
 
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Repair"
+msgstr "Repair"
+
 #: src/features/fork/components/ForkPanels.tsx
 msgid "Repair repairable issues"
 msgstr "Repair repairable issues"
@@ -4391,6 +4403,11 @@ msgstr "Repair repairable issues"
 #: src/features/fork/components/ForkPanels.tsx
 msgid "Repaired {0} issue(s)."
 msgstr "Repaired {0} issue(s)."
+
+#. placeholder {0}: health.repaired
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "Repaired {0} item(s)."
+msgstr "Repaired {0} item(s)."
 
 #: src/features/fork/components/ForkPanels.tsx
 msgid "Report only (nothing changed)."
@@ -5389,6 +5406,14 @@ msgstr "The login will be handled by the client."
 #: src/features/settings/Settings.constants.ts
 msgid "The login will be handled by the server."
 msgstr "The login will be handled by the server."
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "The merge has problems."
+msgstr "The merge has problems."
+
+#: src/features/fork/components/MergeManagerDialog.tsx
+msgid "The merge is healthy."
+msgstr "The merge is healthy."
 
 #. placeholder {0}: preview.chapterCount
 #: src/features/fork/components/MergeWizardDialog.tsx
