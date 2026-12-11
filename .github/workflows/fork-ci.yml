@@ -60,6 +60,14 @@ jobs:
             echo "No schema/schema.json committed; skipping codegen drift check."
           fi
 
+      - name: Language catalog check (src/i18n/locales/en.po must be up to date)
+        run: |
+          pnpm i18n:extract
+          if ! git diff --exit-code -- src/i18n/locales/en.po; then
+            echo "::error::en.po is out of date. Run 'pnpm i18n:extract' and commit src/i18n/locales/en.po."
+            exit 1
+          fi
+
       - name: Upload regenerated GraphQL files when drift is found
         if: ${{ failure() && steps.codegen-drift.outcome == 'failure' }}
         uses: actions/upload-artifact@v4
