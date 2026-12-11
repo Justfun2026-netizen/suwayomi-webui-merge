@@ -273,3 +273,24 @@ export const DOWNLOAD_MERGED_MANGA = gql`
         }
     }
 `;
+
+export const MERGE_HEALTH = gql`
+    mutation MERGE_HEALTH($input: MergeHealthInput!) {
+        mergeHealth(input: $input) {
+            result {
+                mergedMangaId
+                ok
+                repaired
+                issues {
+                    severity
+                    code
+                    message
+                    chapterId
+                    sourceMangaId
+                    sourceChapterId
+                    repairable
+                }
+            }
+        }
+    }
+`;

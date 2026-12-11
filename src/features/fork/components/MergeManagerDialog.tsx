@@ -36,7 +36,7 @@ import {
     ForkMergeMode,
     ForkProgressSyncStatus,
 } from '@/lib/graphql/generated/graphql-base.types.ts';
-import type { ApplyLifecycleActionMutation } from '@/lib/graphql/generated/graphql.ts';
+import type { ApplyLifecycleActionMutation, MergeHealthMutation } from '@/lib/graphql/generated/graphql.ts';
 import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
 import { MergedChapterToolsDialog } from '@/features/fork/components/MergedChapterToolsDialog.tsx';
 import { MangaCover } from '@/features/fork/components/MangaCovers.tsx';
@@ -48,12 +48,20 @@ type Preview = ApplyLifecycleActionMutation['applyLifecycleAction']['preview'];
 type PendingAction = { action: ForkLifecycleAction; sourceMangaId?: number; preview: Preview };
 
 /** Merge manager (F2/F5): sources, order, link health, refresh, remove source, unmerge, move to trash. */
+const healthSeverity = (severity: string): 'error' | 'warning' | 'info' => {
+    if (severity === 'ERROR') {
+        return 'error';
+    }
+    return severity === 'WARN' ? 'warning' : 'info';
+};
+
 export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitComplete, mangaId }: Props) => {
     const { t } = useLingui();
     const { data, loading, refetch } = requestManager.useGetMergeInfo(mangaId);
     const info = data?.mergeInfo;
     const [pending, setPending] = useState<PendingAction | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [health, setHealth] = useState<MergeHealthMutation['mergeHealth']['result'] | null>(null);
     const [busy, setBusy] = useState(false);
     const [offsetInputs, setOffsetInputs] = useState<Record<number, string>>({});
     const [chapterToolsOpen, setChapterToolsOpen] = useState(false);
@@ -71,6 +79,22 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
             setBusy(false);
         }
     };
+
+    /** Old merge health check; with repair it re-links and corrects first, then lists what is still wrong. */
+    const checkHealth = (repair: boolean) =>
+        run(async () => {
+            const { data: result } = await requestManager.mergeHealth({ input: { mergedMangaId: mangaId, repair } })
+                .response;
+            const health = result?.mergeHealth.result;
+            setHealth(health ?? null);
+            if (health) {
+                makeToast(
+                    health.ok ? t`The merge is healthy.` : t`The merge has problems.`,
+                    health.ok ? 'success' : 'warning',
+                    repair ? t`Repaired ${health.repaired} item(s).` : undefined,
+                );
+            }
+        });
 
     /** Queues the real chapters behind the merge for download, once each. */
     const downloadAll = () =>
@@ -325,6 +349,16 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                                 )}
                             </Alert>
                         )}
+                        {health &&
+                            health.issues.map((issue) => (
+                                <Alert
+                                    key={`${issue.code}-${issue.chapterId}-${issue.sourceChapterId}`}
+                                    severity={healthSeverity(issue.severity)}
+                                >
+                                    {issue.message}
+                                    {issue.repairable ? ` (${t`can be repaired`})` : ''}
+                                </Alert>
+                            ))}
                         {error && <Alert severity="error">{error}</Alert>}
                     </Stack>
                 )}
@@ -343,6 +377,12 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                         </Button>
                         <Button onClick={downloadAll} disabled={busy}>
                             {t`Download all`}
+                        </Button>
+                        <Button onClick={() => checkHealth(false)} disabled={busy}>
+                            {t`Health check`}
+                        </Button>
+                        <Button onClick={() => checkHealth(true)} disabled={busy}>
+                            {t`Repair`}
                         </Button>
                         <Button onClick={() => previewAction(ForkLifecycleAction.SoftRemove)} disabled={busy}>
                             {t`Move to trash`}

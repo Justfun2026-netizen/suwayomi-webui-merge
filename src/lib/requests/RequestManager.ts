@@ -269,6 +269,8 @@ import type {
     UpdateSourcePreferencesMutation,
     UpdateSourcePreferencesMutationVariables,
     DownloadMergedMangaMutation,
+    MergeHealthMutation,
+    MergeHealthMutationVariables,
     DownloadMergedMangaMutationVariables,
     MergeProgressSubscription,
     MergeProgressSubscriptionVariables,
@@ -470,6 +472,7 @@ import {
     DELETE_MERGE_PRESET,
     DOCTOR_RUN,
     DOWNLOAD_MERGED_MANGA,
+    MERGE_HEALTH,
     IGNORE_DUPLICATE_PAIR,
     MERGE_MERGED_CHAPTERS,
     PREVIEW_PURGE,
@@ -4100,6 +4103,13 @@ export class RequestManager {
             { input: { maxUpdates: 100 } },
             options,
         );
+    }
+
+    public mergeHealth(
+        variables: MergeHealthMutationVariables,
+        options?: MutationOptions<MergeHealthMutation, MergeHealthMutationVariables>,
+    ): AbortableApolloMutationResponse<MergeHealthMutation> {
+        return this.doRequest(GQLMethod.MUTATION, MERGE_HEALTH, variables, options);
     }
 
     public downloadMergedManga(
