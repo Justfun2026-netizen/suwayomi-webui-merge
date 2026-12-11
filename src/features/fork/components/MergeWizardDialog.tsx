@@ -38,6 +38,7 @@ import {
     toMergeOptionsInput,
 } from '@/features/fork/components/MergeOptionsPanel.tsx';
 import type { MergeOptionsState } from '@/features/fork/components/MergeOptionsPanel.tsx';
+import { SortableIdList } from '@/features/fork/components/SortableIdList.tsx';
 import { ForkMergeMode } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { GetMergePreviewQuery } from '@/lib/graphql/generated/graphql.ts';
 
@@ -80,14 +81,18 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
     const titleOf = (id: number) =>
         preview?.sources.find((source) => source.sourceMangaId === id)?.title ?? info.get(id)?.title ?? `#${id}`;
 
-    const move = (index: number, delta: number) => {
-        const next = [...order];
-        const [item] = next.splice(index, 1);
-        next.splice(index + delta, 0, item);
+    const reorder = (next: number[]) => {
         setOrder(next);
         setPreview(null);
         setOffsets(null);
         setAutoOffsets([]);
+    };
+
+    const move = (index: number, delta: number) => {
+        const next = [...order];
+        const [item] = next.splice(index, 1);
+        next.splice(index + delta, 0, item);
+        reorder(next);
     };
 
     const runPreview = async () => {
@@ -142,10 +147,9 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
                     <Typography variant="body2">
                         {t`The first manga is the preferred source. Source manga stay in your library and keep their categories, trackers and downloads; they are only hidden while the merge exists.`}
                     </Typography>
-                    <List dense>
-                        {order.map((id, index) => (
+                    <SortableIdList ids={order} onReorder={reorder}>
+                        {(id, index) => (
                             <ListItem
-                                key={id}
                                 secondaryAction={
                                     <>
                                         <IconButton
@@ -173,8 +177,8 @@ export const MergeWizardDialog = ({ isVisible, onSubmit, onDismiss, onExitComple
                                     secondary={index === 0 ? t`Preferred source` : undefined}
                                 />
                             </ListItem>
-                        ))}
-                    </List>
+                        )}
+                    </SortableIdList>
                     <TextField
                         select
                         label={t`Merge mode`}

@@ -38,6 +38,7 @@ import {
 } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { ApplyLifecycleActionMutation, MergeHealthMutation } from '@/lib/graphql/generated/graphql.ts';
 import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
+import { SortableIdList } from '@/features/fork/components/SortableIdList.tsx';
 import { MergeOptionsEditor } from '@/features/fork/components/MergeOptionsEditor.tsx';
 import { MergedChapterToolsDialog } from '@/features/fork/components/MergedChapterToolsDialog.tsx';
 import { MangaCover } from '@/features/fork/components/MangaCovers.tsx';
@@ -132,16 +133,23 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
             }
         });
 
-    const moveUp = (index: number) =>
+    const reorderSources = (ids: number[]) =>
         run(async () => {
             if (!info) {
                 return;
             }
-            const ids = info.sources.map((source) => source.sourceMangaId);
-            [ids[index - 1], ids[index]] = [ids[index], ids[index - 1]];
             await requestManager.reorderMergeSources({ input: { groupId: info.groupId, sourceMangaIds: ids } })
                 .response;
         });
+
+    const moveUp = (index: number) => {
+        if (!info) {
+            return;
+        }
+        const ids = info.sources.map((source) => source.sourceMangaId);
+        [ids[index - 1], ids[index]] = [ids[index], ids[index - 1]];
+        reorderSources(ids);
+    };
 
     const refresh = () =>
         run(async () => {
@@ -225,52 +233,61 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                         {missing > 0 && (
                             <Alert severity="warning">{t`${missing} chapter(s) lost their source or need review.`}</Alert>
                         )}
-                        <List dense>
-                            {info.sources.map((source, index) => (
-                                <ListItem
-                                    key={source.sourceMangaId}
-                                    secondaryAction={
-                                        <>
-                                            <IconButton
-                                                aria-label={t`Use this source's cover`}
-                                                color={coverColor(source.sourceMangaId)}
-                                                disabled={busy}
-                                                onClick={() => setCover(source.sourceMangaId)}
-                                            >
-                                                <ImageIcon />
-                                            </IconButton>
-                                            <IconButton
-                                                aria-label={t`Move up`}
-                                                disabled={busy || index === 0}
-                                                onClick={() => moveUp(index)}
-                                            >
-                                                <ArrowUpwardIcon />
-                                            </IconButton>
-                                            <IconButton
-                                                aria-label={t`Remove source from merge`}
-                                                disabled={busy}
-                                                onClick={() =>
-                                                    previewAction(
-                                                        ForkLifecycleAction.RemoveSourceFromMerge,
-                                                        source.sourceMangaId,
-                                                    )
-                                                }
-                                            >
-                                                <LinkOffIcon />
-                                            </IconButton>
-                                        </>
-                                    }
-                                >
-                                    <ListItemAvatar>
-                                        <MangaCover info={source} />
-                                    </ListItemAvatar>
-                                    <ListItemText
-                                        primary={source.title}
-                                        secondary={index === 0 ? t`Preferred source` : t`Source ${index + 1}`}
-                                    />
-                                </ListItem>
-                            ))}
-                        </List>
+                        <SortableIdList
+                            ids={info.sources.map((entry) => entry.sourceMangaId)}
+                            disabled={busy}
+                            onReorder={reorderSources}
+                        >
+                            {(sourceMangaId, index) => {
+                                const source = info.sources.find((entry) => entry.sourceMangaId === sourceMangaId);
+                                if (!source) {
+                                    return null;
+                                }
+                                return (
+                                    <ListItem
+                                        secondaryAction={
+                                            <>
+                                                <IconButton
+                                                    aria-label={t`Use this source's cover`}
+                                                    color={coverColor(source.sourceMangaId)}
+                                                    disabled={busy}
+                                                    onClick={() => setCover(source.sourceMangaId)}
+                                                >
+                                                    <ImageIcon />
+                                                </IconButton>
+                                                <IconButton
+                                                    aria-label={t`Move up`}
+                                                    disabled={busy || index === 0}
+                                                    onClick={() => moveUp(index)}
+                                                >
+                                                    <ArrowUpwardIcon />
+                                                </IconButton>
+                                                <IconButton
+                                                    aria-label={t`Remove source from merge`}
+                                                    disabled={busy}
+                                                    onClick={() =>
+                                                        previewAction(
+                                                            ForkLifecycleAction.RemoveSourceFromMerge,
+                                                            source.sourceMangaId,
+                                                        )
+                                                    }
+                                                >
+                                                    <LinkOffIcon />
+                                                </IconButton>
+                                            </>
+                                        }
+                                    >
+                                        <ListItemAvatar>
+                                            <MangaCover info={source} />
+                                        </ListItemAvatar>
+                                        <ListItemText
+                                            primary={source.title}
+                                            secondary={index === 0 ? t`Preferred source` : t`Source ${index + 1}`}
+                                        />
+                                    </ListItem>
+                                );
+                            }}
+                        </SortableIdList>
                         {info.coverSourceMangaId != null && (
                             <Button size="small" disabled={busy} onClick={() => setCover(null)}>
                                 {t`Use the default cover`}
