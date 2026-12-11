@@ -38,6 +38,7 @@ import {
 } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { ApplyLifecycleActionMutation, MergeHealthMutation } from '@/lib/graphql/generated/graphql.ts';
 import { useForkFeatures } from '@/features/fork/hooks/useForkFeatures.ts';
+import { MergeOptionsEditor } from '@/features/fork/components/MergeOptionsEditor.tsx';
 import { MergedChapterToolsDialog } from '@/features/fork/components/MergedChapterToolsDialog.tsx';
 import { MangaCover } from '@/features/fork/components/MangaCovers.tsx';
 
@@ -305,6 +306,7 @@ export const MergeManagerDialog = ({ isVisible, onSubmit, onDismiss, onExitCompl
                                 </Button>
                             </Stack>
                         )}
+                        <MergeOptionsEditor groupId={info.groupId} disabled={busy} />
                         {features.chapterLevel && info.partDefinitions.length > 0 && (
                             <Stack spacing={1}>
                                 <Typography variant="subtitle2">{t`Split and merged chapters`}</Typography>
